@@ -57,34 +57,39 @@ function renderWeekGrid(schedule, selectedDayId) {
 
         return `
             <div data-day-id="${day.dayId}"
-                class="day-card bg-white rounded-2xl p-3.5 xl:p-4 border transition duration-200 cursor-pointer flex flex-col justify-between min-h-[105px] ${
+                class="day-card rounded-2xl p-3.5 xl:p-4 border transition duration-200 cursor-pointer flex flex-col justify-between min-h-[105px] min-w-0 overflow-hidden ${
                     isSelected
-                        ? 'border-black ring-2 ring-black bg-cream shadow-md -translate-y-1'
-                        : 'border-gray-200 shadow-sm hover:border-gray-400 hover:shadow-md'
+                        ? 'bg-cream border-black ring-2 ring-black shadow-md -translate-y-1'
+                        : 'bg-white border-gray-200 shadow-sm hover:border-gray-400 hover:shadow-md'
                 }">
                 <!-- Card Header -->
-                <div>
-                    <div class="flex items-center justify-between gap-1 font-black text-dark mb-1">
-                        <span class="text-sm xl:text-base">${escapeHtml(day.dayName)}</span>
+                <div class="min-w-0">
+                    <div class="flex items-center justify-between gap-1 mb-1.5">
                         <span class="text-[10px] xl:text-[11px] px-2 py-0.5 rounded-full font-bold whitespace-nowrap shrink-0 ${
                             isSelected ? 'bg-black text-white' : 'bg-gray-100 text-gray-700'
                         }">
                             Day ${day.dayNumber}
                         </span>
+                        <span class="w-2 h-2 rounded-full shrink-0 ${day.isRest ? 'bg-amber-400' : 'bg-emerald-500'}"
+                            title="${day.isRest ? 'Rest Day' : 'Training Day'}"></span>
+                    </div>
+
+                    <div class="text-sm xl:text-base font-black text-dark truncate leading-tight mb-0.5">
+                        ${escapeHtml(day.dayName)}
                     </div>
 
                     <!-- Routine / Exercise Title -->
-                    <p class="text-xs font-bold text-dark truncate">
+                    <p class="text-xs font-bold text-gray-600 truncate">
                         ${escapeHtml(day.routineName || (day.isRest ? 'Rest Day' : 'Workout Routine'))}
                     </p>
                 </div>
 
                 <!-- Card Footer Info -->
-                <div class="mt-3 pt-2 border-t border-gray-100 flex items-center justify-between gap-1.5 text-[11px]">
+                <div class="mt-3 pt-2 border-t border-gray-100 flex items-center justify-between gap-1.5 text-[11px] min-w-0">
                     <span class="font-bold ${day.isRest ? 'text-gray-400' : 'text-emerald-600'} truncate">
                         ${day.isRest ? 'Rest Day' : `${exerciseCount} exercise${exerciseCount === 1 ? '' : 's'}`}
                     </span>
-                    ${isSelected ? '<span class="text-[9px] font-bold px-2 py-0.5 rounded-full bg-black text-white uppercase tracking-wider shrink-0">Selected</span>' : ''}
+                    ${isSelected ? '<span class="text-[9px] font-bold px-1.5 py-0.5 rounded-full bg-black text-white uppercase tracking-wider shrink-0">Selected</span>' : ''}
                 </div>
             </div>
         `;
@@ -96,7 +101,6 @@ function renderWeekGrid(schedule, selectedDayId) {
             const dayId = card.getAttribute('data-day-id');
             if (dayId && dayId !== selectedDayId) {
                 setSelectedDayId(dayId);
-                window.dispatchEvent(new CustomEvent('selected-day-changed', { detail: { dayId } }));
                 renderSchedule();
             }
         });
@@ -234,13 +238,6 @@ function renderDayDetailPanel(dayId) {
                                                         ${escapeHtml(ex.equipment || 'Bodyweight')}
                                                     </span>
                                                 </div>
-
-                                                <!-- Coaching cues / Notes preview -->
-                                                ${ex.notes ? `
-                                                    <p class="text-xs text-gray-500 mt-1 max-w-lg leading-relaxed">
-                                                        <span class="font-bold text-gray-600">Note:</span> ${escapeHtml(ex.notes)}
-                                                    </p>
-                                                ` : ''}
                                             </div>
                                         </div>
 

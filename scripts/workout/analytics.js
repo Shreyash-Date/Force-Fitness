@@ -437,7 +437,7 @@ export function renderAnalytics() {
                             </div>
                         </div>
                         <p class="text-xs text-gray-600 mt-3 font-medium">
-                            ${weekly.completedCount >= weekly.weeklyGoal ? 'Goal crushed this week! 🏆' : `${weekly.weeklyGoal - weekly.completedCount} more workouts to reach goal`}
+                            ${weekly.completedCount >= weekly.weeklyGoal ? 'Goal achieved this week!' : `${weekly.weeklyGoal - weekly.completedCount} more workout${weekly.weeklyGoal - weekly.completedCount === 1 ? '' : 's'} to reach goal`}
                         </p>
                     </div>
 
@@ -446,7 +446,9 @@ export function renderAnalytics() {
                         <div>
                             <div class="flex items-center justify-between text-xs font-bold text-gray-500 uppercase tracking-wider">
                                 <span>Consistency Streak</span>
-                                <span class="text-base">🔥</span>
+                                <svg class="w-4 h-4 text-gray-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"/>
+                                </svg>
                             </div>
                             <div class="mt-3 flex items-baseline gap-2">
                                 <span class="text-3xl font-black text-dark">${streaks.currentStreak}</span>
@@ -464,7 +466,9 @@ export function renderAnalytics() {
                         <div>
                             <div class="flex items-center justify-between text-xs font-bold text-gray-500 uppercase tracking-wider">
                                 <span>Total Workout Time</span>
-                                <span class="text-base">⏱️</span>
+                                <svg class="w-4 h-4 text-gray-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"/>
+                                </svg>
                             </div>
                             <div class="mt-3 flex items-baseline gap-2">
                                 <span class="text-3xl font-black text-dark">${formatDuration(duration.totalMs)}</span>
@@ -481,7 +485,9 @@ export function renderAnalytics() {
                         <div>
                             <div class="flex items-center justify-between text-xs font-bold text-gray-500 uppercase tracking-wider">
                                 <span>Logged Workouts</span>
-                                <span class="text-base">📋</span>
+                                <svg class="w-4 h-4 text-gray-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2"/>
+                                </svg>
                             </div>
                             <div class="mt-3 flex items-baseline gap-2">
                                 <span class="text-3xl font-black text-dark">${duration.totalWorkouts}</span>
@@ -518,6 +524,7 @@ export function renderAnalytics() {
 function renderActivityChartSection(chartData) {
     const maxMins = Math.max(45, ...chartData.map(d => d.totalMins));
     const totalWeeklyMins = chartData.reduce((acc, d) => acc + d.totalMins, 0);
+    const hasAnyWorkoutThisWeek = chartData.some(d => d.sessionCount > 0);
 
     return `
         <div class="bg-white rounded-3xl p-6 sm:p-8 border border-gray-200 shadow-sm space-y-6">
@@ -528,7 +535,7 @@ function renderActivityChartSection(chartData) {
                 </div>
                 <div class="flex items-center gap-3">
                     <span class="px-3.5 py-1.5 bg-cream rounded-full border border-gray-300 text-xs font-black text-dark">
-                        ${totalWeeklyMins > 0 ? `${totalWeeklyMins} total mins this week` : 'No workouts this week'}
+                        ${totalWeeklyMins > 0 ? `${totalWeeklyMins} total mins this week` : (hasAnyWorkoutThisWeek ? '<1 total min this week' : 'No workouts this week')}
                     </span>
                 </div>
             </div>
@@ -536,22 +543,23 @@ function renderActivityChartSection(chartData) {
             <!-- Activity Chart Grid (7 Columns) -->
             <div class="grid grid-cols-7 gap-2 sm:gap-4 pt-4 pb-2 items-end min-h-[220px]">
                 ${chartData.map(col => {
-                    const hasWorkout = col.totalMins > 0;
+                    const hasWorkout = col.sessionCount > 0;
                     const heightPercent = hasWorkout
                         ? Math.max(18, Math.min(100, Math.round((col.totalMins / maxMins) * 100)))
                         : 6;
+                    const durationLabel = col.totalMins > 0 ? `${col.totalMins}m` : '<1m';
 
                     return `
                         <div class="flex flex-col items-center group relative h-full justify-end">
                             
                             <!-- Tooltip on Hover -->
                             <div class="absolute -top-12 z-20 pointer-events-none opacity-0 group-hover:opacity-100 transition-opacity bg-dark text-white text-[11px] font-bold px-3 py-1.5 rounded-xl shadow-lg whitespace-nowrap">
-                                ${hasWorkout ? `${col.totalMins}m &bull; ${col.totalSets} sets &bull; ${escapeHtml(col.routines.join(', '))}` : 'Rest Day'}
+                                ${hasWorkout ? `${durationLabel} &bull; ${col.totalSets} sets &bull; ${escapeHtml(col.routines.join(', '))}` : 'Rest Day'}
                             </div>
 
                             <!-- Duration Pill above Bar -->
                             <div class="mb-2 text-[10px] font-bold text-gray-500 h-4 flex items-center">
-                                ${hasWorkout ? `<span class="text-dark font-black">${col.totalMins}m</span>` : '<span class="opacity-0">-</span>'}
+                                ${hasWorkout ? `<span class="text-dark font-black">${durationLabel}</span>` : '<span class="opacity-0">-</span>'}
                             </div>
 
                             <!-- Bar Column -->
@@ -564,7 +572,7 @@ function renderActivityChartSection(chartData) {
                             <!-- Day Label -->
                             <div class="mt-3 text-center">
                                 <p class="text-xs font-black ${col.isToday ? 'text-black' : 'text-gray-700'}">${col.dayName}</p>
-                                <span class="text-[10px] font-semibold text-gray-400 ${col.isToday ? 'px-1.5 py-0.5 bg-black text-white rounded-full' : ''}">
+                                <span class="text-[10px] font-semibold ${col.isToday ? 'px-1.5 py-0.5 bg-black text-white rounded-full' : 'text-gray-400'}">
                                     ${col.dateNum}
                                 </span>
                             </div>
@@ -575,7 +583,7 @@ function renderActivityChartSection(chartData) {
             </div>
 
             <!-- Empty State Notice if week is empty -->
-            ${totalWeeklyMins === 0 ? `
+            ${!hasAnyWorkoutThisWeek ? `
                 <div class="bg-cream rounded-2xl p-4 text-center border border-gray-200 mt-2">
                     <p class="text-xs text-gray-600 font-medium">
                         No training logged for the current week yet. Start an active workout in the <strong class="text-dark">Active Workout</strong> tab to populate this chart!
@@ -619,8 +627,10 @@ function renderWeightHistorySection(weightData, weightUnit) {
                 <!-- Empty State: No weights logged yet -->
                 <div class="bg-cream rounded-2xl p-8 text-center border border-gray-200">
                     <div class="max-w-md mx-auto space-y-3">
-                        <div class="w-12 h-12 rounded-full bg-white border border-gray-300 flex items-center justify-center mx-auto text-xl">
-                            🏋️
+                        <div class="w-12 h-12 rounded-full bg-white border border-gray-300 flex items-center justify-center mx-auto text-dark">
+                            <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 7h8m0 0v8m0-8l-8 8-4-4-6 6"/>
+                            </svg>
                         </div>
                         <h4 class="text-base font-black text-dark">No Weight Data Recorded Yet</h4>
                         <p class="text-xs text-gray-600 leading-relaxed">
@@ -681,7 +691,7 @@ function renderSelectedExerciseStats(stats, weightUnit) {
                                 <div class="flex items-center gap-3">
                                     <span class="font-black text-dark text-sm">${rec.weight} ${weightUnit} &times; ${rec.reps} reps</span>
                                     <span class="text-gray-500 font-semibold text-[11px] hidden sm:inline">(~${rec.estimated1RM} 1RM)</span>
-                                    ${isPR ? `<span class="px-2 py-0.5 bg-amber-100 text-amber-800 rounded-full font-black text-[10px] border border-amber-300">PR 🏆</span>` : ''}
+                                    ${isPR ? `<span class="px-2 py-0.5 bg-amber-100 text-amber-800 rounded-full font-black text-[10px] border border-amber-300">PR</span>` : ''}
                                 </div>
                             </div>
                         `;
@@ -755,8 +765,10 @@ function renderWorkoutHistorySection(filteredSessions, totalAllCount, weightUnit
                 <!-- Empty State: No history at all -->
                 <div class="bg-cream rounded-2xl p-10 text-center border border-gray-200">
                     <div class="max-w-md mx-auto space-y-4">
-                        <div class="w-16 h-16 rounded-full bg-white border border-gray-300 flex items-center justify-center mx-auto text-2xl shadow-sm">
-                            🏆
+                        <div class="w-16 h-16 rounded-full bg-white border border-gray-300 flex items-center justify-center mx-auto text-dark shadow-sm">
+                            <svg class="w-7 h-7" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/>
+                            </svg>
                         </div>
                         <h4 class="text-xl font-black text-dark">No Workout History Records Yet</h4>
                         <p class="text-xs text-gray-600 leading-relaxed">
@@ -801,24 +813,27 @@ function renderSessionCard(session, weightUnit) {
                 <div>
                     <div class="flex items-center gap-2">
                         <span class="text-xs font-black px-2.5 py-0.5 rounded-full ${isCompleted ? 'bg-emerald-100 text-emerald-800 border border-emerald-300' : 'bg-amber-100 text-amber-800 border border-amber-300'}">
-                            ${isCompleted ? 'Completed ✓' : 'Partial ⏱️'}
+                            ${isCompleted ? 'Completed' : 'Partial'}
                         </span>
                         <span class="text-xs font-bold text-gray-500">${escapeHtml(session.dayName)}</span>
                     </div>
                     <h4 class="text-lg font-black text-dark mt-1">${escapeHtml(session.routineName)}</h4>
-                    <p class="text-xs text-gray-500">${formatDatePretty(session.finishedAt || session.startedAt)}</p>
+                    <p class="text-xs text-gray-500">${escapeHtml(formatDatePretty(session.finishedAt || session.startedAt))}</p>
                 </div>
 
                 <!-- Metric Badges & Action Buttons -->
                 <div class="flex flex-wrap items-center gap-2 sm:self-center">
-                    <span class="px-3 py-1 bg-white rounded-full border border-gray-300 text-xs font-black text-dark">
-                        ⏱️ ${formatDuration(session.elapsedMs)}
+                    <span class="px-3 py-1 bg-white rounded-full border border-gray-300 text-xs font-black text-dark inline-flex items-center gap-1.5">
+                        <svg class="w-3.5 h-3.5 text-gray-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"/>
+                        </svg>
+                        ${formatDuration(session.elapsedMs)}
                     </span>
                     <span class="px-3 py-1 bg-white rounded-full border border-gray-300 text-xs font-black text-dark">
-                        💪 ${session.totalSetsCompleted}/${session.totalSetsPlanned} sets
+                        ${session.totalSetsCompleted}/${session.totalSetsPlanned} sets
                     </span>
                     <span class="px-3 py-1 bg-white rounded-full border border-gray-300 text-xs font-black text-dark">
-                        📋 ${exerciseCount} ${exerciseCount === 1 ? 'exercise' : 'exercises'}
+                        ${exerciseCount} ${exerciseCount === 1 ? 'exercise' : 'exercises'}
                     </span>
 
                     <!-- Expand / Collapse Breakdown -->
@@ -880,8 +895,10 @@ function renderModals() {
         modalsHtml += `
             <div id="delete-confirm-modal" class="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/60 backdrop-blur-sm animate-fadeIn" role="dialog" aria-modal="true">
                 <div class="bg-white rounded-3xl max-w-md w-full p-6 sm:p-8 shadow-2xl border border-gray-200 space-y-6 animate-slide-up">
-                    <div class="w-14 h-14 rounded-full bg-red-100 border-2 border-red-300 text-red-600 flex items-center justify-center mx-auto text-2xl">
-                        ⚠️
+                    <div class="w-14 h-14 rounded-full bg-red-100 border-2 border-red-300 text-red-600 flex items-center justify-center mx-auto">
+                        <svg class="w-7 h-7" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z"/>
+                        </svg>
                     </div>
                     <div class="text-center space-y-2">
                         <h3 class="text-xl font-black text-dark">Delete Workout Record?</h3>
@@ -912,8 +929,10 @@ function renderModals() {
         modalsHtml += `
             <div id="clear-all-modal" class="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/60 backdrop-blur-sm animate-fadeIn" role="dialog" aria-modal="true">
                 <div class="bg-white rounded-3xl max-w-md w-full p-6 sm:p-8 shadow-2xl border border-gray-200 space-y-6 animate-slide-up">
-                    <div class="w-14 h-14 rounded-full bg-red-100 border-2 border-red-400 text-red-600 flex items-center justify-center mx-auto text-2xl">
-                        🗑️
+                    <div class="w-14 h-14 rounded-full bg-red-100 border-2 border-red-400 text-red-600 flex items-center justify-center mx-auto">
+                        <svg class="w-7 h-7" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"/>
+                        </svg>
                     </div>
                     <div class="text-center space-y-2">
                         <h3 class="text-xl font-black text-dark">Clear All Workout History?</h3>
@@ -1065,6 +1084,7 @@ function setupEventListeners() {
             renderAnalytics();
         } else if (e.target.id === 'import-file-input') {
             handleImportFile(e.target.files);
+            e.target.value = '';
         }
     });
 

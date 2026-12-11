@@ -365,9 +365,9 @@
             isRest: false,
             routineName: 'Chest & Triceps (Push)',
             exercises: [
-                { id: 'barbell-bench-press', name: 'Barbell Bench Press', muscleGroup: 'Chest', equipment: 'Barbell', sets: 4, reps: '8-10', duration: '', rest: '90s', notes: 'Retract scapulae and maintain 5-point body contact.' },
-                { id: 'incline-dumbbell-press', name: 'Incline Dumbbell Press', muscleGroup: 'Chest', equipment: 'Dumbbell', sets: 3, reps: '10-12', duration: '', rest: '75s', notes: 'Deep stretch at bottom, squeeze chest at top.' },
-                { id: 'tricep-rope-pushdown', name: 'Cable Tricep Rope Pushdown', muscleGroup: 'Arms', equipment: 'Cable', sets: 3, reps: '12-15', duration: '', rest: '60s', notes: 'Flare ropes outward at peak contraction.' }
+                { id: 'barbell-bench-press', name: 'Barbell Bench Press', muscleGroup: 'Chest', equipment: 'Barbell', sets: 4, reps: '8-10', duration: '', rest: '90s' },
+                { id: 'incline-dumbbell-press', name: 'Incline Dumbbell Press', muscleGroup: 'Chest', equipment: 'Dumbbell', sets: 3, reps: '10-12', duration: '', rest: '75s' },
+                { id: 'tricep-rope-pushdown', name: 'Cable Tricep Rope Pushdown', muscleGroup: 'Arms', equipment: 'Cable', sets: 3, reps: '12-15', duration: '', rest: '60s' }
             ]
         },
         {
@@ -377,9 +377,9 @@
             isRest: false,
             routineName: 'Back & Biceps (Pull)',
             exercises: [
-                { id: 'pull-ups', name: 'Pull-Up', muscleGroup: 'Back', equipment: 'Bodyweight', sets: 4, reps: '6-10', duration: '', rest: '90s', notes: 'Full dead-hang stretch at bottom, drive elbows down.' },
-                { id: 'barbell-bent-over-row', name: 'Barbell Bent-Over Row', muscleGroup: 'Back', equipment: 'Barbell', sets: 4, reps: '8-10', duration: '', rest: '90s', notes: 'Hinge at 45 degrees, pull barbell to lower ribcage.' },
-                { id: 'barbell-bicep-curl', name: 'Standing Barbell Bicep Curl', muscleGroup: 'Arms', equipment: 'Barbell', sets: 3, reps: '10-12', duration: '', rest: '60s', notes: 'Pin elbows to ribs and control the eccentric phase.' }
+                { id: 'pull-ups', name: 'Pull-Up', muscleGroup: 'Back', equipment: 'Bodyweight', sets: 4, reps: '6-10', duration: '', rest: '90s' },
+                { id: 'barbell-bent-over-row', name: 'Barbell Bent-Over Row', muscleGroup: 'Back', equipment: 'Barbell', sets: 4, reps: '8-10', duration: '', rest: '90s' },
+                { id: 'barbell-bicep-curl', name: 'Standing Barbell Bicep Curl', muscleGroup: 'Arms', equipment: 'Barbell', sets: 3, reps: '10-12', duration: '', rest: '60s' }
             ]
         },
         {
@@ -397,9 +397,9 @@
             isRest: false,
             routineName: 'Legs & Core',
             exercises: [
-                { id: 'barbell-back-squat', name: 'Barbell Back Squat', muscleGroup: 'Legs', equipment: 'Barbell', sets: 4, reps: '6-8', duration: '', rest: '120s', notes: 'Hit parallel depth, push knees out in line with toes.' },
-                { id: 'romanian-deadlift', name: 'Romanian Deadlift (RDL)', muscleGroup: 'Legs', equipment: 'Barbell', sets: 3, reps: '8-10', duration: '', rest: '90s', notes: 'Hinge hips backwards, feel stretch in hamstrings.' },
-                { id: 'hanging-leg-raise', name: 'Hanging Leg Raise', muscleGroup: 'Core', equipment: 'Bodyweight', sets: 3, reps: '12-15', duration: '', rest: '60s', notes: 'Avoid swinging; initiate pull with abdominal brace.' }
+                { id: 'barbell-back-squat', name: 'Barbell Back Squat', muscleGroup: 'Legs', equipment: 'Barbell', sets: 4, reps: '6-8', duration: '', rest: '120s' },
+                { id: 'romanian-deadlift', name: 'Romanian Deadlift (RDL)', muscleGroup: 'Legs', equipment: 'Barbell', sets: 3, reps: '8-10', duration: '', rest: '90s' },
+                { id: 'hanging-leg-raise', name: 'Hanging Leg Raise', muscleGroup: 'Core', equipment: 'Bodyweight', sets: 3, reps: '12-15', duration: '', rest: '60s' }
             ]
         },
         {
@@ -409,9 +409,9 @@
             isRest: false,
             routineName: 'Shoulders & Arms',
             exercises: [
-                { id: 'overhead-barbell-press', name: 'Overhead Barbell Press', muscleGroup: 'Shoulders', equipment: 'Barbell', sets: 4, reps: '6-8', duration: '', rest: '90s', notes: 'Brace glutes and core; press directly overhead.' },
-                { id: 'dumbbell-lateral-raise', name: 'Dumbbell Lateral Raise', muscleGroup: 'Shoulders', equipment: 'Dumbbell', sets: 4, reps: '12-15', duration: '', rest: '60s', notes: 'Lead with elbows with slight forward torso lean.' },
-                { id: 'hammer-curl', name: 'Incline Dumbbell Hammer Curl', muscleGroup: 'Arms', equipment: 'Dumbbell', sets: 3, reps: '10-12', duration: '', rest: '60s', notes: 'Neutral grip emphasizing brachialis and forearm.' }
+                { id: 'overhead-barbell-press', name: 'Overhead Barbell Press', muscleGroup: 'Shoulders', equipment: 'Barbell', sets: 4, reps: '6-8', duration: '', rest: '90s' },
+                { id: 'dumbbell-lateral-raise', name: 'Dumbbell Lateral Raise', muscleGroup: 'Shoulders', equipment: 'Dumbbell', sets: 4, reps: '12-15', duration: '', rest: '60s' },
+                { id: 'hammer-curl', name: 'Incline Dumbbell Hammer Curl', muscleGroup: 'Arms', equipment: 'Dumbbell', sets: 3, reps: '10-12', duration: '', rest: '60s' }
             ]
         },
         {
@@ -464,15 +464,14 @@
                     if (!Array.isArray(day.exercises)) {
                         day.exercises = [];
                     }
+                    day.exercises = day.exercises.filter(ex => ex && typeof ex === 'object');
                     day.exercises.forEach((ex, exIdx) => {
-                        if (!ex || typeof ex !== 'object') return;
                         if (!ex.id) ex.id = `ex-${day.dayId}-${exIdx}`;
                         if (!ex.name) ex.name = 'Exercise';
-                        if (ex.sets === undefined || ex.sets === null) ex.sets = 3;
+                        ex.sets = Math.max(1, Math.min(10, parseInt(ex.sets, 10) || 3));
                         if (ex.reps === undefined || ex.reps === null) ex.reps = '10-12';
                         if (ex.duration === undefined || ex.duration === null) ex.duration = '';
                         if (ex.rest === undefined || ex.rest === null) ex.rest = '90s';
-                        if (ex.notes === undefined || ex.notes === null) ex.notes = '';
                     });
                 });
                 return parsed;
@@ -557,8 +556,7 @@
                 sets: exerciseData.defaultSets || 3,
                 reps: exerciseData.defaultReps || '10-12',
                 duration: exerciseData.duration || (exerciseData.defaultReps && /^\d[\d\s\-]*s$/i.test(exerciseData.defaultReps.trim()) ? exerciseData.defaultReps : ''),
-                rest: exerciseData.rest || '90s',
-                notes: exerciseData.notes || exerciseData.description || ''
+                rest: exerciseData.rest || '90s'
             });
             saveSchedule(schedule);
         }
@@ -608,8 +606,7 @@
                 sets: Math.max(1, Math.min(10, parseInt(ex.sets, 10) || 3)),
                 reps: String(ex.reps || '10-12').trim(),
                 duration: String(ex.duration || '').trim(),
-                rest: String(ex.rest || '90s').trim(),
-                notes: String(ex.notes || '').trim()
+                rest: String(ex.rest || '90s').trim()
             }));
         }
         saveSchedule(schedule);
@@ -650,10 +647,14 @@
         try {
             const current = getPreferences();
             const updated = {
-                weightUnit: prefs.weightUnit === 'lbs' ? 'lbs' : 'kg',
+                weightUnit: prefs.weightUnit !== undefined
+                    ? (prefs.weightUnit === 'lbs' ? 'lbs' : 'kg')
+                    : current.weightUnit,
                 weeklyGoal: Math.max(1, Math.min(7, parseInt(prefs.weeklyGoal, 10) || current.weeklyGoal)),
                 soundEnabled: prefs.soundEnabled !== undefined ? Boolean(prefs.soundEnabled) : current.soundEnabled,
-                chartPeriod: prefs.chartPeriod === '4w' ? '4w' : '7d'
+                chartPeriod: prefs.chartPeriod !== undefined
+                    ? (prefs.chartPeriod === '4w' ? '4w' : '7d')
+                    : current.chartPeriod
             };
             localStorage.setItem(PREFERENCES_STORAGE_KEY, JSON.stringify(updated));
             window.dispatchEvent(new CustomEvent('preferences-updated', { detail: updated }));
@@ -677,9 +678,16 @@
                 clearActiveSession();
                 return null;
             }
-            session.pausedMs = Number(session.pausedMs) || 0;
-            session.currentExerciseIndex = Math.max(0, Number(session.currentExerciseIndex) || 0);
-            session.currentSetIndex = Math.max(0, Number(session.currentSetIndex) || 0);
+            session.pausedMs = Math.max(0, Number(session.pausedMs) || 0);
+            session.currentExerciseIndex = Math.min(
+                session.exercises.length - 1,
+                Math.max(0, Number(session.currentExerciseIndex) || 0)
+            );
+            const activeEx = session.exercises[session.currentExerciseIndex];
+            const maxSetIdx = activeEx && Array.isArray(activeEx.sets) && activeEx.sets.length > 0
+                ? activeEx.sets.length - 1
+                : 0;
+            session.currentSetIndex = Math.min(maxSetIdx, Math.max(0, Number(session.currentSetIndex) || 0));
             return session;
         } catch (e) {
             clearActiveSession();
@@ -871,7 +879,6 @@
             if (ex.reps === undefined || ex.reps === null) ex.reps = '10-12';
             if (ex.duration === undefined || ex.duration === null) ex.duration = '';
             if (ex.rest === undefined || ex.rest === null) ex.rest = '90s';
-            if (ex.notes === undefined || ex.notes === null) ex.notes = '';
         });
 
         renderEditorUI();
@@ -905,7 +912,6 @@
         activeDayId = null;
 
         showEditorNotification('Workout routine saved successfully!', 'success');
-        window.dispatchEvent(new CustomEvent('schedule-updated', { detail: { dayId: savedDayId } }));
         window.dispatchEvent(new CustomEvent('editor-closed', { detail: { saved: true, dayId: savedDayId } }));
         return true;
     }
@@ -1023,7 +1029,7 @@
                                     Exercises in Routine (${exCount})
                                 </h3>
                                 <p class="text-xs text-gray-500">
-                                    Reorder movements using ↑ ↓ arrows. Customize sets, reps, duration, rest intervals, and coaching cues.
+                                    Reorder movements using ↑ ↓ arrows. Customize sets, reps, duration, and rest intervals.
                                 </p>
                             </div>
 
@@ -1093,13 +1099,13 @@
                                             <div>
                                                 <label class="block text-[11px] font-bold text-gray-500 uppercase tracking-wider mb-1">Sets (1-10)</label>
                                                 <input type="number" min="1" max="10" data-field="sets" data-index="${idx}"
-                                                    value="${ex.sets || 3}"
+                                                    value="${ex.sets !== undefined && ex.sets !== null ? ex.sets : 3}"
                                                     class="editor-field-input w-full bg-cream border border-gray-300 rounded-xl px-3 py-1.5 text-xs font-bold text-dark focus:bg-white focus:outline-none focus:ring-2 focus:ring-black">
                                             </div>
                                             <div>
                                                 <label class="block text-[11px] font-bold text-gray-500 uppercase tracking-wider mb-1">Target Reps</label>
                                                 <input type="text" data-field="reps" data-index="${idx}"
-                                                    value="${escapeHtml(ex.reps || '10-12')}"
+                                                    value="${escapeHtml(ex.reps !== undefined && ex.reps !== null ? ex.reps : '10-12')}"
                                                     placeholder="e.g. 8-10 or AMRAP"
                                                     class="editor-field-input w-full bg-cream border border-gray-300 rounded-xl px-3 py-1.5 text-xs font-bold text-dark focus:bg-white focus:outline-none focus:ring-2 focus:ring-black">
                                             </div>
@@ -1123,14 +1129,6 @@
                                                     <option value="180s" ${ex.rest === '180s' ? 'selected' : ''}>180 sec (Max Power)</option>
                                                 </select>
                                             </div>
-                                        </div>
-
-                                        <div>
-                                            <label class="block text-[11px] font-bold text-gray-500 uppercase tracking-wider mb-1">Coaching Notes / Form Cues:</label>
-                                            <input type="text" data-field="notes" data-index="${idx}"
-                                                value="${escapeHtml(ex.notes || '')}"
-                                                placeholder="e.g. 3-sec eccentric tempo, full lockout, squeeze peak contraction"
-                                                class="editor-field-input w-full bg-cream border border-gray-300 rounded-xl px-3 py-1.5 text-xs text-dark focus:bg-white focus:outline-none focus:ring-2 focus:ring-black">
                                         </div>
                                     </div>
                                 `).join('')}
@@ -1291,10 +1289,10 @@
         if (modal) modal.classList.add('hidden');
     }
 
-    function renderPickerModalContent(modal) {
-        const filtered = EXERCISES.filter(ex => {
-            if (pickerSearch) {
-                const q = pickerSearch.toLowerCase();
+    function getFilteredPickerExercises() {
+        const q = pickerSearch.trim().toLowerCase();
+        return EXERCISES.filter(ex => {
+            if (q) {
                 const mName = ex.name.toLowerCase().includes(q);
                 const mMuscle = ex.muscleGroup.toLowerCase().includes(q);
                 const mEq = ex.equipment.toLowerCase().includes(q);
@@ -1304,7 +1302,79 @@
             if (pickerEquipment !== 'All' && ex.equipment !== pickerEquipment) return false;
             return true;
         });
+    }
 
+    function renderPickerResults(modal) {
+        const filtered = getFilteredPickerExercises();
+        const resultsContainer = modal.querySelector('#picker-results-container');
+        const countSpan = modal.querySelector('#picker-results-count');
+        if (countSpan) {
+            countSpan.textContent = `Showing ${filtered.length} of ${EXERCISES.length} exercises`;
+        }
+        if (!resultsContainer) return;
+
+        resultsContainer.innerHTML = filtered.length === 0 ? `
+            <div class="p-8 text-center text-gray-500 text-xs">No exercises match your filter criteria.</div>
+        ` : `
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                ${filtered.map(ex => {
+                    const isAlreadyIn = draftRoutine && draftRoutine.exercises.some(e => e.id === ex.id);
+                    return `
+                        <div class="p-3.5 rounded-2xl border border-gray-200 hover:border-gray-400 bg-white shadow-sm flex flex-col justify-between transition">
+                            <div>
+                                <div class="flex items-center justify-between gap-1 mb-1.5">
+                                    <span class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-black text-white">${escapeHtml(ex.muscleGroup)}</span>
+                                    <span class="text-[10px] font-semibold text-gray-500">${escapeHtml(ex.equipment)}</span>
+                                </div>
+                                <h4 class="text-sm font-black text-dark">${escapeHtml(ex.name)}</h4>
+                                <p class="text-[11px] text-gray-500 line-clamp-2 mt-1 leading-snug">${escapeHtml(ex.description)}</p>
+                            </div>
+                            <div class="mt-3 pt-2 border-t border-gray-100 flex items-center justify-between">
+                                <span class="text-[10px] font-bold text-gray-400">${ex.defaultSets} sets × ${escapeHtml(ex.defaultReps)}</span>
+                                <button type="button" data-add-to-draft="${ex.id}"
+                                    class="picker-add-btn px-3 py-1 rounded-full text-xs font-bold transition cursor-pointer ${
+                                        isAlreadyIn ? 'bg-cream text-dark border border-gray-300 hover:bg-gray-200' : 'bg-black text-white hover:bg-gray-800'
+                                    }">
+                                    ${isAlreadyIn ? '+ Add Again' : '+ Add'}
+                                </button>
+                            </div>
+                        </div>
+                    `;
+                }).join('')}
+            </div>
+        `;
+
+        resultsContainer.querySelectorAll('.picker-add-btn').forEach(btn => {
+            btn.addEventListener('click', () => {
+                const exId = btn.getAttribute('data-add-to-draft');
+                const exercise = EXERCISES.find(e => e.id === exId);
+                if (!exercise || !draftRoutine) return;
+
+                draftRoutine.exercises.push({
+                    id: exercise.id,
+                    name: exercise.name,
+                    muscleGroup: exercise.muscleGroup,
+                    equipment: exercise.equipment,
+                    sets: exercise.defaultSets || 3,
+                    reps: exercise.defaultReps || '10-12',
+                    duration: exercise.defaultReps && /^\d[\d\s\-]*s$/i.test(exercise.defaultReps.trim()) ? exercise.defaultReps : '',
+                    rest: '90s'
+                });
+
+                btn.textContent = '✓ Added!';
+                btn.classList.remove('bg-cream', 'text-dark', 'border', 'border-gray-300', 'bg-black');
+                btn.classList.add('bg-emerald-600', 'text-white');
+                setTimeout(() => {
+                    if (modal && !modal.classList.contains('hidden')) {
+                        renderPickerResults(modal);
+                    }
+                }, 600);
+                renderEditorUI();
+            });
+        });
+    }
+
+    function renderPickerModalContent(modal) {
         modal.innerHTML = `
             <div class="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/60 backdrop-blur-sm animate-fadeIn">
                 <div class="bg-white rounded-3xl max-w-3xl w-full max-h-[90vh] flex flex-col shadow-2xl border border-gray-200 overflow-hidden">
@@ -1343,46 +1413,17 @@
                         </div>
                     </div>
 
-                    <div class="flex-1 overflow-y-auto p-4 sm:p-6 space-y-3">
-                        ${filtered.length === 0 ? `
-                            <div class="p-8 text-center text-gray-500 text-xs">No exercises match your filter criteria.</div>
-                        ` : `
-                            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
-                                ${filtered.map(ex => {
-                                    const isAlreadyIn = draftRoutine && draftRoutine.exercises.some(e => e.id === ex.id);
-                                    return `
-                                        <div class="p-3.5 rounded-2xl border border-gray-200 hover:border-gray-400 bg-white shadow-sm flex flex-col justify-between transition">
-                                            <div>
-                                                <div class="flex items-center justify-between gap-1 mb-1.5">
-                                                    <span class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-black text-white">${escapeHtml(ex.muscleGroup)}</span>
-                                                    <span class="text-[10px] font-semibold text-gray-500">${escapeHtml(ex.equipment)}</span>
-                                                </div>
-                                                <h4 class="text-sm font-black text-dark">${escapeHtml(ex.name)}</h4>
-                                                <p class="text-[11px] text-gray-500 line-clamp-2 mt-1 leading-snug">${escapeHtml(ex.description)}</p>
-                                            </div>
-                                            <div class="mt-3 pt-2 border-t border-gray-100 flex items-center justify-between">
-                                                <span class="text-[10px] font-bold text-gray-400">${ex.defaultSets} sets × ${escapeHtml(ex.defaultReps)}</span>
-                                                <button type="button" data-add-to-draft="${ex.id}"
-                                                    class="picker-add-btn px-3 py-1 rounded-full text-xs font-bold transition cursor-pointer ${
-                                                        isAlreadyIn ? 'bg-cream text-dark border border-gray-300 hover:bg-gray-200' : 'bg-black text-white hover:bg-gray-800'
-                                                    }">
-                                                    ${isAlreadyIn ? '+ Add Again' : '+ Add'}
-                                                </button>
-                                            </div>
-                                        </div>
-                                    `;
-                                }).join('')}
-                            </div>
-                        `}
-                    </div>
+                    <div id="picker-results-container" class="flex-1 overflow-y-auto p-4 sm:p-6 space-y-3"></div>
 
                     <div class="p-4 border-t border-gray-200 bg-gray-50 flex items-center justify-between text-xs text-gray-500">
-                        <span>Showing ${filtered.length} of ${EXERCISES.length} exercises</span>
+                        <span id="picker-results-count"></span>
                         <button id="picker-done-btn" type="button" class="px-5 py-2 bg-black text-white font-bold rounded-full hover:bg-gray-800 transition cursor-pointer">Done</button>
                     </div>
                 </div>
             </div>
         `;
+
+        renderPickerResults(modal);
 
         const closeBtn = modal.querySelector('#close-picker-modal-btn');
         const doneBtn = modal.querySelector('#picker-done-btn');
@@ -1393,8 +1434,8 @@
         const searchInput = modal.querySelector('#picker-search-input');
         if (searchInput) {
             searchInput.addEventListener('input', (e) => {
-                pickerSearch = e.target.value.trim();
-                renderPickerModalContent(modal);
+                pickerSearch = e.target.value;
+                renderPickerResults(modal);
             });
         }
 
@@ -1402,39 +1443,22 @@
         if (eqSelect) {
             eqSelect.addEventListener('change', (e) => {
                 pickerEquipment = e.target.value;
-                renderPickerModalContent(modal);
+                renderPickerResults(modal);
             });
         }
 
         modal.querySelectorAll('.picker-muscle-pill').forEach(pill => {
             pill.addEventListener('click', () => {
                 pickerMuscle = pill.getAttribute('data-picker-muscle') || 'All';
-                renderPickerModalContent(modal);
-            });
-        });
-
-        modal.querySelectorAll('.picker-add-btn').forEach(btn => {
-            btn.addEventListener('click', () => {
-                const exId = btn.getAttribute('data-add-to-draft');
-                const exercise = EXERCISES.find(e => e.id === exId);
-                if (!exercise || !draftRoutine) return;
-
-                draftRoutine.exercises.push({
-                    id: exercise.id,
-                    name: exercise.name,
-                    muscleGroup: exercise.muscleGroup,
-                    equipment: exercise.equipment,
-                    sets: exercise.defaultSets || 3,
-                    reps: exercise.defaultReps || '10-12',
-                    duration: exercise.defaultReps && /^\d[\d\s\-]*s$/i.test(exercise.defaultReps.trim()) ? exercise.defaultReps : '',
-                    rest: '90s',
-                    notes: exercise.description || ''
+                modal.querySelectorAll('.picker-muscle-pill').forEach(p => {
+                    const isSelected = p.getAttribute('data-picker-muscle') === pickerMuscle;
+                    p.classList.toggle('bg-black', isSelected);
+                    p.classList.toggle('text-white', isSelected);
+                    p.classList.toggle('bg-gray-100', !isSelected);
+                    p.classList.toggle('text-gray-700', !isSelected);
+                    p.classList.toggle('hover:bg-gray-200', !isSelected);
                 });
-
-                btn.textContent = '✓ Added!';
-                btn.classList.add('bg-emerald-600', 'text-white');
-                setTimeout(() => renderPickerModalContent(modal), 600);
-                renderEditorUI();
+                renderPickerResults(modal);
             });
         });
     }
@@ -1647,6 +1671,7 @@
 
         modal.querySelectorAll('.generator-option-card input[type="radio"]').forEach(radio => {
             radio.addEventListener('change', () => {
+                previewSchedule = null;
                 const groupName = radio.name;
                 modal.querySelectorAll(`input[name="${groupName}"]`).forEach(r => {
                     const card = r.closest('.generator-option-card');
@@ -1678,12 +1703,13 @@
             applyBtn.addEventListener('click', () => {
                 const config = collectGeneratorInputs(modal);
                 if (!config) return;
-                const scheduleToApply = previewSchedule || createScheduleFromConfig(config);
-                replaceSchedule(scheduleToApply);
+                if (isEditingActive()) {
+                    cancelEditing();
+                }
+                const scheduleToApply = createScheduleFromConfig(config);
                 setSelectedDayId('monday');
+                replaceSchedule(scheduleToApply);
                 closeGeneratorModal();
-                window.dispatchEvent(new CustomEvent('schedule-updated'));
-                window.dispatchEvent(new CustomEvent('selected-day-changed', { detail: 'monday' }));
                 showGlobalToast('New workout schedule generated & applied successfully!');
             });
         }
@@ -1734,28 +1760,23 @@
         let targetSets = 3;
         let targetReps = '10-12';
         let targetRest = '90s';
-        let goalNote = '';
 
         if (goal === 'hypertrophy') {
             targetSets = experience === 'advanced' ? 4 : 3;
             targetReps = '8-12';
             targetRest = '75s';
-            goalNote = 'Focus on 3s eccentric tempo and maximum stretch under tension.';
         } else if (goal === 'strength') {
             targetSets = experience === 'beginner' ? 3 : 4;
             targetReps = '4-6';
             targetRest = '120s';
-            goalNote = 'Compound strength focus. Maintain solid brace and explosive drive.';
         } else if (goal === 'fat_loss') {
             targetSets = 3;
             targetReps = '12-15';
             targetRest = '45s';
-            goalNote = 'Maintain elevated heart rate. Strict rest intervals.';
         } else {
             targetSets = 3;
             targetReps = '10-12';
             targetRest = '60s';
-            goalNote = 'Controlled form, full range of motion, and mindful breathing.';
         }
 
         const dayTemplates = getDayTemplatesForSplit(days, goal);
@@ -1779,7 +1800,7 @@
                 template.focusMuscles,
                 allowedExercises,
                 exCountPerSession,
-                { targetSets, targetReps, targetRest, goalNote }
+                { targetSets, targetReps, targetRest }
             );
 
             return {
@@ -1868,8 +1889,7 @@
                     sets: params.targetSets,
                     reps: pick.defaultReps && /^\d[\d\s\-]*s$/i.test(pick.defaultReps.trim()) ? pick.defaultReps : params.targetReps,
                     duration: pick.defaultReps && /^\d[\d\s\-]*s$/i.test(pick.defaultReps.trim()) ? pick.defaultReps : '',
-                    rest: params.targetRest,
-                    notes: `${params.goalNote} ${pick.description || ''}`.trim()
+                    rest: params.targetRest
                 });
             }
             muscleIdx++;
@@ -1888,8 +1908,7 @@
                     sets: params.targetSets,
                     reps: pick.defaultReps && /^\d[\d\s\-]*s$/i.test(pick.defaultReps.trim()) ? pick.defaultReps : params.targetReps,
                     duration: pick.defaultReps && /^\d[\d\s\-]*s$/i.test(pick.defaultReps.trim()) ? pick.defaultReps : '',
-                    rest: params.targetRest,
-                    notes: params.goalNote
+                    rest: params.targetRest
                 });
             }
         }
@@ -1915,16 +1934,16 @@
                 </div>
                 <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 lg:grid-cols-7 gap-2.5">
                     ${schedule.map(d => `
-                        <div class="p-3 rounded-xl border ${
+                        <div class="p-3 rounded-xl border min-w-0 overflow-hidden ${
                             d.isRest ? 'bg-cream border-gray-200 text-gray-500' : 'bg-white border-gray-300 text-dark shadow-sm'
                         } flex flex-col justify-between min-h-28">
-                            <div>
-                                <div class="flex items-center justify-between font-bold text-xs mb-1">
-                                    <span>${escapeHtml(d.dayName)}</span>
-                                    <span class="text-[9px] px-1.5 py-0.2 rounded font-black ${d.isRest ? 'bg-amber-100 text-amber-800' : 'bg-black text-white'}">
-                                        D${d.dayNumber}
+                            <div class="min-w-0">
+                                <div class="flex items-center justify-between gap-1 mb-1">
+                                    <span class="text-[9px] px-1.5 py-0.5 rounded font-black shrink-0 ${d.isRest ? 'bg-amber-100 text-amber-800' : 'bg-black text-white'}">
+                                        Day ${d.dayNumber}
                                     </span>
                                 </div>
+                                <div class="font-bold text-xs truncate mb-0.5">${escapeHtml(d.dayName)}</div>
                                 <h4 class="text-xs font-black line-clamp-2 leading-tight">${escapeHtml(d.routineName)}</h4>
                             </div>
                             <div class="mt-2 pt-1 border-t border-gray-100 text-[10px] font-bold">
@@ -1957,6 +1976,7 @@
     let currentMuscle = 'All';
     let currentEquipment = 'All';
     let currentDifficulty = 'All';
+    const recentlyAddedIds = new Map();
 
     function initLibrary() {
         renderLibraryFilters();
@@ -1975,13 +1995,13 @@
                     <div class="relative flex-1">
                         <input id="exercise-search-input" type="text" value="${escapeHtml(currentSearch)}"
                             placeholder="Search exercises by name, muscle, or equipment..."
-                            class="w-full bg-white border border-gray-300 rounded-full py-2.5 pl-11 pr-4 text-sm font-medium focus:outline-none focus:ring-2 focus:ring-black">
+                            class="w-full bg-white border border-gray-300 rounded-full py-2.5 pl-11 pr-9 text-sm font-medium focus:outline-none focus:ring-2 focus:ring-black">
                         <span class="absolute left-4 top-3.5 text-gray-400 flex items-center justify-center">
                             <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"></path>
                             </svg>
                         </span>
-                        ${currentSearch ? `<button id="clear-search-btn" class="absolute right-3.5 top-2.5 text-xs text-gray-400 hover:text-black">✕</button>` : ''}
+                        <button id="clear-search-btn" type="button" class="absolute right-3.5 top-2.5 text-xs text-gray-400 hover:text-black cursor-pointer ${currentSearch.trim() ? '' : 'hidden'}" aria-label="Clear search">✕</button>
                     </div>
 
                     <div class="flex flex-wrap gap-2.5 items-center">
@@ -2020,14 +2040,15 @@
         `;
 
         const searchInput = document.getElementById('exercise-search-input');
+        const clearBtn = document.getElementById('clear-search-btn');
         if (searchInput) {
             searchInput.addEventListener('input', (e) => {
-                currentSearch = e.target.value.trim();
+                currentSearch = e.target.value;
+                if (clearBtn) clearBtn.classList.toggle('hidden', !currentSearch.trim());
                 renderLibraryList();
             });
         }
 
-        const clearBtn = document.getElementById('clear-search-btn');
         if (clearBtn) {
             clearBtn.addEventListener('click', () => {
                 currentSearch = '';
@@ -2065,9 +2086,10 @@
         const listContainer = document.getElementById('library-list-container');
         if (!listContainer) return;
 
+        const trimmedSearch = currentSearch.trim();
         const filtered = EXERCISES.filter(ex => {
-            if (currentSearch) {
-                const query = currentSearch.toLowerCase();
+            if (trimmedSearch) {
+                const query = trimmedSearch.toLowerCase();
                 const matchName = ex.name.toLowerCase().includes(query);
                 const matchMuscle = ex.muscleGroup.toLowerCase().includes(query);
                 const matchEq = ex.equipment.toLowerCase().includes(query);
@@ -2116,11 +2138,13 @@
             <div class="space-y-4">
                 <div class="flex items-center justify-between text-xs text-gray-500 font-semibold px-1">
                     <span>${countText}</span>
-                    <span>Active Target: <strong class="text-dark">${dayLabel}</strong></span>
+                    <span>Active Target: <strong class="text-dark">${escapeHtml(dayLabel)}</strong></span>
                 </div>
 
                 <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
-                    ${filtered.map(ex => `
+                    ${filtered.map(ex => {
+                        const isRecentlyAdded = recentlyAddedIds.has(ex.id);
+                        return `
                         <div class="bg-white rounded-2xl p-5 border border-gray-200 shadow-sm hover:shadow-md hover:-translate-y-1 transition flex flex-col justify-between">
                             <div>
                                 <div class="flex items-center justify-between gap-2 mb-2.5">
@@ -2133,12 +2157,12 @@
                             <div class="mt-5 pt-3 border-t border-gray-100 flex items-center justify-between">
                                 <span class="text-xs font-semibold text-gray-400">${escapeHtml(ex.difficulty)} • ${ex.defaultSets}×${escapeHtml(ex.defaultReps)}</span>
                                 <button type="button" data-exercise-id="${ex.id}"
-                                    class="add-to-day-btn px-4 py-1.5 bg-gray-dark text-white rounded-full text-xs font-bold hover:bg-black hover:scale-105 active:scale-95 transition cursor-pointer flex items-center gap-1">
-                                    <span>+ Add to ${dayLabel}</span>
+                                    class="add-to-day-btn px-4 py-1.5 ${isRecentlyAdded ? 'bg-green-600' : 'bg-gray-dark hover:bg-black'} text-white rounded-full text-xs font-bold hover:scale-105 active:scale-95 transition cursor-pointer flex items-center gap-1">
+                                    <span>${isRecentlyAdded ? '✓ Added!' : `+ Add to ${escapeHtml(dayLabel)}`}</span>
                                 </button>
                             </div>
                         </div>
-                    `).join('')}
+                    `; }).join('')}
                 </div>
             </div>
         `;
@@ -2149,21 +2173,17 @@
                 const exercise = EXERCISES.find(e => e.id === exerciseId);
                 if (!exercise) return;
 
+                if (recentlyAddedIds.has(exerciseId)) {
+                    clearTimeout(recentlyAddedIds.get(exerciseId));
+                }
+                const timerId = setTimeout(() => {
+                    recentlyAddedIds.delete(exerciseId);
+                    renderLibraryList();
+                }, 1000);
+                recentlyAddedIds.set(exerciseId, timerId);
+
                 const currentDayId = getSelectedDayId();
                 addExerciseToDay(currentDayId, exercise);
-
-                const originalText = btn.innerHTML;
-                btn.innerHTML = `<span>✓ Added!</span>`;
-                btn.classList.add('bg-green-600');
-                btn.classList.remove('bg-gray-dark', 'hover:bg-black');
-
-                setTimeout(() => {
-                    btn.innerHTML = originalText;
-                    btn.classList.remove('bg-green-600');
-                    btn.classList.add('bg-gray-dark', 'hover:bg-black');
-                }, 1000);
-
-                window.dispatchEvent(new CustomEvent('schedule-updated'));
             });
         });
     }
@@ -2199,9 +2219,9 @@
     function getElapsedMs() {
         if (!session) return 0;
         if (session.isPaused && session.lastPauseAt) {
-            return (session.lastPauseAt - session.startedAt) - session.pausedMs;
+            return Math.max(0, (session.lastPauseAt - session.startedAt) - session.pausedMs);
         }
-        return (Date.now() - session.startedAt) - session.pausedMs;
+        return Math.max(0, (Date.now() - session.startedAt) - session.pausedMs);
     }
 
     function getRestRemainingMs() {
@@ -2251,7 +2271,6 @@
                 name: ex.name,
                 muscleGroup: ex.muscleGroup || 'General',
                 equipment: ex.equipment || 'Bodyweight',
-                notes: ex.notes || '',
                 targetReps: ex.reps || '10-12',
                 restSeconds: parseRestSeconds(ex.rest),
                 sets: Array.from({ length: ex.sets || 3 }, (_, i) => ({
@@ -2289,7 +2308,7 @@
         session = saved;
 
         if (!session.isPaused) {
-            const gap = session.lastSavedAt ? (Date.now() - session.lastSavedAt) : 0;
+            const gap = session.lastSavedAt ? Math.max(0, Date.now() - session.lastSavedAt) : 0;
             session.pausedMs += gap;
             session.isPaused = true;
             session.lastPauseAt = Date.now();
@@ -2404,9 +2423,14 @@
             session.restDurationMs = null;
             session.restPausedMs = 0;
 
-            const nextExIdx = session.exercises.findIndex(
+            let nextExIdx = session.exercises.findIndex(
                 (ex, idx) => idx > exIdx && ex.sets.some(s => !s.completed)
             );
+            if (nextExIdx === -1) {
+                nextExIdx = session.exercises.findIndex(
+                    (ex, idx) => idx !== exIdx && ex.sets.some(s => !s.completed)
+                );
+            }
             if (nextExIdx !== -1) {
                 session.currentExerciseIndex = nextExIdx;
                 session.currentSetIndex = session.exercises[nextExIdx].sets.findIndex(s => !s.completed);
@@ -2438,6 +2462,14 @@
             }
         }
         for (let i = session.currentExerciseIndex + 1; i < session.exercises.length; i++) {
+            const nextSet = session.exercises[i].sets.findIndex(s => !s.completed);
+            if (nextSet !== -1) {
+                session.currentExerciseIndex = i;
+                session.currentSetIndex = nextSet;
+                return;
+            }
+        }
+        for (let i = 0; i < session.currentExerciseIndex; i++) {
             const nextSet = session.exercises[i].sets.findIndex(s => !s.completed);
             if (nextSet !== -1) {
                 session.currentExerciseIndex = i;
@@ -2548,9 +2580,8 @@
 
         let resumeBanner = '';
         if (saved) {
-            const elapsed = saved.lastPauseAt
-                ? (saved.lastPauseAt - saved.startedAt) - saved.pausedMs
-                : 0;
+            const refTime = saved.lastPauseAt || saved.lastSavedAt || saved.startedAt;
+            const elapsed = Math.max(0, (refTime - saved.startedAt) - (saved.pausedMs || 0));
             const completedSets = saved.exercises.reduce((sum, ex) => sum + ex.sets.filter(s => s.completed).length, 0);
             const totalSets = saved.exercises.reduce((sum, ex) => sum + ex.sets.length, 0);
             resumeBanner = `
@@ -2756,14 +2787,9 @@
                     <span class="px-3 py-1 bg-black text-white rounded-full text-xs font-bold">${escapeHtml(exercise.muscleGroup)}</span>
                     <span class="px-3 py-1 bg-gray-200 text-gray-700 rounded-full text-xs font-bold">${escapeHtml(exercise.equipment)}</span>
                     <span class="px-3 py-1 bg-cream text-gray-600 rounded-full text-xs font-bold">
-                        ${exercise.targetReps} reps &bull; ${exercise.restSeconds}s rest
+                        ${escapeHtml(exercise.targetReps)} reps &bull; ${exercise.restSeconds}s rest
                     </span>
                 </div>
-                ${exercise.notes ? `
-                    <div class="mt-4 bg-cream rounded-xl p-4 border border-gray-200">
-                        <p class="text-[10px] font-bold text-gray-400 uppercase tracking-wider mb-1">💡 Coach Notes</p>
-                        <p class="text-sm text-gray-700 leading-relaxed">${escapeHtml(exercise.notes)}</p>
-                    </div>` : ''}
             </div>`;
     }
 
@@ -2797,7 +2823,7 @@
                                 ${set.setNumber}
                             </div>
                             <span class="font-black text-dark text-sm">Set ${set.setNumber}</span>
-                            <span class="text-xs text-gray-500">Target: ${exercise.targetReps} reps</span>
+                            <span class="text-xs text-gray-500">Target: ${escapeHtml(exercise.targetReps)} reps</span>
                         </div>
                         <div class="flex flex-wrap items-end gap-3">
                             <div class="flex flex-col">
@@ -2828,7 +2854,7 @@
                     <div class="w-8 h-8 rounded-full bg-gray-200 text-gray-500 flex items-center justify-center font-bold text-sm shrink-0">
                         ${set.setNumber}
                     </div>
-                    <span class="text-sm text-gray-500">Set ${set.setNumber} &bull; ${exercise.targetReps} reps</span>
+                    <span class="text-sm text-gray-500">Set ${set.setNumber} &bull; ${escapeHtml(exercise.targetReps)} reps</span>
                 </div>`;
         }).join('');
 
@@ -2882,17 +2908,23 @@
         if (!session) return '';
         const exIdx = session.currentExerciseIndex;
         const hasPrev = exIdx > 0;
-        const hasNextExercise = session.exercises.findIndex(
+        let nextExIdx = session.exercises.findIndex(
             (ex, idx) => idx > exIdx && ex.sets.some(s => !s.completed)
-        ) !== -1;
+        );
+        if (nextExIdx === -1) {
+            nextExIdx = session.exercises.findIndex(
+                (ex, idx) => idx !== exIdx && ex.sets.some(s => !s.completed)
+            );
+        }
+        const hasNextExercise = nextExIdx !== -1;
 
         if (allDone) {
             return `
                 <div class="bg-gradient-to-r from-emerald-50 to-teal-50 rounded-3xl p-6 border-2 border-emerald-200 text-center shadow-sm">
-                    <p class="text-emerald-700 font-bold text-sm mb-3">🎉 All sets completed!</p>
+                    <p class="text-emerald-700 font-bold text-sm mb-3">All sets completed!</p>
                     <button data-action="finish"
                         class="px-8 py-3 bg-emerald-600 text-white rounded-full font-black text-base hover:bg-emerald-700 hover:scale-105 active:scale-95 transition cursor-pointer shadow-lg">
-                        Complete Workout 🏁
+                        Complete Workout
                     </button>
                 </div>`;
         }
@@ -2911,7 +2943,7 @@
                         Finish Early
                     </button>
                     ${hasNextExercise ? `
-                        <button data-action="go-exercise" data-exercise-index="${session.exercises.findIndex((ex, idx) => idx > exIdx && ex.sets.some(s => !s.completed))}"
+                        <button data-action="go-exercise" data-exercise-index="${nextExIdx}"
                             class="px-5 py-2.5 bg-black text-white rounded-full font-bold text-sm hover:bg-gray-800 hover:scale-105 active:scale-95 transition cursor-pointer shadow-md">
                             Next Exercise →
                         </button>` : ''}
@@ -2934,7 +2966,7 @@
                         </div>
                         <div>
                             <h2 class="text-3xl sm:text-4xl font-black text-dark">
-                                ${record.status === 'completed' ? 'Workout Complete! 🎉' : 'Session Saved ✓'}
+                                ${record.status === 'completed' ? 'Workout Complete!' : 'Session Saved ✓'}
                             </h2>
                             <p class="text-gray-500 mt-2 text-sm">${escapeHtml(record.routineName)} &bull; ${escapeHtml(record.dayName)}</p>
                         </div>
@@ -3009,8 +3041,10 @@
         const setIdx = parseInt(target.dataset.setIndex, 10);
         const repsInput = trackerContainer.querySelector(`#reps-input-${exIdx}-${setIdx}`);
         const weightInput = trackerContainer.querySelector(`#weight-input-${exIdx}-${setIdx}`);
-        const reps = repsInput ? parseInt(repsInput.value, 10) || 0 : 0;
-        const weight = weightInput ? parseFloat(weightInput.value) || null : null;
+        const parsedReps = repsInput ? parseInt(repsInput.value, 10) : 0;
+        const reps = !isNaN(parsedReps) && parsedReps > 0 ? parsedReps : 0;
+        const parsedWeight = weightInput ? parseFloat(weightInput.value) : NaN;
+        const weight = !isNaN(parsedWeight) && parsedWeight > 0 ? parsedWeight : null;
         completeSet(exIdx, setIdx, reps, weight);
     }
 
@@ -3035,6 +3069,14 @@
         document.addEventListener('visibilitychange', () => {
             if (document.visibilityState === 'visible' && session) {
                 renderActiveWorkout();
+            }
+        });
+
+        window.addEventListener('preferences-updated', () => {
+            if (session) {
+                renderActiveWorkout();
+            } else {
+                renderStartScreen();
             }
         });
     }
@@ -3394,7 +3436,7 @@
                                 </div>
                             </div>
                             <p class="text-xs text-gray-600 mt-3 font-medium">
-                                ${weekly.completedCount >= weekly.weeklyGoal ? 'Goal crushed this week! 🏆' : `${weekly.weeklyGoal - weekly.completedCount} more workouts to reach goal`}
+                                ${weekly.completedCount >= weekly.weeklyGoal ? 'Goal achieved this week!' : `${weekly.weeklyGoal - weekly.completedCount} more workout${weekly.weeklyGoal - weekly.completedCount === 1 ? '' : 's'} to reach goal`}
                             </p>
                         </div>
 
@@ -3402,7 +3444,9 @@
                             <div>
                                 <div class="flex items-center justify-between text-xs font-bold text-gray-500 uppercase tracking-wider">
                                     <span>Consistency Streak</span>
-                                    <span class="text-base">🔥</span>
+                                    <svg class="w-4 h-4 text-gray-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"/>
+                                    </svg>
                                 </div>
                                 <div class="mt-3 flex items-baseline gap-2">
                                     <span class="text-3xl font-black text-dark">${streaks.currentStreak}</span>
@@ -3419,7 +3463,9 @@
                             <div>
                                 <div class="flex items-center justify-between text-xs font-bold text-gray-500 uppercase tracking-wider">
                                     <span>Total Workout Time</span>
-                                    <span class="text-base">⏱️</span>
+                                    <svg class="w-4 h-4 text-gray-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"/>
+                                    </svg>
                                 </div>
                                 <div class="mt-3 flex items-baseline gap-2">
                                     <span class="text-3xl font-black text-dark">${formatDuration(duration.totalMs)}</span>
@@ -3435,7 +3481,9 @@
                             <div>
                                 <div class="flex items-center justify-between text-xs font-bold text-gray-500 uppercase tracking-wider">
                                     <span>Logged Workouts</span>
-                                    <span class="text-base">📋</span>
+                                    <svg class="w-4 h-4 text-gray-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2"/>
+                                    </svg>
                                 </div>
                                 <div class="mt-3 flex items-baseline gap-2">
                                     <span class="text-3xl font-black text-dark">${duration.totalWorkouts}</span>
@@ -3461,6 +3509,7 @@
     function renderActivityChartSection(chartData) {
         const maxMins = Math.max(45, ...chartData.map(d => d.totalMins));
         const totalWeeklyMins = chartData.reduce((acc, d) => acc + d.totalMins, 0);
+        const hasAnyWorkoutThisWeek = chartData.some(d => d.sessionCount > 0);
 
         return `
             <div class="bg-white rounded-3xl p-6 sm:p-8 border border-gray-200 shadow-sm space-y-6">
@@ -3471,25 +3520,26 @@
                     </div>
                     <div class="flex items-center gap-3">
                         <span class="px-3.5 py-1.5 bg-cream rounded-full border border-gray-300 text-xs font-black text-dark">
-                            ${totalWeeklyMins > 0 ? `${totalWeeklyMins} total mins this week` : 'No workouts this week'}
+                            ${totalWeeklyMins > 0 ? `${totalWeeklyMins} total mins this week` : (hasAnyWorkoutThisWeek ? '<1 total min this week' : 'No workouts this week')}
                         </span>
                     </div>
                 </div>
 
                 <div class="grid grid-cols-7 gap-2 sm:gap-4 pt-4 pb-2 items-end min-h-[220px]">
                     ${chartData.map(col => {
-                        const hasWorkout = col.totalMins > 0;
+                        const hasWorkout = col.sessionCount > 0;
                         const heightPercent = hasWorkout
                             ? Math.max(18, Math.min(100, Math.round((col.totalMins / maxMins) * 100)))
                             : 6;
+                        const durationLabel = col.totalMins > 0 ? `${col.totalMins}m` : '<1m';
 
                         return `
                             <div class="flex flex-col items-center group relative h-full justify-end">
                                 <div class="absolute -top-12 z-20 pointer-events-none opacity-0 group-hover:opacity-100 transition-opacity bg-dark text-white text-[11px] font-bold px-3 py-1.5 rounded-xl shadow-lg whitespace-nowrap">
-                                    ${hasWorkout ? `${col.totalMins}m &bull; ${col.totalSets} sets &bull; ${escapeHtml(col.routines.join(', '))}` : 'Rest Day'}
+                                    ${hasWorkout ? `${durationLabel} &bull; ${col.totalSets} sets &bull; ${escapeHtml(col.routines.join(', '))}` : 'Rest Day'}
                                 </div>
                                 <div class="mb-2 text-[10px] font-bold text-gray-500 h-4 flex items-center">
-                                    ${hasWorkout ? `<span class="text-dark font-black">${col.totalMins}m</span>` : '<span class="opacity-0">-</span>'}
+                                    ${hasWorkout ? `<span class="text-dark font-black">${durationLabel}</span>` : '<span class="opacity-0">-</span>'}
                                 </div>
                                 <div class="w-full max-w-[48px] bg-gray-100 rounded-2xl flex flex-col justify-end p-1 h-[140px] border border-gray-200/80 transition-all duration-300 group-hover:border-black">
                                     <div class="w-full rounded-xl transition-all duration-500 ${hasWorkout ? (col.isToday ? 'bg-emerald-600' : 'bg-black') : 'bg-transparent'}"
@@ -3498,7 +3548,7 @@
                                 </div>
                                 <div class="mt-3 text-center">
                                     <p class="text-xs font-black ${col.isToday ? 'text-black' : 'text-gray-700'}">${col.dayName}</p>
-                                    <span class="text-[10px] font-semibold text-gray-400 ${col.isToday ? 'px-1.5 py-0.5 bg-black text-white rounded-full' : ''}">
+                                    <span class="text-[10px] font-semibold ${col.isToday ? 'px-1.5 py-0.5 bg-black text-white rounded-full' : 'text-gray-400'}">
                                         ${col.dateNum}
                                     </span>
                                 </div>
@@ -3507,7 +3557,7 @@
                     }).join('')}
                 </div>
 
-                ${totalWeeklyMins === 0 ? `
+                ${!hasAnyWorkoutThisWeek ? `
                     <div class="bg-cream rounded-2xl p-4 text-center border border-gray-200 mt-2">
                         <p class="text-xs text-gray-600 font-medium">
                             No training logged for the current week yet. Start an active workout in the <strong class="text-dark">Active Workout</strong> tab to populate this chart!
@@ -3547,8 +3597,10 @@
                 ${exerciseNames.length === 0 ? `
                     <div class="bg-cream rounded-2xl p-8 text-center border border-gray-200">
                         <div class="max-w-md mx-auto space-y-3">
-                            <div class="w-12 h-12 rounded-full bg-white border border-gray-300 flex items-center justify-center mx-auto text-xl">
-                                🏋️
+                            <div class="w-12 h-12 rounded-full bg-white border border-gray-300 flex items-center justify-center mx-auto text-dark">
+                                <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 7h8m0 0v8m0-8l-8 8-4-4-6 6"/>
+                                </svg>
                             </div>
                             <h4 class="text-base font-black text-dark">No Weight Data Recorded Yet</h4>
                             <p class="text-xs text-gray-600 leading-relaxed">
@@ -3605,7 +3657,7 @@
                                     <div class="flex items-center gap-3">
                                         <span class="font-black text-dark text-sm">${rec.weight} ${weightUnit} &times; ${rec.reps} reps</span>
                                         <span class="text-gray-500 font-semibold text-[11px] hidden sm:inline">(~${rec.estimated1RM} 1RM)</span>
-                                        ${isPR ? `<span class="px-2 py-0.5 bg-amber-100 text-amber-800 rounded-full font-black text-[10px] border border-amber-300">PR 🏆</span>` : ''}
+                                        ${isPR ? `<span class="px-2 py-0.5 bg-amber-100 text-amber-800 rounded-full font-black text-[10px] border border-amber-300">PR</span>` : ''}
                                     </div>
                                 </div>
                             `;
@@ -3669,7 +3721,11 @@
                 ${totalAllCount === 0 ? `
                     <div class="bg-cream rounded-2xl p-10 text-center border border-gray-200">
                         <div class="max-w-md mx-auto space-y-4">
-                            <div class="w-16 h-16 rounded-full bg-white border border-gray-300 flex items-center justify-center mx-auto text-2xl shadow-sm">🏆</div>
+                            <div class="w-16 h-16 rounded-full bg-white border border-gray-300 flex items-center justify-center mx-auto text-dark shadow-sm">
+                                <svg class="w-7 h-7" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/>
+                                </svg>
+                            </div>
                             <h4 class="text-xl font-black text-dark">No Workout History Records Yet</h4>
                             <p class="text-xs text-gray-600 leading-relaxed">
                                 Once you finish your first workout in the <strong class="text-dark">Active Workout</strong> tab, your structured completion records, time duration, sets completed, and weight logs will appear here.
@@ -3709,23 +3765,26 @@
                     <div>
                         <div class="flex items-center gap-2">
                             <span class="text-xs font-black px-2.5 py-0.5 rounded-full ${isCompleted ? 'bg-emerald-100 text-emerald-800 border border-emerald-300' : 'bg-amber-100 text-amber-800 border border-amber-300'}">
-                                ${isCompleted ? 'Completed ✓' : 'Partial ⏱️'}
+                                ${isCompleted ? 'Completed' : 'Partial'}
                             </span>
                             <span class="text-xs font-bold text-gray-500">${escapeHtml(session.dayName)}</span>
                         </div>
                         <h4 class="text-lg font-black text-dark mt-1">${escapeHtml(session.routineName)}</h4>
-                        <p class="text-xs text-gray-500">${formatDatePretty(session.finishedAt || session.startedAt)}</p>
+                        <p class="text-xs text-gray-500">${escapeHtml(formatDatePretty(session.finishedAt || session.startedAt))}</p>
                     </div>
 
                     <div class="flex flex-wrap items-center gap-2 sm:self-center">
-                        <span class="px-3 py-1 bg-white rounded-full border border-gray-300 text-xs font-black text-dark">
-                            ⏱️ ${formatDuration(session.elapsedMs)}
+                        <span class="px-3 py-1 bg-white rounded-full border border-gray-300 text-xs font-black text-dark inline-flex items-center gap-1.5">
+                            <svg class="w-3.5 h-3.5 text-gray-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"/>
+                            </svg>
+                            ${formatDuration(session.elapsedMs)}
                         </span>
                         <span class="px-3 py-1 bg-white rounded-full border border-gray-300 text-xs font-black text-dark">
-                            💪 ${session.totalSetsCompleted}/${session.totalSetsPlanned} sets
+                            ${session.totalSetsCompleted}/${session.totalSetsPlanned} sets
                         </span>
                         <span class="px-3 py-1 bg-white rounded-full border border-gray-300 text-xs font-black text-dark">
-                            📋 ${exerciseCount} ${exerciseCount === 1 ? 'exercise' : 'exercises'}
+                            ${exerciseCount} ${exerciseCount === 1 ? 'exercise' : 'exercises'}
                         </span>
 
                         <button type="button" data-action="toggle-expand" data-id="${escapeHtml(session.id)}"
@@ -3778,7 +3837,11 @@
             modalsHtml += `
                 <div id="delete-confirm-modal" class="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/60 backdrop-blur-sm animate-fadeIn" role="dialog" aria-modal="true">
                     <div class="bg-white rounded-3xl max-w-md w-full p-6 sm:p-8 shadow-2xl border border-gray-200 space-y-6 animate-slide-up">
-                        <div class="w-14 h-14 rounded-full bg-red-100 border-2 border-red-300 text-red-600 flex items-center justify-center mx-auto text-2xl">⚠️</div>
+                        <div class="w-14 h-14 rounded-full bg-red-100 border-2 border-red-300 text-red-600 flex items-center justify-center mx-auto">
+                            <svg class="w-7 h-7" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z"/>
+                            </svg>
+                        </div>
                         <div class="text-center space-y-2">
                             <h3 class="text-xl font-black text-dark">Delete Workout Record?</h3>
                             <p class="text-xs text-gray-600 leading-relaxed">
@@ -3805,7 +3868,11 @@
             modalsHtml += `
                 <div id="clear-all-modal" class="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/60 backdrop-blur-sm animate-fadeIn" role="dialog" aria-modal="true">
                     <div class="bg-white rounded-3xl max-w-md w-full p-6 sm:p-8 shadow-2xl border border-gray-200 space-y-6 animate-slide-up">
-                        <div class="w-14 h-14 rounded-full bg-red-100 border-2 border-red-400 text-red-600 flex items-center justify-center mx-auto text-2xl">🗑️</div>
+                        <div class="w-14 h-14 rounded-full bg-red-100 border-2 border-red-400 text-red-600 flex items-center justify-center mx-auto">
+                            <svg class="w-7 h-7" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"/>
+                            </svg>
+                        </div>
                         <div class="text-center space-y-2">
                             <h3 class="text-xl font-black text-dark">Clear All Workout History?</h3>
                             <p class="text-xs text-gray-600 leading-relaxed">
@@ -3927,6 +3994,7 @@
                 renderAnalytics();
             } else if (e.target.id === 'import-file-input') {
                 handleImportFile(e.target.files);
+                e.target.value = '';
             }
         });
 
@@ -4034,30 +4102,34 @@
 
             return `
                 <div data-day-id="${day.dayId}"
-                    class="day-card bg-white rounded-2xl p-3.5 xl:p-4 border transition duration-200 cursor-pointer flex flex-col justify-between min-h-[105px] ${
+                    class="day-card rounded-2xl p-3.5 xl:p-4 border transition duration-200 cursor-pointer flex flex-col justify-between min-h-[105px] min-w-0 overflow-hidden ${
                         isSelected
-                            ? 'border-black ring-2 ring-black bg-cream shadow-md -translate-y-1'
-                            : 'border-gray-200 shadow-sm hover:border-gray-400 hover:shadow-md'
+                            ? 'bg-cream border-black ring-2 ring-black shadow-md -translate-y-1'
+                            : 'bg-white border-gray-200 shadow-sm hover:border-gray-400 hover:shadow-md'
                     }">
-                    <div>
-                        <div class="flex items-center justify-between gap-1 font-black text-dark mb-1">
-                            <span class="text-sm xl:text-base">${escapeHtml(day.dayName)}</span>
+                    <div class="min-w-0">
+                        <div class="flex items-center justify-between gap-1 mb-1.5">
                             <span class="text-[10px] xl:text-[11px] px-2 py-0.5 rounded-full font-bold whitespace-nowrap shrink-0 ${
                                 isSelected ? 'bg-black text-white' : 'bg-gray-100 text-gray-700'
                             }">
                                 Day ${day.dayNumber}
                             </span>
+                            <span class="w-2 h-2 rounded-full shrink-0 ${day.isRest ? 'bg-amber-400' : 'bg-emerald-500'}"
+                                title="${day.isRest ? 'Rest Day' : 'Training Day'}"></span>
                         </div>
-                        <p class="text-xs font-bold text-dark truncate">
+                        <div class="text-sm xl:text-base font-black text-dark truncate leading-tight mb-0.5">
+                            ${escapeHtml(day.dayName)}
+                        </div>
+                        <p class="text-xs font-bold text-gray-600 truncate">
                             ${escapeHtml(day.routineName || (day.isRest ? 'Rest Day' : 'Workout Routine'))}
                         </p>
                     </div>
 
-                    <div class="mt-3 pt-2 border-t border-gray-100 flex items-center justify-between gap-1.5 text-[11px]">
+                    <div class="mt-3 pt-2 border-t border-gray-100 flex items-center justify-between gap-1.5 text-[11px] min-w-0">
                         <span class="font-bold ${day.isRest ? 'text-gray-400' : 'text-emerald-600'} truncate">
                             ${day.isRest ? 'Rest Day' : `${exerciseCount} exercise${exerciseCount === 1 ? '' : 's'}`}
                         </span>
-                        ${isSelected ? '<span class="text-[9px] font-bold px-2 py-0.5 rounded-full bg-black text-white uppercase tracking-wider shrink-0">Selected</span>' : ''}
+                        ${isSelected ? '<span class="text-[9px] font-bold px-1.5 py-0.5 rounded-full bg-black text-white uppercase tracking-wider shrink-0">Selected</span>' : ''}
                     </div>
                 </div>
             `;
@@ -4198,11 +4270,6 @@
                                                             ${escapeHtml(ex.equipment || 'Bodyweight')}
                                                         </span>
                                                     </div>
-                                                    ${ex.notes ? `
-                                                        <p class="text-xs text-gray-500 mt-1 max-w-lg leading-relaxed">
-                                                            <span class="font-bold text-gray-600">Note:</span> ${escapeHtml(ex.notes)}
-                                                        </p>
-                                                    ` : ''}
                                                 </div>
                                             </div>
 

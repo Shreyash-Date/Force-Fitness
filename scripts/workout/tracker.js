@@ -48,9 +48,9 @@ function formatTime(ms) {
 function getElapsedMs() {
     if (!session) return 0;
     if (session.isPaused && session.lastPauseAt) {
-        return (session.lastPauseAt - session.startedAt) - session.pausedMs;
+        return Math.max(0, (session.lastPauseAt - session.startedAt) - session.pausedMs);
     }
-    return (Date.now() - session.startedAt) - session.pausedMs;
+    return Math.max(0, (Date.now() - session.startedAt) - session.pausedMs);
 }
 
 function getRestRemainingMs() {
@@ -102,7 +102,6 @@ function buildSessionFromDay(day) {
             name: ex.name,
             muscleGroup: ex.muscleGroup || 'General',
             equipment: ex.equipment || 'Bodyweight',
-            notes: ex.notes || '',
             targetReps: ex.reps || '10-12',
             restSeconds: parseRestSeconds(ex.rest),
             sets: Array.from({ length: ex.sets || 3 }, (_, i) => ({
@@ -143,7 +142,7 @@ function restoreSession() {
 
     // Auto-pause restored sessions and account for the time gap
     if (!session.isPaused) {
-        const gap = session.lastSavedAt ? (Date.now() - session.lastSavedAt) : 0;
+        const gap = session.lastSavedAt ? Math.max(0, Date.now() - session.lastSavedAt) : 0;
         session.pausedMs += gap;
         session.isPaused = true;
         session.lastPauseAt = Date.now();
@@ -264,9 +263,14 @@ function completeSet(exIdx, setIdx, reps, weight) {
         session.restDurationMs = null;
         session.restPausedMs = 0;
 
-        const nextExIdx = session.exercises.findIndex(
+        let nextExIdx = session.exercises.findIndex(
             (ex, idx) => idx > exIdx && ex.sets.some(s => !s.completed)
         );
+        if (nextExIdx === -1) {
+            nextExIdx = session.exercises.findIndex(
+                (ex, idx) => idx !== exIdx && ex.sets.some(s => !s.completed)
+            );
+        }
         if (nextExIdx !== -1) {
             session.currentExerciseIndex = nextExIdx;
             session.currentSetIndex = session.exercises[nextExIdx].sets.findIndex(s => !s.completed);
@@ -298,6 +302,14 @@ function advanceToNextSet() {
         }
     }
     for (let i = session.currentExerciseIndex + 1; i < session.exercises.length; i++) {
+        const nextSet = session.exercises[i].sets.findIndex(s => !s.completed);
+        if (nextSet !== -1) {
+            session.currentExerciseIndex = i;
+            session.currentSetIndex = nextSet;
+            return;
+        }
+    }
+    for (let i = 0; i < session.currentExerciseIndex; i++) {
         const nextSet = session.exercises[i].sets.findIndex(s => !s.completed);
         if (nextSet !== -1) {
             session.currentExerciseIndex = i;
@@ -415,9 +427,8 @@ function renderStartScreen() {
 
     let resumeBanner = '';
     if (saved) {
-        const elapsed = saved.lastPauseAt
-            ? (saved.lastPauseAt - saved.startedAt) - saved.pausedMs
-            : 0;
+        const refTime = saved.lastPauseAt || saved.lastSavedAt || saved.startedAt;
+        const elapsed = Math.max(0, (refTime - saved.startedAt) - (saved.pausedMs || 0));
         const completedSets = saved.exercises.reduce(
             (sum, ex) => sum + ex.sets.filter(s => s.completed).length, 0
         );
@@ -647,14 +658,9 @@ function renderExerciseCard(exercise, exIdx) {
                 <span class="px-3 py-1 bg-black text-white rounded-full text-xs font-bold">${escapeHtml(exercise.muscleGroup)}</span>
                 <span class="px-3 py-1 bg-gray-200 text-gray-700 rounded-full text-xs font-bold">${escapeHtml(exercise.equipment)}</span>
                 <span class="px-3 py-1 bg-cream text-gray-600 rounded-full text-xs font-bold">
-                    ${exercise.targetReps} reps &bull; ${exercise.restSeconds}s rest
+                    ${escapeHtml(exercise.targetReps)} reps &bull; ${exercise.restSeconds}s rest
                 </span>
             </div>
-            ${exercise.notes ? `
-                <div class="mt-4 bg-cream rounded-xl p-4 border border-gray-200">
-                    <p class="text-[10px] font-bold text-gray-400 uppercase tracking-wider mb-1">💡 Coach Notes</p>
-                    <p class="text-sm text-gray-700 leading-relaxed">${escapeHtml(exercise.notes)}</p>
-                </div>` : ''}
         </div>`;
 }
 
@@ -690,7 +696,7 @@ function renderSetsSection(exercise, exIdx) {
                             ${set.setNumber}
                         </div>
                         <span class="font-black text-dark text-sm">Set ${set.setNumber}</span>
-                        <span class="text-xs text-gray-500">Target: ${exercise.targetReps} reps</span>
+                        <span class="text-xs text-gray-500">Target: ${escapeHtml(exercise.targetReps)} reps</span>
                     </div>
                     <div class="flex flex-wrap items-end gap-3">
                         <div class="flex flex-col">
@@ -722,7 +728,7 @@ function renderSetsSection(exercise, exIdx) {
                 <div class="w-8 h-8 rounded-full bg-gray-200 text-gray-500 flex items-center justify-center font-bold text-sm shrink-0">
                     ${set.setNumber}
                 </div>
-                <span class="text-sm text-gray-500">Set ${set.setNumber} &bull; ${exercise.targetReps} reps</span>
+                <span class="text-sm text-gray-500">Set ${set.setNumber} &bull; ${escapeHtml(exercise.targetReps)} reps</span>
             </div>`;
     }).join('');
 
@@ -786,18 +792,24 @@ function renderNavigationBar(allDone) {
     const totalExercises = session.exercises.length;
     const hasPrev = exIdx > 0;
 
-    // Find next exercise with uncompleted sets
-    const hasNextExercise = session.exercises.findIndex(
+    // Find next exercise with uncompleted sets (forward first, then wrap around)
+    let nextExIdx = session.exercises.findIndex(
         (ex, idx) => idx > exIdx && ex.sets.some(s => !s.completed)
-    ) !== -1;
+    );
+    if (nextExIdx === -1) {
+        nextExIdx = session.exercises.findIndex(
+            (ex, idx) => idx !== exIdx && ex.sets.some(s => !s.completed)
+        );
+    }
+    const hasNextExercise = nextExIdx !== -1;
 
     if (allDone) {
         return `
             <div class="bg-gradient-to-r from-emerald-50 to-teal-50 rounded-3xl p-6 border-2 border-emerald-200 text-center shadow-sm">
-                <p class="text-emerald-700 font-bold text-sm mb-3">🎉 All sets completed!</p>
+                <p class="text-emerald-700 font-bold text-sm mb-3">All sets completed!</p>
                 <button data-action="finish"
                     class="px-8 py-3 bg-emerald-600 text-white rounded-full font-black text-base hover:bg-emerald-700 hover:scale-105 active:scale-95 transition cursor-pointer shadow-lg">
-                    Complete Workout 🏁
+                    Complete Workout
                 </button>
             </div>`;
     }
@@ -816,7 +828,7 @@ function renderNavigationBar(allDone) {
                     Finish Early
                 </button>
                 ${hasNextExercise ? `
-                    <button data-action="go-exercise" data-exercise-index="${session.exercises.findIndex((ex, idx) => idx > exIdx && ex.sets.some(s => !s.completed))}"
+                    <button data-action="go-exercise" data-exercise-index="${nextExIdx}"
                         class="px-5 py-2.5 bg-black text-white rounded-full font-bold text-sm hover:bg-gray-800 hover:scale-105 active:scale-95 transition cursor-pointer shadow-md">
                         Next Exercise →
                     </button>` : ''}
@@ -843,7 +855,7 @@ function renderCompletionScreen(record, elapsedMs) {
 
                     <div>
                         <h2 class="text-3xl sm:text-4xl font-black text-dark">
-                            ${record.status === 'completed' ? 'Workout Complete! 🎉' : 'Session Saved ✓'}
+                            ${record.status === 'completed' ? 'Workout Complete!' : 'Session Saved ✓'}
                         </h2>
                         <p class="text-gray-500 mt-2 text-sm">${escapeHtml(record.routineName)} &bull; ${escapeHtml(record.dayName)}</p>
                     </div>
@@ -950,8 +962,10 @@ function handleCompleteSet(target) {
     const setIdx = parseInt(target.dataset.setIndex, 10);
     const repsInput = container.querySelector(`#reps-input-${exIdx}-${setIdx}`);
     const weightInput = container.querySelector(`#weight-input-${exIdx}-${setIdx}`);
-    const reps = repsInput ? parseInt(repsInput.value, 10) || 0 : 0;
-    const weight = weightInput ? parseFloat(weightInput.value) || null : null;
+    const parsedReps = repsInput ? parseInt(repsInput.value, 10) : 0;
+    const reps = !isNaN(parsedReps) && parsedReps > 0 ? parsedReps : 0;
+    const parsedWeight = weightInput ? parseFloat(weightInput.value) : NaN;
+    const weight = !isNaN(parsedWeight) && parsedWeight > 0 ? parsedWeight : null;
     completeSet(exIdx, setIdx, reps, weight);
 }
 
@@ -993,6 +1007,15 @@ export function initTracker() {
     document.addEventListener('visibilitychange', () => {
         if (document.visibilityState === 'visible' && session) {
             renderActiveWorkout();
+        }
+    });
+
+    // Update weight unit labels if preferences change while active session is running
+    window.addEventListener('preferences-updated', () => {
+        if (session) {
+            renderActiveWorkout();
+        } else {
+            renderStartScreen();
         }
     });
 }

@@ -22,8 +22,7 @@ export const DEFAULT_SCHEDULE = [
                 sets: 4,
                 reps: '8-10',
                 duration: '',
-                rest: '90s',
-                notes: 'Retract scapulae and maintain 5-point body contact.'
+                rest: '90s'
             },
             {
                 id: 'incline-dumbbell-press',
@@ -33,8 +32,7 @@ export const DEFAULT_SCHEDULE = [
                 sets: 3,
                 reps: '10-12',
                 duration: '',
-                rest: '75s',
-                notes: 'Deep stretch at bottom, squeeze chest at top.'
+                rest: '75s'
             },
             {
                 id: 'tricep-rope-pushdown',
@@ -44,8 +42,7 @@ export const DEFAULT_SCHEDULE = [
                 sets: 3,
                 reps: '12-15',
                 duration: '',
-                rest: '60s',
-                notes: 'Flare ropes outward at peak contraction.'
+                rest: '60s'
             }
         ]
     },
@@ -64,8 +61,7 @@ export const DEFAULT_SCHEDULE = [
                 sets: 4,
                 reps: '6-10',
                 duration: '',
-                rest: '90s',
-                notes: 'Full dead-hang stretch at bottom, drive elbows down.'
+                rest: '90s'
             },
             {
                 id: 'barbell-bent-over-row',
@@ -75,8 +71,7 @@ export const DEFAULT_SCHEDULE = [
                 sets: 4,
                 reps: '8-10',
                 duration: '',
-                rest: '90s',
-                notes: 'Hinge at 45 degrees, pull barbell to lower ribcage.'
+                rest: '90s'
             },
             {
                 id: 'barbell-bicep-curl',
@@ -86,8 +81,7 @@ export const DEFAULT_SCHEDULE = [
                 sets: 3,
                 reps: '10-12',
                 duration: '',
-                rest: '60s',
-                notes: 'Pin elbows to ribs and control the eccentric phase.'
+                rest: '60s'
             }
         ]
     },
@@ -114,8 +108,7 @@ export const DEFAULT_SCHEDULE = [
                 sets: 4,
                 reps: '6-8',
                 duration: '',
-                rest: '120s',
-                notes: 'Hit parallel depth, push knees out in line with toes.'
+                rest: '120s'
             },
             {
                 id: 'romanian-deadlift',
@@ -125,8 +118,7 @@ export const DEFAULT_SCHEDULE = [
                 sets: 3,
                 reps: '8-10',
                 duration: '',
-                rest: '90s',
-                notes: 'Hinge hips backwards, feel stretch in hamstrings.'
+                rest: '90s'
             },
             {
                 id: 'hanging-leg-raise',
@@ -136,8 +128,7 @@ export const DEFAULT_SCHEDULE = [
                 sets: 3,
                 reps: '12-15',
                 duration: '',
-                rest: '60s',
-                notes: 'Avoid swinging; initiate pull with abdominal brace.'
+                rest: '60s'
             }
         ]
     },
@@ -156,8 +147,7 @@ export const DEFAULT_SCHEDULE = [
                 sets: 4,
                 reps: '6-8',
                 duration: '',
-                rest: '90s',
-                notes: 'Brace glutes and core; press directly overhead.'
+                rest: '90s'
             },
             {
                 id: 'dumbbell-lateral-raise',
@@ -167,8 +157,7 @@ export const DEFAULT_SCHEDULE = [
                 sets: 4,
                 reps: '12-15',
                 duration: '',
-                rest: '60s',
-                notes: 'Lead with elbows with slight forward torso lean.'
+                rest: '60s'
             },
             {
                 id: 'hammer-curl',
@@ -178,8 +167,7 @@ export const DEFAULT_SCHEDULE = [
                 sets: 3,
                 reps: '10-12',
                 duration: '',
-                rest: '60s',
-                notes: 'Neutral grip emphasizing brachialis and forearm.'
+                rest: '60s'
             }
         ]
     },
@@ -227,15 +215,14 @@ export function getSchedule() {
                 if (!Array.isArray(day.exercises)) {
                     day.exercises = [];
                 }
+                day.exercises = day.exercises.filter(ex => ex && typeof ex === 'object');
                 day.exercises.forEach((ex, exIdx) => {
-                    if (!ex || typeof ex !== 'object') return;
                     if (!ex.id) ex.id = `ex-${day.dayId}-${exIdx}`;
                     if (!ex.name) ex.name = 'Exercise';
-                    if (ex.sets === undefined || ex.sets === null) ex.sets = 3;
+                    ex.sets = Math.max(1, Math.min(10, parseInt(ex.sets, 10) || 3));
                     if (ex.reps === undefined || ex.reps === null) ex.reps = '10-12';
                     if (ex.duration === undefined || ex.duration === null) ex.duration = '';
                     if (ex.rest === undefined || ex.rest === null) ex.rest = '90s';
-                    if (ex.notes === undefined || ex.notes === null) ex.notes = '';
                 });
             });
             return parsed;
@@ -320,8 +307,7 @@ export function addExerciseToDay(dayId, exerciseData) {
             sets: exerciseData.defaultSets || 3,
             reps: exerciseData.defaultReps || '10-12',
             duration: exerciseData.duration || (exerciseData.defaultReps && /^\d[\d\s\-]*s$/i.test(exerciseData.defaultReps.trim()) ? exerciseData.defaultReps : ''),
-            rest: exerciseData.rest || '90s',
-            notes: exerciseData.notes || exerciseData.description || ''
+            rest: exerciseData.rest || '90s'
         });
         saveSchedule(schedule);
     }
@@ -371,8 +357,7 @@ export function updateFullDayRoutine(dayId, { routineName, isRest, exercises }) 
             sets: Math.max(1, Math.min(10, parseInt(ex.sets, 10) || 3)),
             reps: String(ex.reps || '10-12').trim(),
             duration: String(ex.duration || '').trim(),
-            rest: String(ex.rest || '90s').trim(),
-            notes: String(ex.notes || '').trim()
+            rest: String(ex.rest || '90s').trim()
         }));
     }
     saveSchedule(schedule);
@@ -430,10 +415,14 @@ export function savePreferences(prefs) {
     try {
         const current = getPreferences();
         const updated = {
-            weightUnit: prefs.weightUnit === 'lbs' ? 'lbs' : 'kg',
+            weightUnit: prefs.weightUnit !== undefined
+                ? (prefs.weightUnit === 'lbs' ? 'lbs' : 'kg')
+                : current.weightUnit,
             weeklyGoal: Math.max(1, Math.min(7, parseInt(prefs.weeklyGoal, 10) || current.weeklyGoal)),
             soundEnabled: prefs.soundEnabled !== undefined ? Boolean(prefs.soundEnabled) : current.soundEnabled,
-            chartPeriod: prefs.chartPeriod === '4w' ? '4w' : '7d'
+            chartPeriod: prefs.chartPeriod !== undefined
+                ? (prefs.chartPeriod === '4w' ? '4w' : '7d')
+                : current.chartPeriod
         };
         localStorage.setItem(PREFERENCES_STORAGE_KEY, JSON.stringify(updated));
         window.dispatchEvent(new CustomEvent('preferences-updated', { detail: updated }));
@@ -468,9 +457,16 @@ export function getActiveSession() {
             return null;
         }
         // Sanitize numeric fields to guard against corrupt state
-        session.pausedMs = Number(session.pausedMs) || 0;
-        session.currentExerciseIndex = Math.max(0, Number(session.currentExerciseIndex) || 0);
-        session.currentSetIndex = Math.max(0, Number(session.currentSetIndex) || 0);
+        session.pausedMs = Math.max(0, Number(session.pausedMs) || 0);
+        session.currentExerciseIndex = Math.min(
+            session.exercises.length - 1,
+            Math.max(0, Number(session.currentExerciseIndex) || 0)
+        );
+        const activeEx = session.exercises[session.currentExerciseIndex];
+        const maxSetIdx = activeEx && Array.isArray(activeEx.sets) && activeEx.sets.length > 0
+            ? activeEx.sets.length - 1
+            : 0;
+        session.currentSetIndex = Math.min(maxSetIdx, Math.max(0, Number(session.currentSetIndex) || 0));
         return session;
     } catch (e) {
         console.warn('Failed to parse active session, clearing safely.', e);

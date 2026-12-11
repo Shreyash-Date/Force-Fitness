@@ -11,6 +11,7 @@ let currentSearch = '';
 let currentMuscle = 'All';
 let currentEquipment = 'All';
 let currentDifficulty = 'All';
+const recentlyAddedIds = new Map();
 
 export function initLibrary() {
     renderLibraryFilters();
@@ -45,7 +46,7 @@ function renderLibraryFilters() {
                             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"></path>
                         </svg>
                     </span>
-                    ${currentSearch ? `<button id="clear-search-btn" class="absolute right-3.5 top-2.5 text-xs text-gray-400 hover:text-black">✕</button>` : ''}
+                    ${`<button id="clear-search-btn" type="button" class="absolute right-3.5 top-2.5 text-xs text-gray-400 hover:text-black cursor-pointer ${currentSearch ? '' : 'hidden'}" aria-label="Clear search">✕</button>`}
                 </div>
 
                 <!-- Dropdowns -->
@@ -90,14 +91,17 @@ function renderLibraryFilters() {
 
     // Attach filter event listeners
     const searchInput = document.getElementById('exercise-search-input');
+    const clearBtn = document.getElementById('clear-search-btn');
     if (searchInput) {
         searchInput.addEventListener('input', (e) => {
-            currentSearch = e.target.value.trim();
+            currentSearch = e.target.value;
+            if (clearBtn) {
+                clearBtn.classList.toggle('hidden', !currentSearch.trim());
+            }
             renderLibraryList();
         });
     }
 
-    const clearBtn = document.getElementById('clear-search-btn');
     if (clearBtn) {
         clearBtn.addEventListener('click', () => {
             currentSearch = '';
@@ -138,8 +142,9 @@ export function renderLibraryList() {
 
     const filtered = EXERCISES.filter(ex => {
         // Search filter
-        if (currentSearch) {
-            const query = currentSearch.toLowerCase();
+        const trimmedSearch = currentSearch.trim();
+        if (trimmedSearch) {
+            const query = trimmedSearch.toLowerCase();
             const matchName = ex.name.toLowerCase().includes(query);
             const matchMuscle = ex.muscleGroup.toLowerCase().includes(query);
             const matchEq = ex.equipment.toLowerCase().includes(query);
@@ -204,11 +209,12 @@ export function renderLibraryList() {
         <div class="space-y-4">
             <div class="flex items-center justify-between text-xs text-gray-500 font-semibold px-1">
                 <span>${countText}</span>
-                <span>Active Target: <strong class="text-dark">${dayLabel}</strong></span>
+                <span>Active Target: <strong class="text-dark">${escapeHtml(dayLabel)}</strong></span>
             </div>
 
             <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
                 ${filtered.map(ex => {
+                    const isRecentlyAdded = recentlyAddedIds.has(ex.id);
                     return `
                         <div class="bg-white rounded-2xl p-5 border border-gray-200 shadow-sm hover:shadow-md hover:-translate-y-1 transition flex flex-col justify-between">
                             <div>
@@ -239,8 +245,8 @@ export function renderLibraryList() {
                                     ${escapeHtml(ex.difficulty)} • ${ex.defaultSets}×${escapeHtml(ex.defaultReps)}
                                 </span>
                                 <button type="button" data-exercise-id="${ex.id}"
-                                    class="add-to-day-btn px-4 py-1.5 bg-gray-dark text-white rounded-full text-xs font-bold hover:bg-black hover:scale-105 active:scale-95 transition cursor-pointer flex items-center gap-1">
-                                    <span>+ Add to ${dayLabel}</span>
+                                    class="add-to-day-btn px-4 py-1.5 ${isRecentlyAdded ? 'bg-green-600' : 'bg-gray-dark hover:bg-black'} text-white rounded-full text-xs font-bold hover:scale-105 active:scale-95 transition cursor-pointer flex items-center gap-1">
+                                    <span>${isRecentlyAdded ? '✓ Added!' : `+ Add to ${escapeHtml(dayLabel)}`}</span>
                                 </button>
                             </div>
                         </div>
@@ -258,23 +264,17 @@ export function renderLibraryList() {
             const exercise = EXERCISES.find(e => e.id === exerciseId);
             if (!exercise) return;
 
+            if (recentlyAddedIds.has(exerciseId)) {
+                clearTimeout(recentlyAddedIds.get(exerciseId));
+            }
+            const timerId = setTimeout(() => {
+                recentlyAddedIds.delete(exerciseId);
+                renderLibraryList();
+            }, 1000);
+            recentlyAddedIds.set(exerciseId, timerId);
+
             const currentDayId = getSelectedDayId();
             addExerciseToDay(currentDayId, exercise);
-
-            // Button feedback
-            const originalText = btn.innerHTML;
-            btn.innerHTML = `<span>✓ Added!</span>`;
-            btn.classList.add('bg-green-600');
-            btn.classList.remove('bg-gray-dark', 'hover:bg-black');
-
-            setTimeout(() => {
-                btn.innerHTML = originalText;
-                btn.classList.remove('bg-green-600');
-                btn.classList.add('bg-gray-dark', 'hover:bg-black');
-            }, 1000);
-
-            // Dispatch global event for schedule sync
-            window.dispatchEvent(new CustomEvent('schedule-updated'));
         });
     });
 }

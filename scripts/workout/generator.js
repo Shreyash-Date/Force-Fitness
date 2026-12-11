@@ -13,6 +13,7 @@
 import { EXERCISES } from './exercises-data.js';
 import { escapeHtml } from './utils.js';
 import { replaceSchedule, setSelectedDayId } from './storage.js';
+import { isEditingActive, cancelEditing } from './editor.js';
 
 let isGeneratorOpen = false;
 let previewSchedule = null;
@@ -273,6 +274,7 @@ function attachGeneratorEvents(modal) {
     // Dynamic style update for radio option cards
     modal.querySelectorAll('.generator-option-card input[type="radio"]').forEach(radio => {
         radio.addEventListener('change', () => {
+            previewSchedule = null;
             const groupName = radio.name;
             modal.querySelectorAll(`input[name="${groupName}"]`).forEach(r => {
                 const card = r.closest('.generator-option-card');
@@ -306,15 +308,15 @@ function attachGeneratorEvents(modal) {
             const config = collectGeneratorInputs(modal);
             if (!config) return;
 
-            const scheduleToApply = previewSchedule || createScheduleFromConfig(config);
-            replaceSchedule(scheduleToApply);
+            if (isEditingActive()) {
+                cancelEditing();
+            }
+
+            const scheduleToApply = createScheduleFromConfig(config);
             setSelectedDayId('monday');
+            replaceSchedule(scheduleToApply);
 
             closeGeneratorModal();
-
-            // Trigger global updates
-            window.dispatchEvent(new CustomEvent('schedule-updated'));
-            window.dispatchEvent(new CustomEvent('selected-day-changed', { detail: { dayId: 'monday' } }));
 
             showGlobalToast('New workout schedule generated & applied successfully!');
         });
@@ -371,29 +373,24 @@ export function createScheduleFromConfig(config) {
     let targetSets = 3;
     let targetReps = '10-12';
     let targetRest = '90s';
-    let goalNote = '';
 
     if (goal === 'hypertrophy') {
         targetSets = experience === 'advanced' ? 4 : 3;
         targetReps = '8-12';
         targetRest = '75s';
-        goalNote = 'Focus on 3s eccentric tempo and maximum stretch under tension.';
     } else if (goal === 'strength') {
         targetSets = experience === 'beginner' ? 3 : 4;
         targetReps = '4-6';
         targetRest = '120s';
-        goalNote = 'Compound strength focus. Maintain solid brace and explosive drive.';
     } else if (goal === 'fat_loss') {
         targetSets = 3;
         targetReps = '12-15';
         targetRest = '45s';
-        goalNote = 'Maintain elevated heart rate. Strict rest intervals.';
     } else {
         // general fitness
         targetSets = 3;
         targetReps = '10-12';
         targetRest = '60s';
-        goalNote = 'Controlled form, full range of motion, and mindful breathing.';
     }
 
     // Generate 7-day templates with sensible recovery days
@@ -419,7 +416,7 @@ export function createScheduleFromConfig(config) {
             template.focusMuscles,
             allowedExercises,
             exCountPerSession,
-            { targetSets, targetReps, targetRest, goalNote }
+            { targetSets, targetReps, targetRest }
         );
 
         return {
@@ -516,8 +513,7 @@ function pickExercisesForMuscles(muscles, allowedPool, count, params) {
                 sets: params.targetSets,
                 reps: pick.defaultReps && /^\d[\d\s\-]*s$/i.test(pick.defaultReps.trim()) ? pick.defaultReps : params.targetReps,
                 duration: pick.defaultReps && /^\d[\d\s\-]*s$/i.test(pick.defaultReps.trim()) ? pick.defaultReps : '',
-                rest: params.targetRest,
-                notes: `${params.goalNote} ${pick.description || ''}`.trim()
+                rest: params.targetRest
             });
         }
         muscleIdx++;
@@ -537,8 +533,7 @@ function pickExercisesForMuscles(muscles, allowedPool, count, params) {
                 sets: params.targetSets,
                 reps: pick.defaultReps && /^\d[\d\s\-]*s$/i.test(pick.defaultReps.trim()) ? pick.defaultReps : params.targetReps,
                 duration: pick.defaultReps && /^\d[\d\s\-]*s$/i.test(pick.defaultReps.trim()) ? pick.defaultReps : '',
-                rest: params.targetRest,
-                notes: params.goalNote
+                rest: params.targetRest
             });
         }
     }
@@ -578,16 +573,16 @@ function renderSchedulePreview(modal, schedule, config) {
             <!-- 7-Day Preview Grid -->
             <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 lg:grid-cols-7 gap-2">
                 ${schedule.map(d => `
-                    <div class="p-3 rounded-xl border ${
+                    <div class="p-3 rounded-xl border min-w-0 overflow-hidden ${
                         d.isRest ? 'bg-cream border-gray-200 text-gray-500' : 'bg-white border-gray-300 text-dark shadow-sm'
                     } flex flex-col justify-between min-h-28">
-                        <div>
-                            <div class="flex items-center justify-between font-bold text-xs mb-1">
-                                <span>${escapeHtml(d.dayName)}</span>
-                                <span class="text-[9px] px-1.5 py-0.2 rounded font-black ${d.isRest ? 'bg-amber-100 text-amber-800' : 'bg-black text-white'}">
-                                    D${d.dayNumber}
+                        <div class="min-w-0">
+                            <div class="flex items-center justify-between gap-1 mb-1">
+                                <span class="text-[9px] px-1.5 py-0.5 rounded font-black shrink-0 ${d.isRest ? 'bg-amber-100 text-amber-800' : 'bg-black text-white'}">
+                                    Day ${d.dayNumber}
                                 </span>
                             </div>
+                            <div class="font-bold text-xs truncate mb-0.5">${escapeHtml(d.dayName)}</div>
                             <h4 class="text-xs font-black line-clamp-2 leading-tight">
                                 ${escapeHtml(d.routineName)}
                             </h4>

@@ -110,6 +110,11 @@ function calculateBMI() {
 $("#calc").addEventListener("click", calculateBMI);
 
 $("#clear").addEventListener("click", () => {
+    if (animationTimer) {
+        clearInterval(animationTimer);
+        animationTimer = null;
+    }
+
     height.value = "";
     weight.value = "";
     age.value = "";

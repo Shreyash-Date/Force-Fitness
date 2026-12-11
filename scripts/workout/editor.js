@@ -1,7 +1,7 @@
 /**
  * Force Fitness — Workout Editor (Phase 3)
  * Full-featured interactive editor for custom routine names, exercise selection,
- * removal, reordering, sets, reps, duration, rest intervals, and coaching notes.
+ * removal, reordering, sets, reps, duration, and rest intervals.
  */
 
 import { getDay, updateFullDayRoutine } from './storage.js';
@@ -48,7 +48,6 @@ export function startEditing(dayId) {
         if (ex.reps === undefined || ex.reps === null) ex.reps = '10-12';
         if (ex.duration === undefined || ex.duration === null) ex.duration = '';
         if (ex.rest === undefined || ex.rest === null) ex.rest = '90s';
-        if (ex.notes === undefined || ex.notes === null) ex.notes = '';
     });
 
     renderEditorUI();
@@ -84,7 +83,6 @@ export function saveEditing() {
     activeDayId = null;
 
     showEditorNotification('Workout routine saved successfully!', 'success');
-    window.dispatchEvent(new CustomEvent('schedule-updated', { detail: { dayId: savedDayId } }));
     window.dispatchEvent(new CustomEvent('editor-closed', { detail: { saved: true, dayId: savedDayId } }));
     return true;
 }
@@ -211,7 +209,7 @@ export function renderEditorUI() {
                                 Exercises in Routine (${exCount})
                             </h3>
                             <p class="text-xs text-gray-500">
-                                Reorder movements using ↑ ↓ arrows. Customize sets, reps, duration, rest intervals, and coaching cues.
+                                Reorder movements using ↑ ↓ arrows. Customize sets, reps, duration, and rest intervals.
                             </p>
                         </div>
 
@@ -298,7 +296,7 @@ export function renderEditorUI() {
                                                 Sets (1-10)
                                             </label>
                                             <input type="number" min="1" max="10" data-field="sets" data-index="${idx}"
-                                                value="${ex.sets || 3}"
+                                                value="${ex.sets !== undefined && ex.sets !== null ? ex.sets : 3}"
                                                 class="editor-field-input w-full bg-cream border border-gray-300 rounded-xl px-3 py-1.5 text-xs font-bold text-dark focus:bg-white focus:outline-none focus:ring-2 focus:ring-black">
                                         </div>
 
@@ -308,7 +306,7 @@ export function renderEditorUI() {
                                                 Target Reps
                                             </label>
                                             <input type="text" data-field="reps" data-index="${idx}"
-                                                value="${escapeHtml(ex.reps || '10-12')}"
+                                                value="${escapeHtml(ex.reps !== undefined && ex.reps !== null ? ex.reps : '10-12')}"
                                                 placeholder="e.g. 8-10 or AMRAP"
                                                 class="editor-field-input w-full bg-cream border border-gray-300 rounded-xl px-3 py-1.5 text-xs font-bold text-dark focus:bg-white focus:outline-none focus:ring-2 focus:ring-black">
                                         </div>
@@ -340,17 +338,6 @@ export function renderEditorUI() {
                                                 <option value="180s" ${ex.rest === '180s' ? 'selected' : ''}>180 sec (Max Power)</option>
                                             </select>
                                         </div>
-                                    </div>
-
-                                    <!-- Coaching Notes / Form Cues -->
-                                    <div>
-                                        <label class="block text-[11px] font-bold text-gray-500 uppercase tracking-wider mb-1">
-                                            Coaching Notes / Form Cues:
-                                        </label>
-                                        <input type="text" data-field="notes" data-index="${idx}"
-                                            value="${escapeHtml(ex.notes || '')}"
-                                            placeholder="e.g. 3-sec eccentric tempo, full lockout, squeeze peak contraction"
-                                            class="editor-field-input w-full bg-cream border border-gray-300 rounded-xl px-3 py-1.5 text-xs text-dark focus:bg-white focus:outline-none focus:ring-2 focus:ring-black">
                                     </div>
 
                                 </div>
@@ -541,10 +528,10 @@ function closeExercisePickerModal() {
     }
 }
 
-function renderPickerModalContent(modal) {
-    const filtered = EXERCISES.filter(ex => {
-        if (pickerSearch) {
-            const q = pickerSearch.toLowerCase();
+function getFilteredPickerExercises() {
+    const q = pickerSearch.trim().toLowerCase();
+    return EXERCISES.filter(ex => {
+        if (q) {
             const mName = ex.name.toLowerCase().includes(q);
             const mMuscle = ex.muscleGroup.toLowerCase().includes(q);
             const mEq = ex.equipment.toLowerCase().includes(q);
@@ -554,7 +541,93 @@ function renderPickerModalContent(modal) {
         if (pickerEquipment !== 'All' && ex.equipment !== pickerEquipment) return false;
         return true;
     });
+}
 
+function renderPickerResults(modal) {
+    const filtered = getFilteredPickerExercises();
+    const resultsContainer = modal.querySelector('#picker-results-container');
+    const countSpan = modal.querySelector('#picker-results-count');
+    if (countSpan) {
+        countSpan.textContent = `Showing ${filtered.length} of ${EXERCISES.length} exercises`;
+    }
+    if (!resultsContainer) return;
+
+    resultsContainer.innerHTML = filtered.length === 0 ? `
+        <div class="p-8 text-center text-gray-500 text-xs">
+            No exercises match your filter criteria.
+        </div>
+    ` : `
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            ${filtered.map(ex => {
+                const isAlreadyIn = draftRoutine && draftRoutine.exercises.some(e => e.id === ex.id);
+                return `
+                    <div class="p-3.5 rounded-2xl border border-gray-200 hover:border-gray-400 bg-white shadow-sm flex flex-col justify-between transition">
+                        <div>
+                            <div class="flex items-center justify-between gap-1 mb-1.5">
+                                <span class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-black text-white">
+                                    ${escapeHtml(ex.muscleGroup)}
+                                </span>
+                                <span class="text-[10px] font-semibold text-gray-500">
+                                    ${escapeHtml(ex.equipment)}
+                                </span>
+                            </div>
+                            <h4 class="text-sm font-black text-dark">${escapeHtml(ex.name)}</h4>
+                            <p class="text-[11px] text-gray-500 line-clamp-2 mt-1 leading-snug">
+                                ${escapeHtml(ex.description)}
+                            </p>
+                        </div>
+
+                        <div class="mt-3 pt-2 border-t border-gray-100 flex items-center justify-between">
+                            <span class="text-[10px] font-bold text-gray-400">
+                                ${ex.defaultSets} sets × ${escapeHtml(ex.defaultReps)}
+                            </span>
+                            <button type="button" data-add-to-draft="${ex.id}"
+                                class="picker-add-btn px-3 py-1 rounded-full text-xs font-bold transition cursor-pointer ${
+                                    isAlreadyIn
+                                        ? 'bg-cream text-dark border border-gray-300 hover:bg-gray-200'
+                                        : 'bg-black text-white hover:bg-gray-800'
+                                }">
+                                ${isAlreadyIn ? '+ Add Again' : '+ Add'}
+                            </button>
+                        </div>
+                    </div>
+                `;
+            }).join('')}
+        </div>
+    `;
+
+    resultsContainer.querySelectorAll('.picker-add-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+            const exId = btn.getAttribute('data-add-to-draft');
+            const exercise = EXERCISES.find(e => e.id === exId);
+            if (!exercise || !draftRoutine) return;
+
+            draftRoutine.exercises.push({
+                id: exercise.id,
+                name: exercise.name,
+                muscleGroup: exercise.muscleGroup,
+                equipment: exercise.equipment,
+                sets: exercise.defaultSets || 3,
+                reps: exercise.defaultReps || '10-12',
+                duration: exercise.defaultReps && /^\d[\d\s\-]*s$/i.test(exercise.defaultReps.trim()) ? exercise.defaultReps : '',
+                rest: '90s'
+            });
+
+            btn.textContent = '✓ Added!';
+            btn.classList.remove('bg-cream', 'text-dark', 'border', 'border-gray-300', 'bg-black');
+            btn.classList.add('bg-emerald-600', 'text-white');
+            setTimeout(() => {
+                if (modal && !modal.classList.contains('hidden')) {
+                    renderPickerResults(modal);
+                }
+            }, 600);
+
+            renderEditorUI();
+        });
+    });
+}
+
+function renderPickerModalContent(modal) {
     modal.innerHTML = `
         <div class="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/60 backdrop-blur-sm animate-fadeIn">
             <div class="bg-white rounded-3xl max-w-3xl w-full max-h-[90vh] flex flex-col shadow-2xl border border-gray-200 overflow-hidden">
@@ -600,55 +673,11 @@ function renderPickerModalContent(modal) {
                 </div>
 
                 <!-- Modal Exercise List Grid -->
-                <div class="flex-1 overflow-y-auto p-4 sm:p-6 space-y-3">
-                    ${filtered.length === 0 ? `
-                        <div class="p-8 text-center text-gray-500 text-xs">
-                            No exercises match your filter criteria.
-                        </div>
-                    ` : `
-                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
-                            ${filtered.map(ex => {
-                                const isAlreadyIn = draftRoutine && draftRoutine.exercises.some(e => e.id === ex.id);
-                                return `
-                                    <div class="p-3.5 rounded-2xl border border-gray-200 hover:border-gray-400 bg-white shadow-sm flex flex-col justify-between transition">
-                                        <div>
-                                            <div class="flex items-center justify-between gap-1 mb-1.5">
-                                                <span class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-black text-white">
-                                                    ${escapeHtml(ex.muscleGroup)}
-                                                </span>
-                                                <span class="text-[10px] font-semibold text-gray-500">
-                                                    ${escapeHtml(ex.equipment)}
-                                                </span>
-                                            </div>
-                                            <h4 class="text-sm font-black text-dark">${escapeHtml(ex.name)}</h4>
-                                            <p class="text-[11px] text-gray-500 line-clamp-2 mt-1 leading-snug">
-                                                ${escapeHtml(ex.description)}
-                                            </p>
-                                        </div>
-
-                                        <div class="mt-3 pt-2 border-t border-gray-100 flex items-center justify-between">
-                                            <span class="text-[10px] font-bold text-gray-400">
-                                                ${ex.defaultSets} sets × ${escapeHtml(ex.defaultReps)}
-                                            </span>
-                                            <button type="button" data-add-to-draft="${ex.id}"
-                                                class="picker-add-btn px-3 py-1 rounded-full text-xs font-bold transition cursor-pointer ${
-                                                    isAlreadyIn
-                                                        ? 'bg-cream text-dark border border-gray-300 hover:bg-gray-200'
-                                                        : 'bg-black text-white hover:bg-gray-800'
-                                                }">
-                                                ${isAlreadyIn ? '+ Add Again' : '+ Add'}
-                                            </button>
-                                        </div>
-                                    </div>
-                                `;
-                            }).join('')}
-                        </div>
-                    `}
-                </div>
+                <div id="picker-results-container" class="flex-1 overflow-y-auto p-4 sm:p-6 space-y-3"></div>
 
                 <!-- Modal Footer -->
                 <div class="p-4 border-t border-gray-200 bg-gray-50 flex items-center justify-between text-xs text-gray-500">
-                    <span>Showing ${filtered.length} of ${EXERCISES.length} exercises</span>
+                    <span id="picker-results-count"></span>
                     <button id="picker-done-btn" type="button"
                         class="px-5 py-2 bg-black text-white font-bold rounded-full hover:bg-gray-800 transition cursor-pointer">
                         Done
@@ -658,6 +687,8 @@ function renderPickerModalContent(modal) {
             </div>
         </div>
     `;
+
+    renderPickerResults(modal);
 
     // Modal listeners
     const closeBtn = modal.querySelector('#close-picker-modal-btn');
@@ -669,8 +700,8 @@ function renderPickerModalContent(modal) {
     const searchInput = modal.querySelector('#picker-search-input');
     if (searchInput) {
         searchInput.addEventListener('input', (e) => {
-            pickerSearch = e.target.value.trim();
-            renderPickerModalContent(modal);
+            pickerSearch = e.target.value;
+            renderPickerResults(modal);
         });
     }
 
@@ -678,44 +709,22 @@ function renderPickerModalContent(modal) {
     if (eqSelect) {
         eqSelect.addEventListener('change', (e) => {
             pickerEquipment = e.target.value;
-            renderPickerModalContent(modal);
+            renderPickerResults(modal);
         });
     }
 
     modal.querySelectorAll('.picker-muscle-pill').forEach(pill => {
         pill.addEventListener('click', () => {
             pickerMuscle = pill.getAttribute('data-picker-muscle') || 'All';
-            renderPickerModalContent(modal);
-        });
-    });
-
-    modal.querySelectorAll('.picker-add-btn').forEach(btn => {
-        btn.addEventListener('click', () => {
-            const exId = btn.getAttribute('data-add-to-draft');
-            const exercise = EXERCISES.find(e => e.id === exId);
-            if (!exercise || !draftRoutine) return;
-
-            draftRoutine.exercises.push({
-                id: exercise.id,
-                name: exercise.name,
-                muscleGroup: exercise.muscleGroup,
-                equipment: exercise.equipment,
-                sets: exercise.defaultSets || 3,
-                reps: exercise.defaultReps || '10-12',
-                duration: exercise.defaultReps && /^\d[\d\s\-]*s$/i.test(exercise.defaultReps.trim()) ? exercise.defaultReps : '',
-                rest: '90s',
-                notes: exercise.description || ''
+            modal.querySelectorAll('.picker-muscle-pill').forEach(p => {
+                const isSelected = p.getAttribute('data-picker-muscle') === pickerMuscle;
+                p.classList.toggle('bg-black', isSelected);
+                p.classList.toggle('text-white', isSelected);
+                p.classList.toggle('bg-gray-100', !isSelected);
+                p.classList.toggle('text-gray-700', !isSelected);
+                p.classList.toggle('hover:bg-gray-200', !isSelected);
             });
-
-            // Brief feedback
-            btn.textContent = '✓ Added!';
-            btn.classList.add('bg-emerald-600', 'text-white');
-            setTimeout(() => {
-                renderPickerModalContent(modal);
-            }, 600);
-
-            // Update main editor view behind the modal
-            renderEditorUI();
+            renderPickerResults(modal);
         });
     });
 }
