@@ -1425,6 +1425,22 @@
 
         renderPickerResults(modal);
 
+        const backdrop = modal.firstElementChild;
+        if (backdrop) {
+            backdrop.addEventListener('click', (e) => {
+                if (e.target === backdrop) closeExercisePickerModal();
+            });
+        }
+
+        if (!modal.dataset.escBound) {
+            modal.dataset.escBound = 'true';
+            window.addEventListener('keydown', (e) => {
+                if (e.key === 'Escape' && !modal.classList.contains('hidden')) {
+                    closeExercisePickerModal();
+                }
+            });
+        }
+
         const closeBtn = modal.querySelector('#close-picker-modal-btn');
         const doneBtn = modal.querySelector('#picker-done-btn');
         [closeBtn, doneBtn].forEach(b => {
@@ -1464,7 +1480,6 @@
     }
 
     // ─── 5. Smart Plan Generator ───────────────────────────────────────────────
-    let isGeneratorOpen = false;
     let previewSchedule = null;
 
     function initGenerator() {
@@ -1479,7 +1494,6 @@
             modal.id = 'plan-generator-modal';
             document.body.appendChild(modal);
         }
-        isGeneratorOpen = true;
         previewSchedule = null;
         renderGeneratorModal(modal);
         modal.classList.remove('hidden');
@@ -1488,7 +1502,6 @@
     function closeGeneratorModal() {
         const modal = document.getElementById('plan-generator-modal');
         if (modal) modal.classList.add('hidden');
-        isGeneratorOpen = false;
         previewSchedule = null;
     }
 
@@ -1666,6 +1679,22 @@
     }
 
     function attachGeneratorEvents(modal) {
+        const backdrop = modal.firstElementChild;
+        if (backdrop) {
+            backdrop.addEventListener('click', (e) => {
+                if (e.target === backdrop) closeGeneratorModal();
+            });
+        }
+
+        if (!modal.dataset.escBound) {
+            modal.dataset.escBound = 'true';
+            window.addEventListener('keydown', (e) => {
+                if (e.key === 'Escape' && !modal.classList.contains('hidden')) {
+                    closeGeneratorModal();
+                }
+            });
+        }
+
         const closeBtn = modal.querySelector('#close-generator-modal-btn');
         if (closeBtn) closeBtn.addEventListener('click', closeGeneratorModal);
 
@@ -2930,7 +2959,7 @@
         }
 
         return `
-            <div class="flex items-center justify-between gap-3">
+            <div class="flex flex-wrap items-center justify-between gap-3">
                 ${hasPrev ? `
                     <button data-action="go-exercise" data-exercise-index="${exIdx - 1}"
                         class="px-5 py-2.5 bg-white text-gray-700 border-2 border-gray-200 rounded-full font-bold text-sm hover:bg-gray-100 active:scale-95 transition cursor-pointer">
@@ -3526,16 +3555,17 @@
                 </div>
 
                 <div class="grid grid-cols-7 gap-2 sm:gap-4 pt-4 pb-2 items-end min-h-[220px]">
-                    ${chartData.map(col => {
+                    ${chartData.map((col, colIdx) => {
                         const hasWorkout = col.sessionCount > 0;
                         const heightPercent = hasWorkout
                             ? Math.max(18, Math.min(100, Math.round((col.totalMins / maxMins) * 100)))
                             : 6;
                         const durationLabel = col.totalMins > 0 ? `${col.totalMins}m` : '<1m';
+                        const tooltipAlign = colIdx === 0 ? 'left-0' : (colIdx === chartData.length - 1 ? 'right-0' : '');
 
                         return `
-                            <div class="flex flex-col items-center group relative h-full justify-end">
-                                <div class="absolute -top-12 z-20 pointer-events-none opacity-0 group-hover:opacity-100 transition-opacity bg-dark text-white text-[11px] font-bold px-3 py-1.5 rounded-xl shadow-lg whitespace-nowrap">
+                            <div class="flex flex-col items-center group relative h-full justify-end min-w-0">
+                                <div class="absolute -top-12 ${tooltipAlign} z-20 pointer-events-none opacity-0 group-hover:opacity-100 transition-opacity bg-dark text-white text-[11px] font-bold px-3 py-1.5 rounded-xl shadow-lg whitespace-nowrap">
                                     ${hasWorkout ? `${durationLabel} &bull; ${col.totalSets} sets &bull; ${escapeHtml(col.routines.join(', '))}` : 'Rest Day'}
                                 </div>
                                 <div class="mb-2 text-[10px] font-bold text-gray-500 h-4 flex items-center">
@@ -3648,7 +3678,7 @@
                         ${[...records].reverse().map(rec => {
                             const isPR = rec.weight === maxWeight;
                             return `
-                                <div class="px-5 py-3 flex items-center justify-between hover:bg-cream/50 transition text-xs">
+                                <div class="px-5 py-3 flex flex-wrap items-center justify-between gap-2 hover:bg-cream/50 transition text-xs">
                                     <div>
                                         <span class="font-bold text-dark">${formatDatePretty(rec.date)}</span>
                                         <span class="text-gray-400 mx-1.5">&bull;</span>
@@ -4217,11 +4247,11 @@
 
                 ${!day.isRest ? `
                     <div class="space-y-4">
-                        <div class="flex items-center justify-between">
+                        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
                             <h3 class="text-base font-black text-dark">
                                 Scheduled Exercises (${exerciseCount})
                             </h3>
-                            <div class="flex items-center gap-2">
+                            <div class="flex flex-wrap items-center gap-2">
                                 <button id="open-editor-quick-btn" type="button"
                                     class="px-3.5 py-1.5 bg-cream border border-gray-300 text-dark rounded-full text-xs font-bold hover:bg-gray-200 transition flex items-center gap-1 cursor-pointer">
                                     <span>Full Editor</span>
@@ -4455,35 +4485,6 @@
                 }
             });
         });
-
-        // Mobile nav toggle if present
-        const menuBtn = document.getElementById('menuBtn');
-        const mobileMenu = document.getElementById('mobileMenu');
-        if (menuBtn && mobileMenu) {
-            const lines = menuBtn.querySelectorAll('.line');
-            menuBtn.addEventListener('click', () => {
-                const isOpen = mobileMenu.classList.toggle('opacity-100');
-                mobileMenu.classList.toggle('translate-y-0', isOpen);
-                mobileMenu.classList.toggle('-translate-y-3', !isOpen);
-                mobileMenu.classList.toggle('invisible', !isOpen);
-                mobileMenu.classList.toggle('opacity-0', !isOpen);
-
-                menuBtn.setAttribute('aria-expanded', isOpen);
-                mobileMenu.setAttribute('aria-hidden', !isOpen);
-
-                if (lines.length >= 3) {
-                    lines[0].classList.toggle('rotate-45');
-                    lines[0].classList.toggle('translate-y-2');
-                    lines[1].classList.toggle('opacity-0');
-                    lines[2].classList.toggle('-rotate-45');
-                    lines[2].classList.toggle('-translate-y-2');
-                }
-            });
-
-            mobileMenu.querySelectorAll('a').forEach(link => {
-                link.addEventListener('click', () => menuBtn.click());
-            });
-        }
     }
 
     if (document.readyState === 'loading') {

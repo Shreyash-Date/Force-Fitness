@@ -50,7 +50,7 @@
         <!-- Header / Page Title Banner -->
         <div id="app-container" class="bg-white rounded-3xl p-6 sm:p-10 border border-gray-100">
             
-            <div class="flex flex-col md:flex-row md:items-center justify-between gap-6 pb-8 border-b border-gray-200">
+            <div class="pb-8 border-b border-gray-200">
                 <div>
                     <span class="inline-flex px-4 py-1.5 bg-black text-white rounded-full font-semibold text-xs mb-3">
                         Force Fitness Studio
@@ -61,14 +61,6 @@
                     <p class="text-gray-600 text-base sm:text-lg mt-2 max-w-2xl leading-relaxed">
                         Structure your weekly splits, explore the exercise library, and track your workout sessions all in one place.
                     </p>
-                </div>
-
-                <!-- Phase Pill Indicator -->
-                <div class="flex items-center gap-3 self-start md:self-auto">
-                    <span class="inline-flex items-center gap-2 px-4 py-2 bg-cream text-dark border border-gray-300 rounded-full font-bold text-sm">
-                        <span class="w-2.5 h-2.5 rounded-full bg-emerald-500 animate-pulse"></span>
-                        Phase 5: Progress &amp; History
-                    </span>
                 </div>
             </div>
 
@@ -89,7 +81,7 @@
                         </p>
                     </div>
                     <span class="mt-4 inline-flex w-fit px-3 py-1 bg-black text-white rounded-full font-semibold text-xs">
-                        Phase 3 Active
+                        7-Day Planner
                     </span>
                 </div>
 
@@ -125,7 +117,7 @@
                         </p>
                     </div>
                     <span class="mt-4 inline-flex w-fit px-3 py-1 bg-black text-white rounded-full font-semibold text-xs">
-                        Phase 4 Active
+                        Live Session
                     </span>
                 </div>
 
@@ -143,7 +135,7 @@
                         </p>
                     </div>
                     <span class="mt-4 inline-flex w-fit px-3 py-1 bg-black text-white rounded-full font-semibold text-xs">
-                        Phase 5 Active
+                        Analytics Ready
                     </span>
                 </div>
 
@@ -156,7 +148,7 @@
             
             <div class="flex justify-center">
                 <div role="tablist" aria-label="Workout Planner Sections"
-                    class="bg-gray-200 p-1.5 rounded-full inline-flex flex-wrap gap-1 shadow-inner max-w-full overflow-x-auto">
+                    class="bg-gray-200 p-1.5 rounded-2xl sm:rounded-full inline-flex flex-wrap justify-center gap-1 shadow-inner max-w-full">
                     
                     <button role="tab" id="tab-schedule" aria-controls="view-schedule" aria-selected="true" tabindex="0"
                         class="bg-black text-white shadow rounded-full px-5 py-2.5 text-sm font-bold transition hover:scale-105 active:scale-95 cursor-pointer">
@@ -215,7 +207,6 @@
                     <div id="library-list-container"></div>
                 </div>
 
-                <!-- Tab Panel 3: Active Workout (Hidden by default) -->
                 <!-- Tab Panel 3: Active Workout (Rendered dynamically by tracker.js) -->
                 <div role="tabpanel" id="view-tracker" aria-labelledby="tab-tracker" class="hidden space-y-6" aria-hidden="true">
                 </div>

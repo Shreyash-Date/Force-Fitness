@@ -361,7 +361,7 @@ export function renderAnalytics() {
                                 Analytics Dashboard
                             </span>
                             <span class="text-xs font-semibold text-gray-500">
-                                Phase 5 Persistence
+                                Live Statistics
                             </span>
                         </div>
                         <h2 class="text-2xl sm:text-3xl font-black text-dark tracking-tight">
@@ -542,18 +542,19 @@ function renderActivityChartSection(chartData) {
 
             <!-- Activity Chart Grid (7 Columns) -->
             <div class="grid grid-cols-7 gap-2 sm:gap-4 pt-4 pb-2 items-end min-h-[220px]">
-                ${chartData.map(col => {
+                ${chartData.map((col, colIdx) => {
                     const hasWorkout = col.sessionCount > 0;
                     const heightPercent = hasWorkout
                         ? Math.max(18, Math.min(100, Math.round((col.totalMins / maxMins) * 100)))
                         : 6;
                     const durationLabel = col.totalMins > 0 ? `${col.totalMins}m` : '<1m';
+                    const tooltipAlign = colIdx === 0 ? 'left-0' : (colIdx === chartData.length - 1 ? 'right-0' : '');
 
                     return `
-                        <div class="flex flex-col items-center group relative h-full justify-end">
+                        <div class="flex flex-col items-center group relative h-full justify-end min-w-0">
                             
                             <!-- Tooltip on Hover -->
-                            <div class="absolute -top-12 z-20 pointer-events-none opacity-0 group-hover:opacity-100 transition-opacity bg-dark text-white text-[11px] font-bold px-3 py-1.5 rounded-xl shadow-lg whitespace-nowrap">
+                            <div class="absolute -top-12 ${tooltipAlign} z-20 pointer-events-none opacity-0 group-hover:opacity-100 transition-opacity bg-dark text-white text-[11px] font-bold px-3 py-1.5 rounded-xl shadow-lg whitespace-nowrap">
                                 ${hasWorkout ? `${durationLabel} &bull; ${col.totalSets} sets &bull; ${escapeHtml(col.routines.join(', '))}` : 'Rest Day'}
                             </div>
 
@@ -682,7 +683,7 @@ function renderSelectedExerciseStats(stats, weightUnit) {
                     ${[...records].reverse().map(rec => {
                         const isPR = rec.weight === maxWeight;
                         return `
-                            <div class="px-5 py-3 flex items-center justify-between hover:bg-cream/50 transition text-xs">
+                            <div class="px-5 py-3 flex flex-wrap items-center justify-between gap-2 hover:bg-cream/50 transition text-xs">
                                 <div>
                                     <span class="font-bold text-dark">${formatDatePretty(rec.date)}</span>
                                     <span class="text-gray-400 mx-1.5">&bull;</span>

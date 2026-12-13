@@ -320,6 +320,9 @@
   .top-full {
     top: 100%;
   }
+  .right-0 {
+    right: 0px;
+  }
   .right-3\.5 {
     right: calc(var(--spacing) * 3.5);
   }
@@ -451,9 +454,6 @@
   }
   .mb-8 {
     margin-bottom: calc(var(--spacing) * 8);
-  }
-  .mb-10 {
-    margin-bottom: calc(var(--spacing) * 10);
   }
   .mb-14 {
     margin-bottom: calc(var(--spacing) * 14);
@@ -882,9 +882,6 @@
   }
   .self-end {
     align-self: flex-end;
-  }
-  .self-start {
-    align-self: flex-start;
   }
   .truncate {
     overflow: hidden;
@@ -1711,6 +1708,9 @@
     scale: 0.97;
   }
   @media (width >= 40rem) {
+    .sm\:mb-10 {
+      margin-bottom: calc(var(--spacing) * 10);
+    }
     .sm\:inline {
       display: inline;
     }
@@ -1741,6 +1741,9 @@
     .sm\:self-center {
       align-self: center;
     }
+    .sm\:rounded-full {
+      border-radius: calc(infinity * 1px);
+    }
     .sm\:p-5 {
       padding: calc(var(--spacing) * 5);
     }
@@ -1756,8 +1759,14 @@
     .sm\:p-12 {
       padding: calc(var(--spacing) * 12);
     }
+    .sm\:px-4 {
+      padding-inline: calc(var(--spacing) * 4);
+    }
     .sm\:px-6 {
       padding-inline: calc(var(--spacing) * 6);
+    }
+    .sm\:py-2 {
+      padding-block: calc(var(--spacing) * 2);
     }
     .sm\:text-3xl {
       font-size: var(--text-3xl);
@@ -1820,9 +1829,6 @@
     }
     .md\:justify-around {
       justify-content: space-around;
-    }
-    .md\:self-auto {
-      align-self: auto;
     }
     .md\:p-6 {
       padding: calc(var(--spacing) * 6);

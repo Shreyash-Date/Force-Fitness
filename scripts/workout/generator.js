@@ -15,7 +15,6 @@ import { escapeHtml } from './utils.js';
 import { replaceSchedule, setSelectedDayId } from './storage.js';
 import { isEditingActive, cancelEditing } from './editor.js';
 
-let isGeneratorOpen = false;
 let previewSchedule = null;
 
 export function initGenerator() {
@@ -34,7 +33,6 @@ export function openGeneratorModal() {
         document.body.appendChild(modal);
     }
 
-    isGeneratorOpen = true;
     previewSchedule = null;
     renderGeneratorModal(modal);
     modal.classList.remove('hidden');
@@ -45,7 +43,6 @@ export function closeGeneratorModal() {
     if (modal) {
         modal.classList.add('hidden');
     }
-    isGeneratorOpen = false;
     previewSchedule = null;
 }
 
@@ -59,7 +56,7 @@ function renderGeneratorModal(modal) {
                     <div>
                         <div class="flex items-center gap-2 mb-1">
                             <span class="text-xs font-black uppercase tracking-wider px-3 py-1 rounded-full bg-black text-white">
-                                Phase 3 Feature
+                                Algorithmic Engine
                             </span>
                             <span class="text-xs font-bold text-gray-500">
                                 Algorithmic Periodization Engine
@@ -268,6 +265,22 @@ function renderGeneratorModal(modal) {
 }
 
 function attachGeneratorEvents(modal) {
+    const backdrop = modal.firstElementChild;
+    if (backdrop) {
+        backdrop.addEventListener('click', (e) => {
+            if (e.target === backdrop) closeGeneratorModal();
+        });
+    }
+
+    if (!modal.dataset.escBound) {
+        modal.dataset.escBound = 'true';
+        window.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape' && !modal.classList.contains('hidden')) {
+                closeGeneratorModal();
+            }
+        });
+    }
+
     const closeBtn = modal.querySelector('#close-generator-modal-btn');
     if (closeBtn) closeBtn.addEventListener('click', closeGeneratorModal);
 

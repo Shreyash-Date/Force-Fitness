@@ -815,7 +815,7 @@ function renderNavigationBar(allDone) {
     }
 
     return `
-        <div class="flex items-center justify-between gap-3">
+        <div class="flex flex-wrap items-center justify-between gap-3">
             ${hasPrev ? `
                 <button data-action="go-exercise" data-exercise-index="${exIdx - 1}"
                     class="px-5 py-2.5 bg-white text-gray-700 border-2 border-gray-200 rounded-full font-bold text-sm hover:bg-gray-100 active:scale-95 transition cursor-pointer">

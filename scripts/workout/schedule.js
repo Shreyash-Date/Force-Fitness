@@ -185,11 +185,11 @@ function renderDayDetailPanel(dayId) {
             <!-- Assigned Exercises List -->
             ${!day.isRest ? `
                 <div class="space-y-4">
-                    <div class="flex items-center justify-between">
+                    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
                         <h3 class="text-base font-black text-dark">
                             Scheduled Exercises (${exerciseCount})
                         </h3>
-                        <div class="flex items-center gap-2">
+                        <div class="flex flex-wrap items-center gap-2">
                             <button id="open-editor-quick-btn" type="button"
                                 class="px-3.5 py-1.5 bg-cream border border-gray-300 text-dark rounded-full text-xs font-bold hover:bg-gray-200 transition flex items-center gap-1 cursor-pointer">
                                 <span>Full Editor</span>

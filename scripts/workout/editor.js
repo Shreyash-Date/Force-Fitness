@@ -691,11 +691,27 @@ function renderPickerModalContent(modal) {
     renderPickerResults(modal);
 
     // Modal listeners
+    const backdrop = modal.firstElementChild;
+    if (backdrop) {
+        backdrop.addEventListener('click', (e) => {
+            if (e.target === backdrop) closeExercisePickerModal();
+        });
+    }
+
     const closeBtn = modal.querySelector('#close-picker-modal-btn');
     const doneBtn = modal.querySelector('#picker-done-btn');
     [closeBtn, doneBtn].forEach(b => {
         if (b) b.addEventListener('click', closeExercisePickerModal);
     });
+
+    if (!modal.dataset.escBound) {
+        modal.dataset.escBound = 'true';
+        window.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape' && !modal.classList.contains('hidden')) {
+                closeExercisePickerModal();
+            }
+        });
+    }
 
     const searchInput = modal.querySelector('#picker-search-input');
     if (searchInput) {
