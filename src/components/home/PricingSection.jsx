@@ -80,7 +80,7 @@ export default function PricingSection() {
 
             <a
               href="#contact"
-              className="mt-8 w-full bg-black text-white py-3 rounded-xl font-semibold hover:bg-gray-800 transition text-center block"
+              className="mt-8 w-full bg-black text-white py-3 rounded-xl font-semibold hover:bg-gray-800 active:scale-[0.98] transition-all duration-200 text-center block"
             >
               Join Now
             </a>

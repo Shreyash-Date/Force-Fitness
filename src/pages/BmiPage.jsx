@@ -209,7 +209,7 @@ export default function BmiPage() {
               id="calc"
               type="button"
               onClick={calculateBMI}
-              className="flex-1 bg-gray-dark text-white rounded-full py-3 font-bold hover:scale-105 active:scale-95 transition cursor-pointer"
+              className="flex-1 bg-gray-dark text-white rounded-full py-3 font-bold hover:bg-black hover:scale-[1.02] active:scale-95 transition-all duration-200 cursor-pointer"
             >
               Calculate
             </button>
@@ -217,15 +217,17 @@ export default function BmiPage() {
               id="clear"
               type="button"
               onClick={handleClear}
-              className="px-8 border rounded-full hover:bg-gray-100 cursor-pointer"
+              className="px-8 border rounded-full hover:bg-gray-100 active:scale-95 transition-all duration-200 cursor-pointer"
             >
               Clear
             </button>
           </div>
 
-          <p id="error" className={`${error ? '' : 'hidden'} mt-5 bg-red-100 text-red-700 rounded-xl p-3`}>
-            {error}
-          </p>
+          {error && (
+            <p id="error" className="mt-5 bg-red-100 text-red-700 rounded-xl p-3 animate-fadeIn">
+              {error}
+            </p>
+          )}
         </div>
 
         <div className="flex flex-col justify-center">
@@ -260,21 +262,33 @@ export default function BmiPage() {
             </div>
 
             <div className="grid grid-cols-2 gap-4 mt-6">
-              <div className="bg-white rounded-xl p-4">
+              <div className="bg-white rounded-xl p-4 transition-all duration-300">
                 <p className="text-gray-500 text-sm">Healthy Weight</p>
-                <p id="healthy" className="font-bold text-xl">
+                <p
+                  id="healthy"
+                  key={result ? result.healthy : 'empty-healthy'}
+                  className={`font-bold text-xl ${result ? 'animate-fadeIn' : ''}`}
+                >
                   {result ? result.healthy : '--'}
                 </p>
               </div>
-              <div className="bg-white rounded-xl p-4">
+              <div className="bg-white rounded-xl p-4 transition-all duration-300">
                 <p className="text-gray-500 text-sm">Water Intake</p>
-                <p id="water" className="font-bold text-xl">
+                <p
+                  id="water"
+                  key={result ? result.water : 'empty-water'}
+                  className={`font-bold text-xl ${result ? 'animate-fadeIn' : ''}`}
+                >
                   {result ? result.water : '--'}
                 </p>
               </div>
-              <div className="bg-white rounded-xl p-4">
+              <div className="bg-white rounded-xl p-4 transition-all duration-300">
                 <p className="text-gray-500 text-sm">Calories</p>
-                <p id="calories" className="font-bold text-xl">
+                <p
+                  id="calories"
+                  key={result ? result.calories : 'empty-calories'}
+                  className={`font-bold text-xl ${result ? 'animate-fadeIn' : ''}`}
+                >
                   {result ? result.calories : '--'}
                 </p>
               </div>

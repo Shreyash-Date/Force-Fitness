@@ -162,7 +162,7 @@ export default function ActiveWorkoutView({
   const sessionRef = useRef(session);
   sessionRef.current = session;
 
-  const unit = preferences?.weightUnit || 'kg';
+  const unit = 'kg';
   const soundEnabled = preferences?.soundEnabled !== false;
 
   const activeEx = session ? session.exercises[session.currentExerciseIndex] : null;

@@ -115,7 +115,7 @@ export default function AnalyticsView({
   const maxMins = Math.max(45, ...chartData.map((d) => d.totalMins));
   const totalWeeklyMins = chartData.reduce((acc, d) => acc + d.totalMins, 0);
   const hasAnyWorkoutThisWeek = chartData.some((d) => d.sessionCount > 0);
-  const weightUnit = preferences.weightUnit || 'kg';
+  const weightUnit = 'kg';
   const selectedExerciseStats = activeWeightExercise
     ? weightData.statsByExercise[activeWeightExercise]
     : null;
@@ -127,37 +127,12 @@ export default function AnalyticsView({
       <div className="bg-white rounded-3xl p-6 sm:p-8 border border-gray-200 shadow-sm">
         <div className="flex flex-col md:flex-row md:items-center justify-between gap-6 pb-6 border-b border-gray-100">
           <div>
-            <div className="flex items-center gap-2 mb-2">
-              <span className="inline-flex px-3 py-1 bg-black text-white rounded-full font-semibold text-xs">
-                Analytics Dashboard
-              </span>
-              <span className="text-xs font-semibold text-gray-500">Live Statistics</span>
-            </div>
             <h2 className="text-2xl sm:text-3xl font-black text-dark tracking-tight">
               Progress &amp; Training Analytics
             </h2>
-            <p className="text-gray-600 text-sm mt-1 max-w-xl">
-              Real-time volume tracking, consistency streaks, strength progression, and verified workout logs.
-            </p>
           </div>
 
           <div className="flex flex-wrap items-center gap-3">
-            {/* Weight Unit Toggle */}
-            <div className="flex items-center bg-gray-100 p-1 rounded-full border border-gray-200">
-              {['kg', 'lbs'].map((u) => (
-                <button
-                  key={u}
-                  type="button"
-                  onClick={() => onUpdatePreferences({ weightUnit: u })}
-                  className={`px-3 py-1 text-xs font-black rounded-full transition cursor-pointer uppercase ${
-                    weightUnit === u ? 'bg-black text-white shadow' : 'text-gray-600 hover:text-black'
-                  }`}
-                >
-                  {u}
-                </button>
-              ))}
-            </div>
-
             {/* Weekly Target Dropdown */}
             <div className="flex items-center gap-2 bg-cream px-3 py-1.5 rounded-full border border-gray-300 text-xs font-bold text-dark">
               <label htmlFor="weekly-goal-select" className="text-gray-600">
@@ -325,12 +300,7 @@ export default function AnalyticsView({
       {/* 7-Day Activity Visualizer Chart */}
       <div className="bg-white rounded-3xl p-6 sm:p-8 border border-gray-200 shadow-sm space-y-6">
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-          <div>
-            <h3 className="text-xl font-black text-dark">Weekly Activity Chart</h3>
-            <p className="text-xs text-gray-500 mt-0.5">
-              Daily training sessions and workout durations recorded this week.
-            </p>
-          </div>
+          <h3 className="text-xl font-black text-dark">Weekly Activity Chart</h3>
           <div className="flex items-center gap-3">
             <span className="px-3.5 py-1.5 bg-cream rounded-full border border-gray-300 text-xs font-black text-dark">
               {totalWeeklyMins > 0
@@ -395,10 +365,7 @@ export default function AnalyticsView({
 
         {!hasAnyWorkoutThisWeek && (
           <div className="bg-cream rounded-2xl p-4 text-center border border-gray-200 mt-2">
-            <p className="text-xs text-gray-600 font-medium">
-              No training logged for the current week yet. Start an active workout in the{' '}
-              <strong className="text-dark">Active Workout</strong> tab to populate this chart!
-            </p>
+            <p className="text-xs text-gray-600 font-medium">No workouts logged this week yet.</p>
           </div>
         )}
       </div>
@@ -406,12 +373,7 @@ export default function AnalyticsView({
       {/* Strength & Weight Progression Section */}
       <div className="bg-white rounded-3xl p-6 sm:p-8 border border-gray-200 shadow-sm space-y-6">
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-          <div>
-            <h3 className="text-xl font-black text-dark">Recorded Weight &amp; Strength History</h3>
-            <p className="text-xs text-gray-500 mt-0.5">
-              Track personal records (PRs), logged set weights, and estimated 1RMs.
-            </p>
-          </div>
+          <h3 className="text-xl font-black text-dark">Recorded Weight &amp; Strength History</h3>
 
           {weightData.exerciseNames.length > 0 && (
             <div className="flex items-center gap-2">
@@ -444,9 +406,7 @@ export default function AnalyticsView({
               </div>
               <h4 className="text-base font-black text-dark">No Weight Data Recorded Yet</h4>
               <p className="text-xs text-gray-600 leading-relaxed">
-                During your active workouts in the <strong className="text-dark">Active Workout</strong> tab, enter the
-                weight lifted (e.g. 60 {weightUnit}) next to your sets. Your strength progression, Personal Records
-                (PRs), and estimated 1RMs will automatically be charted here.
+                Log set weights in kg during your active workouts to track PRs and progression here.
               </p>
             </div>
           </div>
@@ -460,7 +420,6 @@ export default function AnalyticsView({
                     {selectedExerciseStats.maxWeight}{' '}
                     <span className="text-sm font-bold text-gray-600">{weightUnit}</span>
                   </p>
-                  <p className="text-[11px] text-gray-500 mt-0.5">Heaviest successful set logged</p>
                 </div>
                 <div className="bg-cream rounded-2xl p-4 border border-gray-200">
                   <p className="text-xs font-bold text-gray-500 uppercase tracking-wider">Estimated 1RM</p>
@@ -468,7 +427,6 @@ export default function AnalyticsView({
                     {selectedExerciseStats.max1RM}{' '}
                     <span className="text-sm font-bold text-gray-600">{weightUnit}</span>
                   </p>
-                  <p className="text-[11px] text-gray-500 mt-0.5">Calculated via Epley Formula</p>
                 </div>
                 <div className="bg-cream rounded-2xl p-4 border border-gray-200">
                   <p className="text-xs font-bold text-gray-500 uppercase tracking-wider">Latest Recorded Set</p>
@@ -489,7 +447,6 @@ export default function AnalyticsView({
                   <span className="text-xs font-black text-dark uppercase tracking-wider">
                     Set-by-Set Weight Progression ({selectedExerciseStats.totalSetsLogged} sets)
                   </span>
-                  <span className="text-[11px] font-semibold text-gray-500">Chronological Log</span>
                 </div>
                 <div className="divide-y divide-gray-100 max-h-60 overflow-y-auto">
                   {[...selectedExerciseStats.records].reverse().map((rec, idx) => {
@@ -530,16 +487,11 @@ export default function AnalyticsView({
       {/* Workout History Log Section */}
       <div className="bg-white rounded-3xl p-6 sm:p-8 border border-gray-200 shadow-sm space-y-6">
         <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 pb-4 border-b border-gray-200">
-          <div>
-            <div className="flex items-center gap-2">
-              <h3 className="text-xl font-black text-dark">Completed Workout History</h3>
-              <span className="px-2.5 py-0.5 bg-black text-white rounded-full font-bold text-xs">
-                {filteredSessions.length} {filteredSessions.length === 1 ? 'record' : 'records'}
-              </span>
-            </div>
-            <p className="text-xs text-gray-500 mt-0.5">
-              Chronological record of every completed and saved training session.
-            </p>
+          <div className="flex items-center gap-2">
+            <h3 className="text-xl font-black text-dark">Completed Workout History</h3>
+            <span className="px-2.5 py-0.5 bg-black text-white rounded-full font-bold text-xs">
+              {filteredSessions.length} {filteredSessions.length === 1 ? 'record' : 'records'}
+            </span>
           </div>
 
           <div className="flex flex-wrap items-center gap-2.5">
@@ -606,8 +558,8 @@ export default function AnalyticsView({
               </div>
               <h4 className="text-xl font-black text-dark">No Workout History Records Yet</h4>
               <p className="text-xs text-gray-600 leading-relaxed">
-                Once you finish your first workout in the <strong className="text-dark">Active Workout</strong> tab,
-                your structured completion records, time duration, sets completed, and weight logs will appear here.
+                Finish a workout in the <strong className="text-dark">Active Workout</strong> tab to view your
+                history here.
               </p>
               <div className="pt-2">
                 <button

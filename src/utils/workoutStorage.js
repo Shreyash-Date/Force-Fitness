@@ -195,7 +195,7 @@ export const DEFAULT_SCHEDULE = [
 ];
 
 export const DEFAULT_PREFERENCES = {
-  weightUnit: 'kg', // 'kg' | 'lbs'
+  weightUnit: 'kg',
   weeklyGoal: 4, // 1 to 7 days
   soundEnabled: true,
   chartPeriod: '7d', // '7d' | '4w'
@@ -303,7 +303,7 @@ export function getPreferences() {
     const parsed = JSON.parse(raw);
     if (!parsed || typeof parsed !== 'object') return { ...DEFAULT_PREFERENCES };
     return {
-      weightUnit: parsed.weightUnit === 'lbs' ? 'lbs' : 'kg',
+      weightUnit: 'kg',
       weeklyGoal: Math.max(1, Math.min(7, parseInt(parsed.weeklyGoal, 10) || 4)),
       soundEnabled: parsed.soundEnabled !== false,
       chartPeriod: parsed.chartPeriod === '4w' ? '4w' : '7d',
@@ -318,12 +318,7 @@ export function savePreferences(prefs) {
   try {
     const current = getPreferences();
     const updated = {
-      weightUnit:
-        prefs.weightUnit !== undefined
-          ? prefs.weightUnit === 'lbs'
-            ? 'lbs'
-            : 'kg'
-          : current.weightUnit,
+      weightUnit: 'kg',
       weeklyGoal: Math.max(1, Math.min(7, parseInt(prefs.weeklyGoal, 10) || current.weeklyGoal)),
       soundEnabled:
         prefs.soundEnabled !== undefined ? Boolean(prefs.soundEnabled) : current.soundEnabled,

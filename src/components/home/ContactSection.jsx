@@ -212,14 +212,16 @@ export default function ContactSection() {
 
             <button
               type="submit"
-              className="w-full bg-black text-white py-4 rounded-xl font-semibold hover:bg-gray-800 transition duration-300 cursor-pointer"
+              className="w-full bg-black text-white py-4 rounded-xl font-semibold hover:bg-gray-800 active:scale-[0.99] transition-all duration-200 cursor-pointer"
             >
               Send Message
             </button>
 
-            <p id="formSuccess" className={`text-green-600 font-semibold ${submitted ? '' : 'hidden'}`}>
-              Thanks! Your details have been submitted successfully.
-            </p>
+            {submitted && (
+              <p id="formSuccess" className="text-green-700 bg-green-50 border border-green-200 rounded-xl px-4 py-3 font-semibold text-sm animate-fadeIn">
+                Thanks! Your details have been submitted successfully.
+              </p>
+            )}
           </form>
         </div>
       </div>

@@ -374,7 +374,7 @@ export default function WorkoutPlannerPage() {
               role="tabpanel"
               id="view-schedule"
               aria-labelledby="tab-schedule"
-              className={activeTab === 'schedule' ? 'space-y-6' : 'hidden space-y-6'}
+              className={activeTab === 'schedule' ? 'space-y-6 animate-fadeIn' : 'hidden space-y-6'}
               aria-hidden={activeTab !== 'schedule'}
             >
               <WeeklyScheduleView
@@ -397,7 +397,7 @@ export default function WorkoutPlannerPage() {
               role="tabpanel"
               id="view-library"
               aria-labelledby="tab-library"
-              className={activeTab === 'library' ? 'space-y-6' : 'hidden space-y-6'}
+              className={activeTab === 'library' ? 'space-y-6 animate-fadeIn' : 'hidden space-y-6'}
               aria-hidden={activeTab !== 'library'}
             >
               <ExerciseLibraryView
@@ -410,7 +410,7 @@ export default function WorkoutPlannerPage() {
               role="tabpanel"
               id="view-tracker"
               aria-labelledby="tab-tracker"
-              className={activeTab === 'tracker' ? 'space-y-6' : 'hidden space-y-6'}
+              className={activeTab === 'tracker' ? 'space-y-6 animate-fadeIn' : 'hidden space-y-6'}
               aria-hidden={activeTab !== 'tracker'}
             >
               <ActiveWorkoutView
@@ -425,7 +425,7 @@ export default function WorkoutPlannerPage() {
               role="tabpanel"
               id="view-analytics"
               aria-labelledby="tab-analytics"
-              className={activeTab === 'analytics' ? 'space-y-6' : 'hidden space-y-6'}
+              className={activeTab === 'analytics' ? 'space-y-6 animate-fadeIn' : 'hidden space-y-6'}
               aria-hidden={activeTab !== 'analytics'}
             >
               <AnalyticsView

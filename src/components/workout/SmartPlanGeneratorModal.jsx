@@ -2,26 +2,10 @@ import { useEffect, useRef, useState } from 'react';
 import { createScheduleFromConfig } from '../../utils/planGenerator';
 
 const GOALS = [
-  {
-    value: 'hypertrophy',
-    title: 'Muscle Building (Hypertrophy)',
-    desc: 'Moderate-heavy load, 8-12 rep range, 75-90s rest for maximum muscle hypertrophy.',
-  },
-  {
-    value: 'strength',
-    title: 'Strength & Power',
-    desc: 'Heavy compound lifts, 4-6 rep strength focus, 120-180s full neurological recovery.',
-  },
-  {
-    value: 'fat_loss',
-    title: 'Fat Loss & Conditioning',
-    desc: 'Higher density, 12-15 reps, 45-60s rest to elevate heart rate and metabolic output.',
-  },
-  {
-    value: 'general_fitness',
-    title: 'General Fitness & Longevity',
-    desc: 'Balanced full-body movement, core stability, posture, and cardiovascular health.',
-  },
+  { value: 'hypertrophy', title: 'Muscle Building (Hypertrophy)' },
+  { value: 'strength', title: 'Strength & Power' },
+  { value: 'fat_loss', title: 'Fat Loss & Conditioning' },
+  { value: 'general_fitness', title: 'General Fitness & Longevity' },
 ];
 
 const EXPERIENCES = [
@@ -107,17 +91,9 @@ export default function SmartPlanGeneratorModal({ onApply, onClose }) {
       <div className="bg-white rounded-3xl max-w-4xl w-full max-h-[92vh] flex flex-col shadow-2xl border border-gray-200 overflow-hidden">
         {/* Modal Top Header */}
         <div className="p-6 border-b border-gray-200 flex items-center justify-between bg-cream">
-          <div>
-            <div className="flex items-center gap-2 mb-1">
-              <span className="text-xs font-black uppercase tracking-wider px-3 py-1 rounded-full bg-black text-white">
-                Algorithmic Engine
-              </span>
-              <span className="text-xs font-bold text-gray-500">Algorithmic Periodization Engine</span>
-            </div>
-            <h2 className="text-2xl sm:text-3xl font-black text-dark tracking-tight">
-              Smart Workout Plan Generator
-            </h2>
-          </div>
+          <h2 className="text-2xl sm:text-3xl font-black text-dark tracking-tight">
+            Smart Workout Plan Generator
+          </h2>
           <button
             type="button"
             onClick={onClose}
@@ -130,11 +106,6 @@ export default function SmartPlanGeneratorModal({ onApply, onClose }) {
 
         {/* Modal Body */}
         <div className="flex-1 overflow-y-auto p-6 space-y-6 bg-white">
-          <p className="text-sm text-gray-600 leading-relaxed">
-            Configure your training preferences below. The engine will structure an optimal 7-day routine with sensible
-            recovery days and balanced muscular volume tailored to your equipment and schedule.
-          </p>
-
           {/* Input 1: Fitness Goal */}
           <div className="space-y-2">
             <span className="block text-xs font-black uppercase tracking-wider text-dark">
@@ -146,7 +117,7 @@ export default function SmartPlanGeneratorModal({ onApply, onClose }) {
                 return (
                   <label
                     key={g.value}
-                    className={`flex items-start gap-3 p-3.5 rounded-2xl border-2 cursor-pointer transition ${
+                    className={`flex items-center gap-3 p-3.5 rounded-2xl border-2 cursor-pointer transition ${
                       selected ? 'border-black bg-cream' : 'border-gray-200 hover:border-gray-400'
                     }`}
                   >
@@ -156,12 +127,9 @@ export default function SmartPlanGeneratorModal({ onApply, onClose }) {
                       value={g.value}
                       checked={selected}
                       onChange={() => updateField(setGoal)(g.value)}
-                      className="mt-1 accent-black"
+                      className="accent-black"
                     />
-                    <div>
-                      <span className="font-black text-sm text-dark block">{g.title}</span>
-                      <span className="text-xs text-gray-500 block mt-0.5">{g.desc}</span>
-                    </div>
+                    <span className="font-black text-sm text-dark">{g.title}</span>
                   </label>
                 );
               })}
@@ -230,9 +198,6 @@ export default function SmartPlanGeneratorModal({ onApply, onClose }) {
                 );
               })}
             </div>
-            <p className="text-[11px] text-gray-500 font-medium">
-              Recovery days will automatically be placed at optimal intervals to prevent systemic overtraining.
-            </p>
           </div>
 
           {/* Input 4: Available Equipment */}
