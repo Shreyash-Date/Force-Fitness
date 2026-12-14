@@ -293,10 +293,17 @@ export default function WorkoutPlannerPage() {
 
   return (
     <div className="bg-slate-100 min-h-screen flex flex-col font-sans antialiased text-gray-900">
+      <a
+        href="#planner-main"
+        className="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-[60] focus:px-4 focus:py-2 focus:bg-black focus:text-white focus:rounded-full focus:font-bold focus:text-sm"
+      >
+        Skip to workout planner
+      </a>
+
       {/* Top Navigation Section */}
       <header className="bg-white border-b border-gray-200 sticky top-0 z-50">
         <div className="max-w-7xl mx-auto flex justify-between items-center px-4 md:px-8 py-3">
-          <Link to="/" title="Force Fitness Home">
+          <Link to="/" aria-label="Force Fitness Home">
             <BrandLogo mutedSubtitle />
           </Link>
 
@@ -312,7 +319,7 @@ export default function WorkoutPlannerPage() {
       </header>
 
       {/* Main Workout Planner App Shell */}
-      <main className="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-8 space-y-8">
+      <main id="planner-main" tabIndex={-1} className="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-8 space-y-8 outline-none">
         <div
           id="app-container"
           className="bg-white rounded-3xl p-6 sm:p-10 border border-gray-100 shadow-[0_8px_30px_rgba(0,0,0,0.12)]"
@@ -407,6 +414,19 @@ export default function WorkoutPlannerPage() {
 
           {/* Live Section, Selected Day & Local Save Status Bar */}
           <div className="bg-white rounded-2xl border border-gray-200 px-4 py-3 shadow-sm flex flex-wrap items-center justify-between gap-3 text-xs">
+            <p className="sr-only" role="status" aria-live="polite" aria-atomic="true">
+              {`Current section: ${currentTabMeta.label}. ${
+                selectedDay
+                  ? `Selected day: Day ${selectedDay.dayNumber} ${selectedDay.dayName}, ${
+                      selectedDay.isRest
+                        ? 'Rest Day'
+                        : `${selectedDay.routineName} with ${selectedDay.exercises?.length || 0} exercises`
+                    }.`
+                  : ''
+              }${editingDay ? ` Unsaved editor draft open for ${editingDay.dayName}.` : ''}${
+                activeSessionLabel ? ` Active workout status: ${activeSessionLabel}.` : ''
+              }`}
+            </p>
             <div className="flex flex-wrap items-center gap-2 sm:gap-3">
               <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-black text-white font-bold">
                 <span>Section:</span>
@@ -567,7 +587,7 @@ export default function WorkoutPlannerPage() {
             </Link>
           </div>
 
-          <p className="text-gray-500 text-xs text-center">© 2026 Force Fitness. All rights reserved.</p>
+          <p className="text-gray-400 text-xs text-center">© 2026 Force Fitness. All rights reserved.</p>
         </div>
       </footer>
 
@@ -579,8 +599,12 @@ export default function WorkoutPlannerPage() {
       )}
 
       {toastMessage && (
-        <div className="fixed bottom-6 right-6 z-50 bg-black text-white px-6 py-3.5 rounded-2xl shadow-2xl text-xs sm:text-sm font-bold border border-gray-700 flex items-center gap-2 animate-fadeIn">
-          <span>✓</span>
+        <div
+          role="status"
+          aria-live="polite"
+          className="fixed bottom-6 right-6 z-50 bg-black text-white px-6 py-3.5 rounded-2xl shadow-2xl text-xs sm:text-sm font-bold border border-gray-700 flex items-center gap-2 animate-fadeIn"
+        >
+          <span aria-hidden="true">✓</span>
           <span>{toastMessage}</span>
         </div>
       )}

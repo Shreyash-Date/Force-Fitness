@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useRef, useState } from 'react';
 import SelectMenu from '../common/SelectMenu';
 import { PLANS } from './PricingSection';
 
@@ -25,6 +25,19 @@ export default function ContactSection({ selectedPlan = '', onSelectPlan }) {
   const [errors, setErrors] = useState(INITIAL_ERRORS);
   const [status, setStatus] = useState('idle'); // 'idle' | 'submitting' | 'success' | 'error' | 'unconfigured'
   const [statusMessage, setStatusMessage] = useState('');
+  const [prevSelectedPlan, setPrevSelectedPlan] = useState(selectedPlan);
+  const nameRef = useRef(null);
+  const emailRef = useRef(null);
+  const phoneRef = useRef(null);
+  const messageRef = useRef(null);
+
+  if (prevSelectedPlan !== selectedPlan) {
+    setPrevSelectedPlan(selectedPlan);
+    if (status !== 'idle') {
+      setStatus('idle');
+      setStatusMessage('');
+    }
+  }
 
   const activePlanObj = PLANS.find((p) => p.name === selectedPlan) || null;
 
@@ -98,6 +111,14 @@ export default function ContactSection({ selectedPlan = '', onSelectPlan }) {
     if (!isValid) {
       setStatus('idle');
       setStatusMessage('');
+      const firstInvalidRef = nextErrors.name
+        ? nameRef
+        : nextErrors.email
+          ? emailRef
+          : nextErrors.phone
+            ? phoneRef
+            : messageRef;
+      firstInvalidRef.current?.focus();
       return;
     }
 
@@ -159,7 +180,7 @@ export default function ContactSection({ selectedPlan = '', onSelectPlan }) {
           {/* Contact Information (Dark contrasting card) */}
           <div className="lg:col-span-5 bg-dark text-white rounded-3xl p-6 sm:p-8 shadow-lg flex flex-col justify-between space-y-6">
             <div>
-              <h2 className="text-2xl sm:text-3xl font-black mb-6">Contact Information</h2>
+              <h3 className="text-2xl sm:text-3xl font-black mb-6">Contact Information</h3>
 
               <div className="space-y-5">
                 <div>
@@ -218,6 +239,7 @@ export default function ContactSection({ selectedPlan = '', onSelectPlan }) {
             className="lg:col-span-7 bg-white rounded-3xl p-6 sm:p-8 shadow-lg border border-gray-200 space-y-4"
             noValidate
           >
+            <h3 className="sr-only">Inquiry Form</h3>
             <div>
               <div className="flex items-center justify-between gap-2 mb-1.5">
                 <label htmlFor="plan" className="block text-sm font-semibold text-dark">
@@ -227,6 +249,7 @@ export default function ContactSection({ selectedPlan = '', onSelectPlan }) {
                   <button
                     type="button"
                     onClick={() => onSelectPlan?.('')}
+                    aria-label="Clear selected membership plan"
                     className="text-xs font-bold text-gray-600 hover:text-black underline cursor-pointer"
                   >
                     Clear selection
@@ -252,13 +275,16 @@ export default function ContactSection({ selectedPlan = '', onSelectPlan }) {
                 Name
               </label>
               <input
+                ref={nameRef}
                 type="text"
                 id="name"
                 name="name"
                 value={form.name}
                 onChange={handleChange}
                 placeholder="Your full name"
+                autoComplete="name"
                 required
+                aria-required="true"
                 aria-invalid={Boolean(errors.name)}
                 aria-describedby={errors.name ? 'nameError' : undefined}
                 className={`w-full rounded-xl border px-4 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-black ${
@@ -278,13 +304,16 @@ export default function ContactSection({ selectedPlan = '', onSelectPlan }) {
                   Email
                 </label>
                 <input
+                  ref={emailRef}
                   type="email"
                   id="email"
                   name="email"
                   value={form.email}
                   onChange={handleChange}
                   placeholder="you@example.com"
+                  autoComplete="email"
                   required
+                  aria-required="true"
                   aria-invalid={Boolean(errors.email)}
                   aria-describedby={errors.email ? 'emailError' : undefined}
                   className={`w-full rounded-xl border px-4 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-black ${
@@ -303,13 +332,16 @@ export default function ContactSection({ selectedPlan = '', onSelectPlan }) {
                   Phone
                 </label>
                 <input
+                  ref={phoneRef}
                   type="tel"
                   id="phone"
                   name="phone"
                   value={form.phone}
                   onChange={handleChange}
                   placeholder="Your phone number"
+                  autoComplete="tel"
                   required
+                  aria-required="true"
                   aria-invalid={Boolean(errors.phone)}
                   aria-describedby={errors.phone ? 'phoneError' : undefined}
                   className={`w-full rounded-xl border px-4 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-black ${
@@ -329,6 +361,7 @@ export default function ContactSection({ selectedPlan = '', onSelectPlan }) {
                 Message
               </label>
               <textarea
+                ref={messageRef}
                 id="message"
                 name="message"
                 rows="3"
@@ -340,6 +373,7 @@ export default function ContactSection({ selectedPlan = '', onSelectPlan }) {
                     : "Tell us what you're looking for"
                 }
                 required
+                aria-required="true"
                 aria-invalid={Boolean(errors.message)}
                 aria-describedby={errors.message ? 'messageError' : undefined}
                 className={`w-full rounded-xl border px-4 py-2.5 text-sm resize-none focus:outline-none focus:ring-2 focus:ring-black ${

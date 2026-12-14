@@ -11,9 +11,9 @@ export default function HomePage() {
   const [selectedPlan, setSelectedPlan] = useState('');
 
   return (
-    <>
+    <div id="home">
       <Header />
-      <main>
+      <main id="main-content" tabIndex={-1} className="outline-none">
         <HeroSection />
         <FeaturesSection />
         <TrainersSection />
@@ -21,6 +21,6 @@ export default function HomePage() {
         <ContactSection selectedPlan={selectedPlan} onSelectPlan={setSelectedPlan} />
       </main>
       <HomeFooter />
-    </>
+    </div>
   );
 }

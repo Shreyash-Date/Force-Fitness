@@ -44,7 +44,7 @@ export default function HeroSection() {
 
           {/* Secondary Training Tools */}
           <div className="flex flex-wrap items-center justify-center lg:justify-start gap-2.5 pt-1 text-xs sm:text-sm">
-            <span className="text-gray-500 font-semibold">Tools:</span>
+            <span className="text-gray-600 font-semibold">Tools:</span>
             <Link
               to="/workout-planner"
               className="px-4 py-1.5 bg-white border border-gray-300 text-dark font-bold rounded-full hover:border-black hover:bg-gray-100 active:scale-95 transition-all duration-200"

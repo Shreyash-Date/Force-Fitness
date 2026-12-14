@@ -40,6 +40,9 @@ function ExercisePickerModal({ dayName, draftExercises, onAddExercise, onClose }
 
   return (
     <div
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="picker-modal-title"
       className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/60 backdrop-blur-sm animate-fadeIn"
       onClick={(e) => {
         if (e.target === e.currentTarget) onClose();
@@ -49,16 +52,18 @@ function ExercisePickerModal({ dayName, draftExercises, onAddExercise, onClose }
         {/* Modal Header */}
         <div className="p-6 border-b border-gray-200 flex items-center justify-between bg-cream">
           <div>
-            <span className="text-xs font-bold uppercase tracking-wider text-gray-500">Exercise Catalog</span>
-            <h3 className="text-xl font-black text-dark">Add Exercise to {dayName || 'Routine'}</h3>
+            <span className="text-xs font-bold uppercase tracking-wider text-gray-600">Exercise Catalog</span>
+            <h3 id="picker-modal-title" className="text-xl font-black text-dark">
+              Add Exercise to {dayName || 'Routine'}
+            </h3>
           </div>
           <button
             type="button"
             onClick={onClose}
             aria-label="Close exercise picker"
-            className="w-8 h-8 rounded-full bg-white border border-gray-300 flex items-center justify-center font-bold text-gray-600 hover:text-black hover:bg-gray-100 transition cursor-pointer"
+            className="w-8 h-8 rounded-full bg-white border border-gray-300 flex items-center justify-center font-bold text-gray-700 hover:text-black hover:bg-gray-100 transition cursor-pointer"
           >
-            ✕
+            <span aria-hidden="true">✕</span>
           </button>
         </div>
 
@@ -66,7 +71,11 @@ function ExercisePickerModal({ dayName, draftExercises, onAddExercise, onClose }
         <div className="p-4 border-b border-gray-100 space-y-3 bg-white">
           <div className="flex flex-col sm:flex-row gap-2">
             <div className="relative flex-1">
+              <label htmlFor="picker-search-input" className="sr-only">
+                Search catalog exercises
+              </label>
               <input
+                id="picker-search-input"
                 type="text"
                 value={search}
                 onChange={(e) => setSearch(e.target.value)}
@@ -320,14 +329,18 @@ export default function WorkoutEditor({ day, onSave, onCancel }) {
 
         {/* Notification Banner */}
         {errorMessage && (
-          <div className="p-4 rounded-xl text-xs font-bold transition flex items-center justify-between bg-red-50 text-red-700 border border-red-200">
+          <div
+            role="alert"
+            className="p-4 rounded-xl text-xs font-bold transition flex items-center justify-between bg-red-50 text-red-700 border border-red-200"
+          >
             <span>{errorMessage}</span>
             <button
               type="button"
               onClick={() => setErrorMessage('')}
-              className="text-xs text-gray-500 hover:text-black cursor-pointer"
+              aria-label="Dismiss validation error"
+              className="text-xs text-gray-600 hover:text-black cursor-pointer"
             >
-              ✕
+              <span aria-hidden="true">✕</span>
             </button>
           </div>
         )}
@@ -454,41 +467,48 @@ export default function WorkoutEditor({ day, onSave, onCancel }) {
                           type="button"
                           onClick={() => handleMove(idx, -1)}
                           disabled={idx === 0}
+                          aria-label={`Move ${ex.name} up in routine`}
                           title="Move up in routine"
                           className={`p-1.5 rounded-lg border border-gray-300 text-xs font-bold hover:bg-cream transition ${
                             idx === 0 ? 'opacity-30 cursor-not-allowed' : 'cursor-pointer'
                           }`}
                         >
-                          ▲
+                          <span aria-hidden="true">▲</span>
                         </button>
                         <button
                           type="button"
                           onClick={() => handleMove(idx, 1)}
                           disabled={idx === exCount - 1}
+                          aria-label={`Move ${ex.name} down in routine`}
                           title="Move down in routine"
                           className={`p-1.5 rounded-lg border border-gray-300 text-xs font-bold hover:bg-cream transition ${
                             idx === exCount - 1 ? 'opacity-30 cursor-not-allowed' : 'cursor-pointer'
                           }`}
                         >
-                          ▼
+                          <span aria-hidden="true">▼</span>
                         </button>
                         <button
                           type="button"
                           onClick={() => handleRemove(idx)}
+                          aria-label={`Remove ${ex.name} from routine`}
                           title="Remove this exercise"
-                          className="ml-2 px-3 py-1.5 rounded-lg text-xs font-bold text-red-600 bg-red-50 hover:bg-red-100 hover:text-red-800 transition cursor-pointer"
+                          className="ml-2 px-3 py-1.5 rounded-lg text-xs font-bold text-red-700 bg-red-50 hover:bg-red-100 hover:text-red-900 transition cursor-pointer"
                         >
-                          ✕ Remove
+                          <span aria-hidden="true">✕ </span>Remove
                         </button>
                       </div>
                     </div>
 
                     <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
                       <div>
-                        <label className="block text-[11px] font-bold text-gray-500 uppercase tracking-wider mb-1">
+                        <label
+                          htmlFor={`editor-sets-${idx}`}
+                          className="block text-[11px] font-bold text-gray-600 uppercase tracking-wider mb-1"
+                        >
                           Sets (1-10)
                         </label>
                         <input
+                          id={`editor-sets-${idx}`}
                           type="number"
                           min={1}
                           max={10}
@@ -499,10 +519,14 @@ export default function WorkoutEditor({ day, onSave, onCancel }) {
                       </div>
 
                       <div>
-                        <label className="block text-[11px] font-bold text-gray-500 uppercase tracking-wider mb-1">
+                        <label
+                          htmlFor={`editor-reps-${idx}`}
+                          className="block text-[11px] font-bold text-gray-600 uppercase tracking-wider mb-1"
+                        >
                           Target Reps
                         </label>
                         <input
+                          id={`editor-reps-${idx}`}
                           type="text"
                           value={ex.reps ?? '10-12'}
                           onChange={(e) => handleFieldChange(idx, 'reps', e.target.value)}
@@ -512,10 +536,14 @@ export default function WorkoutEditor({ day, onSave, onCancel }) {
                       </div>
 
                       <div>
-                        <label className="block text-[11px] font-bold text-gray-500 uppercase tracking-wider mb-1">
+                        <label
+                          htmlFor={`editor-duration-${idx}`}
+                          className="block text-[11px] font-bold text-gray-600 uppercase tracking-wider mb-1"
+                        >
                           Duration (opt.)
                         </label>
                         <input
+                          id={`editor-duration-${idx}`}
                           type="text"
                           value={ex.duration || ''}
                           onChange={(e) => handleFieldChange(idx, 'duration', e.target.value)}
@@ -525,10 +553,14 @@ export default function WorkoutEditor({ day, onSave, onCancel }) {
                       </div>
 
                       <div>
-                        <label className="block text-[11px] font-bold text-gray-500 uppercase tracking-wider mb-1">
+                        <label
+                          htmlFor={`editor-rest-${idx}`}
+                          className="block text-[11px] font-bold text-gray-600 uppercase tracking-wider mb-1"
+                        >
                           Rest Interval
                         </label>
                         <SelectMenu
+                          id={`editor-rest-${idx}`}
                           value={ex.rest || '90s'}
                           options={[
                             { value: '30s', label: '30 sec (Density)' },

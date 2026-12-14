@@ -109,6 +109,9 @@ export default function ExerciseLibraryView({
           <div className="flex flex-col md:flex-row gap-3 items-stretch md:items-center justify-between">
             {/* Search Input */}
             <div className="relative flex-1">
+              <label htmlFor="exercise-search-input" className="sr-only">
+                Search exercises by name, muscle, or equipment
+              </label>
               <input
                 id="exercise-search-input"
                 type="text"
@@ -117,7 +120,7 @@ export default function ExerciseLibraryView({
                 placeholder="Search exercises by name, muscle, or equipment..."
                 className="w-full bg-white border border-gray-300 rounded-full py-2.5 pl-11 pr-8 text-sm font-medium focus:outline-none focus:ring-2 focus:ring-black"
               />
-              <span className="absolute left-4 top-3.5 text-gray-400 flex items-center justify-center">
+              <span aria-hidden="true" className="absolute left-4 top-3.5 text-gray-500 flex items-center justify-center">
                 <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                   <path
                     strokeLinecap="round"
@@ -256,18 +259,21 @@ export default function ExerciseLibraryView({
                       <p className="text-xs text-gray-500 mt-2 leading-relaxed">{ex.description}</p>
                     </div>
 
-                    <div className="mt-5 pt-3 border-t border-gray-100 flex items-center justify-between">
-                      <span className="text-xs font-semibold text-gray-400">
+                    <div className="mt-5 pt-3 border-t border-gray-100 flex items-center justify-between gap-2">
+                      <span className="text-xs font-semibold text-gray-600">
                         {ex.difficulty} • {ex.defaultSets}×{ex.defaultReps}
                       </span>
                       <button
                         type="button"
                         onClick={() => handleAddClick(ex)}
                         className={`px-4 py-1.5 ${
-                          isRecentlyAdded ? 'bg-green-600' : 'bg-gray-dark hover:bg-black'
+                          isRecentlyAdded ? 'bg-green-700' : 'bg-gray-dark hover:bg-black'
                         } text-white rounded-full text-xs font-bold hover:scale-105 active:scale-95 transition cursor-pointer flex items-center gap-1`}
                       >
-                        <span>{isRecentlyAdded ? '✓ Added!' : `+ Add to ${dayLabel}`}</span>
+                        <span>
+                          {isRecentlyAdded ? '✓ Added!' : `+ Add to ${dayLabel}`}
+                          <span className="sr-only"> ({ex.name})</span>
+                        </span>
                       </button>
                     </div>
                   </div>

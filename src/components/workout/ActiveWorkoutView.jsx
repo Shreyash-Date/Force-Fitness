@@ -162,6 +162,7 @@ export default function ActiveWorkoutView({
   const [now, setNow] = useState(() => Date.now());
   const [repsInput, setRepsInput] = useState('');
   const [weightInput, setWeightInput] = useState('');
+  const [announcement, setAnnouncement] = useState('');
   const [, setBannerTick] = useState(0);
   const sessionRef = useRef(session);
   sessionRef.current = session;
@@ -222,6 +223,7 @@ export default function ActiveWorkoutView({
           updated = advanceToNextSetInSession(updated);
           saveActiveSession(updated);
           playRestEndSound(soundEnabled);
+          setAnnouncement('Rest timer finished. Ready for the next set.');
           setSession(updated);
         }
       }
@@ -251,6 +253,7 @@ export default function ActiveWorkoutView({
     const fresh = buildSessionFromDay(day);
     setCompletedRecord(null);
     setNow(Date.now());
+    setAnnouncement(`Started ${day.dayName} workout: ${day.routineName}.`);
     updateAndSaveSession(fresh);
   };
 
@@ -259,6 +262,7 @@ export default function ActiveWorkoutView({
     if (restored) {
       setCompletedRecord(null);
       setNow(Date.now());
+      setAnnouncement(`Resumed ${restored.dayName} workout: ${restored.routineName}.`);
       setSession(restored);
     }
   };
@@ -269,6 +273,7 @@ export default function ActiveWorkoutView({
     );
     if (!ok) return;
     clearActiveSession();
+    setAnnouncement('Saved unfinished workout session discarded.');
     setBannerTick((t) => t + 1);
     onSessionChange?.(null);
   };
@@ -277,6 +282,7 @@ export default function ActiveWorkoutView({
     if (!session || session.isPaused) return;
     const ts = Date.now();
     setNow(ts);
+    setAnnouncement('Workout paused.');
     updateAndSaveSession({ ...session, isPaused: true, lastPauseAt: ts });
   };
 
@@ -285,6 +291,7 @@ export default function ActiveWorkoutView({
     const ts = Date.now();
     const pausedDuration = ts - session.lastPauseAt;
     setNow(ts);
+    setAnnouncement('Workout resumed.');
     updateAndSaveSession({
       ...session,
       pausedMs: session.pausedMs + pausedDuration,
@@ -300,6 +307,7 @@ export default function ActiveWorkoutView({
     );
     if (!ok) return;
     clearActiveSession();
+    setAnnouncement('Workout session discarded.');
     setSession(null);
   };
 
@@ -358,11 +366,17 @@ export default function ActiveWorkoutView({
     }
 
     setNow(Date.now());
+    setAnnouncement(
+      nextState.isResting
+        ? `${exercise.name}, Set ${targetSet.setNumber} completed. Rest timer started for ${exercise.restSeconds} seconds.`
+        : `${exercise.name}, Set ${targetSet.setNumber} completed.`
+    );
     updateAndSaveSession(nextState);
   };
 
   const handleSkipRest = () => {
     if (!session || !session.isResting) return;
+    setAnnouncement('Rest skipped. Ready for next set.');
     updateAndSaveSession({
       ...session,
       isResting: false,
@@ -487,7 +501,7 @@ export default function ActiveWorkoutView({
               </button>
             </div>
 
-            <p className="text-xs text-gray-400">Saved locally in this browser &bull; Record ID: {completedRecord.id}</p>
+            <p className="text-xs text-gray-600">Saved locally in this browser &bull; Record ID: {completedRecord.id}</p>
           </div>
         </div>
       </div>
@@ -513,6 +527,9 @@ export default function ActiveWorkoutView({
 
     return (
       <div className="space-y-6 animate-fadeIn">
+        <p className="sr-only" role="status" aria-live="polite" aria-atomic="true">
+          {announcement}
+        </p>
         {savedInfo && (
           <div className="bg-gradient-to-r from-emerald-50 to-teal-50 border-2 border-emerald-200 rounded-3xl p-6 shadow-sm animate-fadeIn">
             <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
@@ -631,21 +648,21 @@ export default function ActiveWorkoutView({
                   >
                     <div className="p-5 space-y-3">
                       <div className="flex items-center justify-between gap-2">
-                        <span className="text-xs font-bold text-gray-400 uppercase tracking-wider">{day.dayName}</span>
+                        <span className="text-xs font-bold text-gray-600 uppercase tracking-wider">{day.dayName}</span>
                         {isSelectedDay ? (
                           <span className="text-[10px] font-black px-2 py-0.5 rounded-full bg-black text-white uppercase tracking-wider">
                             Selected
                           </span>
                         ) : (
-                          <span className="w-2 h-2 rounded-full bg-emerald-400" />
+                          <span aria-hidden="true" className="w-2 h-2 rounded-full bg-emerald-500" />
                         )}
                       </div>
                       <h3 className="text-base font-black text-dark leading-tight">{day.routineName}</h3>
                       <div className="flex flex-wrap gap-2">
-                        <span className="px-2 py-0.5 bg-cream text-gray-600 rounded text-xs font-semibold">
+                        <span className="px-2 py-0.5 bg-cream text-gray-700 rounded text-xs font-semibold">
                           {day.exercises.length} exercise{day.exercises.length !== 1 ? 's' : ''}
                         </span>
-                        <span className="px-2 py-0.5 bg-cream text-gray-600 rounded text-xs font-semibold">
+                        <span className="px-2 py-0.5 bg-cream text-gray-700 rounded text-xs font-semibold">
                           {totalSets} sets
                         </span>
                       </div>
@@ -657,6 +674,10 @@ export default function ActiveWorkoutView({
                         className="w-full py-2.5 bg-black text-white rounded-xl font-bold text-sm hover:bg-gray-800 active:scale-[0.97] transition cursor-pointer"
                       >
                         Start Workout →
+                        <span className="sr-only">
+                          {' '}
+                          for {day.dayName} ({day.routineName})
+                        </span>
                       </button>
                     </div>
                   </div>
@@ -696,6 +717,9 @@ export default function ActiveWorkoutView({
 
   return (
     <div className="space-y-5 animate-fadeIn">
+      <p className="sr-only" role="status" aria-live="polite" aria-atomic="true">
+        {announcement}
+      </p>
       {/* Top Control Bar */}
       <div className="bg-white rounded-3xl p-4 sm:p-5 border border-gray-200 shadow-sm">
         <div className="flex flex-wrap items-center justify-between gap-2 pb-3 mb-4 border-b border-gray-100">
@@ -736,8 +760,12 @@ export default function ActiveWorkoutView({
               </svg>
             </div>
             <div>
-              <p className="text-[10px] text-gray-400 font-bold uppercase tracking-wider">Elapsed</p>
-              <p id="tracker-elapsed" className="text-2xl font-black text-dark tabular-nums leading-none">
+              <p className="text-[10px] text-gray-600 font-bold uppercase tracking-wider">Elapsed</p>
+              <p
+                id="tracker-elapsed"
+                aria-hidden="true"
+                className="text-2xl font-black text-dark tabular-nums leading-none"
+              >
                 {formatTimerClock(getElapsedMs(session, now))}
               </p>
             </div>
@@ -745,12 +773,19 @@ export default function ActiveWorkoutView({
 
           <div className="flex-1 max-w-xs w-full">
             <div className="flex justify-between items-center mb-1.5">
-              <span className="text-[10px] font-bold text-gray-400 uppercase tracking-wider">Progress</span>
+              <span className="text-[10px] font-bold text-gray-600 uppercase tracking-wider">Progress</span>
               <span id="tracker-progress-text" className="text-xs font-black text-dark">
                 {completedSets} / {totalSets} sets
               </span>
             </div>
-            <div className="h-2.5 bg-gray-200 rounded-full overflow-hidden">
+            <div
+              role="progressbar"
+              aria-label="Workout set progress"
+              aria-valuemin={0}
+              aria-valuemax={totalSets}
+              aria-valuenow={completedSets}
+              className="h-2.5 bg-gray-200 rounded-full overflow-hidden"
+            >
               <div
                 id="tracker-progress-bar"
                 className="h-full bg-black rounded-full transition-all duration-500 ease-out"
@@ -765,33 +800,34 @@ export default function ActiveWorkoutView({
               onClick={session.isPaused ? handleResume : handlePause}
               className={`px-4 py-2 rounded-full font-bold text-xs border-2 transition cursor-pointer ${
                 session.isPaused
-                  ? 'border-emerald-500 text-emerald-600 hover:bg-emerald-50'
-                  : 'border-gray-300 text-gray-600 hover:bg-gray-100'
+                  ? 'border-emerald-600 text-emerald-700 hover:bg-emerald-50'
+                  : 'border-gray-300 text-gray-700 hover:bg-gray-100'
               }`}
             >
-              {session.isPaused ? '▶ Resume' : '⏸ Pause'}
+              <span aria-hidden="true">{session.isPaused ? '▶ ' : '⏸ '}</span>
+              {session.isPaused ? 'Resume' : 'Pause'}
             </button>
             <button
               type="button"
               onClick={handleAbandon}
-              className="px-4 py-2 rounded-full font-bold text-xs text-red-500 border-2 border-red-200 hover:bg-red-50 transition cursor-pointer"
+              className="px-4 py-2 rounded-full font-bold text-xs text-red-700 border-2 border-red-200 hover:bg-red-50 transition cursor-pointer"
             >
-              ✕ Discard Session
+              <span aria-hidden="true">✕ </span>Discard Session
             </button>
           </div>
         </div>
 
         {session.isPaused && (
           <div className="mt-3 text-center">
-            <span className="inline-flex px-4 py-1.5 bg-amber-100 text-amber-700 rounded-full font-bold text-xs animate-timer-pulse">
-              ⏸ Session Paused
+            <span className="inline-flex px-4 py-1.5 bg-amber-100 text-amber-800 rounded-full font-bold text-xs animate-timer-pulse">
+              Paused
             </span>
           </div>
         )}
       </div>
 
       {/* Exercise Breadcrumbs */}
-      <div className="flex items-center justify-center gap-2 flex-wrap py-1">
+      <nav aria-label="Session exercise steps" className="flex items-center justify-center gap-2 flex-wrap py-1">
         {session.exercises.map((ex, idx) => {
           const exAllDone = ex.sets.every((s) => s.completed);
           const isCurrent = idx === session.currentExerciseIndex;
@@ -799,18 +835,23 @@ export default function ActiveWorkoutView({
 
           let pillClass;
           let label;
+          let statusText;
           if (exAllDone) {
-            pillClass = 'bg-emerald-100 text-emerald-700 border-emerald-300';
+            pillClass = 'bg-emerald-100 text-emerald-800 border-emerald-300';
             label = '✓';
+            statusText = 'Completed';
           } else if (isCurrent) {
             pillClass = 'bg-black text-white border-black shadow-md scale-110';
             label = idx + 1;
+            statusText = 'Current exercise';
           } else if (hasSomeDone) {
-            pillClass = 'bg-amber-100 text-amber-700 border-amber-300';
+            pillClass = 'bg-amber-100 text-amber-800 border-amber-300';
             label = idx + 1;
+            statusText = 'Partially completed';
           } else {
-            pillClass = 'bg-gray-100 text-gray-400 border-gray-200';
+            pillClass = 'bg-gray-100 text-gray-600 border-gray-300';
             label = idx + 1;
+            statusText = 'Not started';
           }
 
           return (
@@ -818,14 +859,16 @@ export default function ActiveWorkoutView({
               key={`${ex.id}-${idx}`}
               type="button"
               onClick={() => handleGoExercise(idx)}
+              aria-current={isCurrent ? 'step' : undefined}
+              aria-label={`Exercise ${idx + 1}: ${ex.name} (${statusText})`}
               className={`w-9 h-9 rounded-full border-2 font-bold text-xs flex items-center justify-center transition-all duration-200 cursor-pointer hover:scale-110 ${pillClass}`}
               title={ex.name}
             >
-              {label}
+              <span aria-hidden="true">{label}</span>
             </button>
           );
         })}
-      </div>
+      </nav>
 
       {/* Current Exercise Card */}
       {activeEx && (() => {
@@ -840,7 +883,7 @@ export default function ActiveWorkoutView({
             }`}
           >
             <div className="flex items-start justify-between gap-4 mb-3">
-              <span className="text-xs font-bold text-gray-400 uppercase tracking-wider">
+              <span className="text-xs font-bold text-gray-600 uppercase tracking-wider">
                 Exercise {exIdx + 1} of {session.exercises.length}
               </span>
               {exDone && (
@@ -915,17 +958,17 @@ export default function ActiveWorkoutView({
                     className="p-4 bg-amber-50 border-2 border-amber-300 rounded-xl space-y-3 tracker-active-set"
                   >
                     <div className="flex items-center gap-2">
-                      <div className="w-8 h-8 rounded-full bg-amber-400 text-white flex items-center justify-center font-bold text-sm shrink-0">
+                      <div className="w-8 h-8 rounded-full bg-amber-800 text-white flex items-center justify-center font-bold text-sm shrink-0">
                         {set.setNumber}
                       </div>
                       <span className="font-black text-dark text-sm">Set {set.setNumber}</span>
-                      <span className="text-xs text-gray-500">Target: {activeEx.targetReps} reps</span>
+                      <span className="text-xs text-gray-600">Target: {activeEx.targetReps} reps</span>
                     </div>
                     <div className="flex flex-wrap items-end gap-3">
                       <div className="flex flex-col">
                         <label
                           htmlFor={`reps-input-${exIdx}-${sIdx}`}
-                          className="text-[10px] font-bold text-gray-500 uppercase mb-1"
+                          className="text-[10px] font-bold text-gray-600 uppercase mb-1"
                         >
                           Reps
                         </label>
@@ -937,13 +980,13 @@ export default function ActiveWorkoutView({
                           onKeyDown={handleEnterKey}
                           min={0}
                           max={999}
-                          className="w-20 px-3 py-2 border-2 border-gray-300 rounded-xl text-center font-bold text-dark text-sm focus:border-black focus:outline-none transition"
+                          className="w-20 px-3 py-2 border-2 border-gray-300 rounded-xl text-center font-bold text-dark text-sm focus:border-black focus:outline-none focus:ring-2 focus:ring-black transition"
                         />
                       </div>
                       <div className="flex flex-col">
                         <label
                           htmlFor={`weight-input-${exIdx}-${sIdx}`}
-                          className="text-[10px] font-bold text-gray-500 uppercase mb-1"
+                          className="text-[10px] font-bold text-gray-600 uppercase mb-1"
                         >
                           Weight ({unit})
                         </label>
@@ -957,7 +1000,7 @@ export default function ActiveWorkoutView({
                           min={0}
                           max={9999}
                           step="2.5"
-                          className="w-24 px-3 py-2 border-2 border-gray-300 rounded-xl text-center font-bold text-dark text-sm focus:border-black focus:outline-none transition"
+                          className="w-24 px-3 py-2 border-2 border-gray-300 rounded-xl text-center font-bold text-dark text-sm focus:border-black focus:outline-none focus:ring-2 focus:ring-black transition"
                         />
                       </div>
                       <button
@@ -1047,13 +1090,18 @@ export default function ActiveWorkoutView({
       {session.isResting && !session.isPaused && (
         <div
           id="rest-overlay"
+          role="dialog"
+          aria-modal="true"
+          aria-labelledby="rest-overlay-title"
           className="fixed inset-0 bg-black/60 backdrop-blur-sm z-50 flex items-center justify-center p-4"
         >
           <div className="bg-white rounded-3xl p-8 sm:p-10 text-center max-w-sm w-full shadow-2xl animate-slide-up">
-            <p className="text-xs font-bold text-gray-400 uppercase tracking-wider mb-5">Rest Period</p>
+            <h3 id="rest-overlay-title" className="text-xs font-bold text-gray-600 uppercase tracking-wider mb-5">
+              Rest Period
+            </h3>
 
             <div className="relative mx-auto w-40 h-40 mb-5">
-              <svg className="w-40 h-40 -rotate-90" viewBox="0 0 160 160">
+              <svg className="w-40 h-40 -rotate-90" viewBox="0 0 160 160" aria-hidden="true">
                 <circle cx="80" cy="80" r="70" stroke="#e5e7eb" strokeWidth="8" fill="none" />
                 <circle
                   id="rest-timer-ring"

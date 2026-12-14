@@ -55,7 +55,7 @@ export default function FeaturesSection() {
                 <div>
                   <div className="flex items-center justify-between gap-2 border-b-2 border-gray-300 pb-3">
                     <h3 className="text-2xl font-black text-dark">{feature.title}</h3>
-                    <span className="text-xs font-black text-gray-400 tabular-nums">
+                    <span aria-hidden="true" className="text-xs font-black text-gray-500 tabular-nums">
                       0{idx + 1}
                     </span>
                   </div>
@@ -67,6 +67,7 @@ export default function FeaturesSection() {
                   </span>
                   <a
                     href="#contact"
+                    aria-label={`Inquire about ${feature.title}`}
                     className="text-xs font-bold text-gray-600 hover:text-black transition"
                   >
                     Inquire →

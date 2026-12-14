@@ -57,6 +57,7 @@ export default function TrainersSection() {
             <div className="mt-6 pt-4 border-t border-gray-100">
               <a
                 href="#contact"
+                aria-label={`Ask about coaching with ${trainer.name}`}
                 className="text-xs font-bold text-dark hover:underline inline-flex items-center gap-1"
               >
                 Ask About Coaching →

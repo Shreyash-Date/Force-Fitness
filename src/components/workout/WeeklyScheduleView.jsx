@@ -48,6 +48,8 @@ export default function WeeklyScheduleView({
       {/* Week Grid */}
       <div
         id="week-schedule-grid"
+        role="group"
+        aria-label="Days of the week"
         className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 lg:grid-cols-7 gap-3 xl:gap-4"
       >
         {schedule.map((day) => {
@@ -55,20 +57,25 @@ export default function WeeklyScheduleView({
           const dayExCount = day.exercises ? day.exercises.length : 0;
 
           return (
-            <div
+            <button
               key={day.dayId}
+              type="button"
+              aria-pressed={isSelected}
+              aria-label={`Day ${day.dayNumber}: ${day.dayName}, ${
+                day.isRest ? 'Rest Day' : `${day.routineName}, ${dayExCount} exercises`
+              }`}
               onClick={() => {
                 if (day.dayId !== selectedDayId) {
                   onSelectDay(day.dayId);
                 }
               }}
-              className={`day-card rounded-2xl p-3.5 xl:p-4 border transition duration-200 cursor-pointer flex flex-col justify-between min-h-[105px] min-w-0 overflow-hidden ${
+              className={`day-card text-left rounded-2xl p-3.5 xl:p-4 border transition duration-200 cursor-pointer flex flex-col justify-between min-h-[105px] min-w-0 overflow-hidden ${
                 isSelected
                   ? 'bg-cream border-black ring-2 ring-black shadow-md -translate-y-1'
                   : 'bg-white border-gray-200 shadow-sm hover:border-gray-400 hover:shadow-md'
               }`}
             >
-              <div className="min-w-0">
+              <div className="min-w-0 w-full">
                 <div className="flex items-center justify-between gap-1 mb-1.5">
                   <span
                     className={`text-[10px] xl:text-[11px] px-2 py-0.5 rounded-full font-bold whitespace-nowrap shrink-0 ${
@@ -78,8 +85,8 @@ export default function WeeklyScheduleView({
                     Day {day.dayNumber}
                   </span>
                   <span
+                    aria-hidden="true"
                     className={`w-2 h-2 rounded-full shrink-0 ${day.isRest ? 'bg-amber-400' : 'bg-emerald-500'}`}
-                    title={day.isRest ? 'Rest Day' : 'Training Day'}
                   />
                 </div>
 
@@ -92,8 +99,8 @@ export default function WeeklyScheduleView({
                 </p>
               </div>
 
-              <div className="mt-3 pt-2 border-t border-gray-100 flex items-center justify-between gap-1.5 text-[11px] min-w-0">
-                <span className={`font-bold ${day.isRest ? 'text-gray-400' : 'text-emerald-600'} truncate`}>
+              <div className="mt-3 pt-2 border-t border-gray-100 flex items-center justify-between gap-1.5 text-[11px] min-w-0 w-full">
+                <span className={`font-bold ${day.isRest ? 'text-gray-600' : 'text-emerald-700'} truncate`}>
                   {day.isRest ? 'Rest Day' : `${dayExCount} exercise${dayExCount === 1 ? '' : 's'}`}
                 </span>
                 {isSelected && (
@@ -102,7 +109,7 @@ export default function WeeklyScheduleView({
                   </span>
                 )}
               </div>
-            </div>
+            </button>
           );
         })}
       </div>
@@ -175,7 +182,7 @@ export default function WeeklyScheduleView({
                     htmlFor="routine-name-input"
                     className="block text-xs font-bold text-gray-500 uppercase tracking-wider mb-1"
                   >
-                    Routine Name <span className="normal-case font-medium text-gray-400">(auto-saves on Enter or blur)</span>:
+                    Routine Name <span className="normal-case font-medium text-gray-600">(auto-saves on Enter or blur)</span>:
                   </label>
                   <input
                     id="routine-name-input"
@@ -296,7 +303,7 @@ export default function WeeklyScheduleView({
                                   {ex.duration}
                                 </span>
                               )}
-                              <span className="text-xs font-semibold text-gray-500 bg-gray-100 px-2.5 py-1 rounded-full">
+                              <span className="text-xs font-semibold text-gray-600 bg-gray-100 px-2.5 py-1 rounded-full">
                                 {ex.rest || '90s'} rest
                               </span>
                             </div>
@@ -304,10 +311,11 @@ export default function WeeklyScheduleView({
                             <button
                               type="button"
                               onClick={() => onRemoveExercise(selectedDay.dayId, idx)}
+                              aria-label={`Remove ${ex.name} from ${selectedDay.dayName}`}
                               className="text-xs font-bold text-red-600 hover:text-red-800 px-2.5 py-1 rounded-lg hover:bg-red-50 transition cursor-pointer"
-                              title="Remove exercise from this day"
+                              title={`Remove ${ex.name}`}
                             >
-                              ✕
+                              <span aria-hidden="true">✕</span>
                             </button>
                           </div>
                         </div>

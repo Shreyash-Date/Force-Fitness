@@ -37,17 +37,17 @@ export const PLANS = [
 
 export default function PricingSection({ selectedPlan = '', onSelectPlan }) {
   return (
-    <section className="bg-dark py-20 px-6" id="pricing">
+    <section className="bg-dark py-14 sm:py-16 px-6" id="pricing">
       {/* Heading */}
-      <div className="text-center mb-14">
+      <div className="text-center mb-10">
         <h2 className="text-4xl md:text-5xl font-black text-white">Membership Plans</h2>
-        <p className="text-gray-400 mt-4 max-w-2xl mx-auto">
+        <p className="text-gray-400 mt-3 max-w-2xl mx-auto">
           Choose the membership that fits your fitness goals and start transforming your lifestyle today.
         </p>
       </div>
 
       {/* Pricing Cards */}
-      <div className="max-w-7xl mx-auto grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 items-stretch">
+      <div className="max-w-7xl mx-auto grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 lg:gap-7 items-stretch">
         {PLANS.map((plan) => {
           const isChosen = selectedPlan === plan.name;
           return (
@@ -55,37 +55,43 @@ export default function PricingSection({ selectedPlan = '', onSelectPlan }) {
               key={plan.name}
               className={
                 plan.popular
-                  ? 'relative bg-white border-4 border-black rounded-3xl p-8 shadow-2xl md:scale-105 flex flex-col hover:-translate-y-2 transition-all duration-300'
-                  : 'bg-cream rounded-3xl p-8 shadow-lg hover:-translate-y-2 hover:shadow-2xl transition-all duration-300 flex flex-col'
+                  ? 'relative bg-white border-4 border-black rounded-3xl p-6 sm:p-7 shadow-2xl md:scale-[1.03] flex flex-col hover:-translate-y-1.5 transition-all duration-300'
+                  : 'bg-cream rounded-3xl p-6 sm:p-7 shadow-lg hover:-translate-y-1.5 hover:shadow-2xl transition-all duration-300 flex flex-col'
               }
             >
               {plan.popular && (
-                <span className="absolute -top-4 left-1/2 -translate-x-1/2 bg-black text-white px-5 py-2 rounded-full text-sm font-bold">
+                <span className="absolute -top-4 left-1/2 -translate-x-1/2 bg-black text-white px-5 py-1.5 rounded-full text-xs sm:text-sm font-bold">
                   Most Popular
                 </span>
               )}
 
-              <h3 className={`text-3xl font-black ${plan.popular ? 'mt-4' : ''}`}>{plan.name}</h3>
+              <h3 className={`text-2xl sm:text-3xl font-black ${plan.popular ? 'mt-2' : ''}`}>{plan.name}</h3>
 
-              <div className="mt-6 flex items-end gap-2">
-                <span className="text-5xl font-black">{plan.price}</span>
-                <span className="text-gray-600 mb-2">/month</span>
+              <div className="mt-4 flex items-end gap-2">
+                <span className="text-4xl sm:text-5xl font-black">{plan.price}</span>
+                <span className="text-gray-600 mb-1.5">/month</span>
               </div>
 
-              <p className="mt-6 text-gray-600 leading-relaxed">{plan.description}</p>
+              <p className="mt-4 text-sm sm:text-base text-gray-600 leading-relaxed">{plan.description}</p>
 
-              <ul className="mt-8 space-y-3 text-gray-700 grow">
+              <ul className="mt-5 space-y-2 text-sm sm:text-base text-gray-700 grow">
                 {plan.features.map((item) => (
-                  <li key={item}>✔ {item}</li>
+                  <li key={item} className="flex items-start gap-2">
+                    <span aria-hidden="true" className="font-bold text-dark">
+                      ✓
+                    </span>
+                    <span>{item}</span>
+                  </li>
                 ))}
               </ul>
 
               <a
                 href="#contact"
                 onClick={() => onSelectPlan?.(plan.name)}
-                className="mt-8 w-full bg-black text-white py-3 rounded-xl font-semibold hover:bg-gray-800 active:scale-[0.98] transition-all duration-200 text-center block"
+                className="mt-6 w-full bg-black text-white py-3 rounded-xl font-semibold hover:bg-gray-800 active:scale-[0.98] transition-all duration-200 text-center block"
               >
                 {isChosen ? 'Selected — Go to Contact' : 'Join Now'}
+                <span className="sr-only"> ({plan.name})</span>
               </a>
             </div>
           );

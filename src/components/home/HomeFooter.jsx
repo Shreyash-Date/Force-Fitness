@@ -90,7 +90,7 @@ export default function HomeFooter() {
       </div>
 
       {/* Bottom */}
-      <div className="border-t border-gray-700 mt-14 pt-6 text-center text-gray-500 text-sm">
+      <div className="border-t border-gray-700 mt-14 pt-6 text-center text-gray-400 text-sm">
         <p>© 2026 Force Fitness. All rights reserved.</p>
       </div>
     </footer>

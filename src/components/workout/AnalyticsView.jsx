@@ -311,7 +311,11 @@ export default function AnalyticsView({
           </div>
         </div>
 
-        <div className="grid grid-cols-7 gap-2 sm:gap-4 pt-4 pb-2 items-end min-h-[220px]">
+        <div
+          role="region"
+          aria-label="7-day workout duration chart"
+          className="grid grid-cols-7 gap-2 sm:gap-4 pt-4 pb-2 items-end min-h-[220px]"
+        >
           {chartData.map((col, colIdx) => {
             const hasWorkout = col.sessionCount > 0;
             const heightPercent = hasWorkout
@@ -323,6 +327,7 @@ export default function AnalyticsView({
             return (
               <div key={col.dayStr} className="flex flex-col items-center group relative h-full justify-end min-w-0">
                 <div
+                  aria-hidden="true"
                   className={`absolute -top-12 ${tooltipAlign} z-20 pointer-events-none opacity-0 group-hover:opacity-100 transition-opacity bg-dark text-white text-[11px] font-bold px-3 py-1.5 rounded-xl shadow-lg whitespace-nowrap`}
                 >
                   {hasWorkout
@@ -330,7 +335,7 @@ export default function AnalyticsView({
                     : 'Rest Day'}
                 </div>
 
-                <div className="mb-2 text-[10px] font-bold text-gray-500 h-4 flex items-center">
+                <div aria-hidden="true" className="mb-2 text-[10px] font-bold text-gray-500 h-4 flex items-center">
                   {hasWorkout ? (
                     <span className="text-dark font-black">{durationLabel}</span>
                   ) : (
@@ -338,7 +343,10 @@ export default function AnalyticsView({
                   )}
                 </div>
 
-                <div className="w-full max-w-[48px] bg-gray-100 rounded-2xl flex flex-col justify-end p-1 h-[140px] border border-gray-200/80 transition-all duration-300 group-hover:border-black">
+                <div
+                  aria-hidden="true"
+                  className="w-full max-w-[48px] bg-gray-100 rounded-2xl flex flex-col justify-end p-1 h-[140px] border border-gray-200/80 transition-all duration-300 group-hover:border-black"
+                >
                   <div
                     className={`w-full rounded-xl transition-all duration-500 ${
                       hasWorkout ? (col.isToday ? 'bg-emerald-600' : 'bg-black') : 'bg-transparent'
@@ -348,10 +356,18 @@ export default function AnalyticsView({
                 </div>
 
                 <div className="mt-3 text-center">
-                  <p className={`text-xs font-black ${col.isToday ? 'text-black' : 'text-gray-700'}`}>{col.dayName}</p>
+                  <p className={`text-xs font-black ${col.isToday ? 'text-black' : 'text-gray-700'}`}>
+                    {col.dayName}
+                    <span className="sr-only">
+                      {hasWorkout
+                        ? ` ${col.dateNum}: ${durationLabel}, ${col.totalSets} sets, ${col.routines.join(', ')}`
+                        : ` ${col.dateNum}: No workouts logged`}
+                    </span>
+                  </p>
                   <span
+                    aria-hidden="true"
                     className={`text-[10px] font-semibold ${
-                      col.isToday ? 'px-1.5 py-0.5 bg-black text-white rounded-full' : 'text-gray-400'
+                      col.isToday ? 'px-1.5 py-0.5 bg-black text-white rounded-full' : 'text-gray-600'
                     }`}
                   >
                     {col.dateNum}
@@ -496,6 +512,9 @@ export default function AnalyticsView({
 
           <div className="flex flex-wrap items-center gap-2.5">
             <div className="relative">
+              <label htmlFor="history-search-input" className="sr-only">
+                Search completed workout history
+              </label>
               <input
                 id="history-search-input"
                 type="text"
@@ -504,7 +523,7 @@ export default function AnalyticsView({
                 placeholder="Search history..."
                 className="bg-cream border border-gray-300 rounded-full py-1.5 pl-8 pr-3 text-xs font-semibold focus:outline-none focus:ring-2 focus:ring-black"
               />
-              <span className="absolute left-2.5 top-2 text-gray-400">
+              <span aria-hidden="true" className="absolute left-2.5 top-2 text-gray-500">
                 <svg className="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                   <path
                     strokeLinecap="round"
@@ -638,18 +657,21 @@ export default function AnalyticsView({
                       <button
                         type="button"
                         onClick={() => toggleExpand(session.id)}
+                        aria-expanded={isExpanded}
                         className="px-3 py-1 bg-white text-gray-700 border border-gray-300 rounded-full font-bold text-xs hover:bg-gray-100 transition cursor-pointer"
                       >
                         {isExpanded ? 'Hide Details ▲' : 'View Details ▼'}
+                        <span className="sr-only"> for {session.routineName}</span>
                       </button>
 
                       <button
                         type="button"
                         onClick={() => setPendingDeleteId(session.id)}
+                        aria-label={`Delete ${session.routineName} workout record`}
                         title="Delete workout record"
-                        className="p-1.5 text-gray-400 hover:text-red-600 rounded-full hover:bg-red-50 transition cursor-pointer"
+                        className="p-1.5 text-gray-600 hover:text-red-700 rounded-full hover:bg-red-50 transition cursor-pointer"
                       >
-                        <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <svg aria-hidden="true" className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                           <path
                             strokeLinecap="round"
                             strokeLinejoin="round"
@@ -707,10 +729,17 @@ export default function AnalyticsView({
           className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/60 backdrop-blur-sm animate-fadeIn"
           role="dialog"
           aria-modal="true"
+          aria-labelledby="delete-modal-title"
+          onKeyDown={(e) => {
+            if (e.key === 'Escape') setPendingDeleteId(null);
+          }}
+          onClick={(e) => {
+            if (e.target === e.currentTarget) setPendingDeleteId(null);
+          }}
         >
           <div className="bg-white rounded-3xl max-w-md w-full p-6 sm:p-8 shadow-2xl border border-gray-200 space-y-6 animate-slide-up">
             <div className="w-14 h-14 rounded-full bg-red-100 border-2 border-red-300 text-red-600 flex items-center justify-center mx-auto">
-              <svg className="w-7 h-7" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <svg aria-hidden="true" className="w-7 h-7" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                 <path
                   strokeLinecap="round"
                   strokeLinejoin="round"
@@ -720,7 +749,7 @@ export default function AnalyticsView({
               </svg>
             </div>
             <div className="text-center space-y-2">
-              <h3 className="text-xl font-black text-dark">Delete Workout Record?</h3>
+              <h3 id="delete-modal-title" className="text-xl font-black text-dark">Delete Workout Record?</h3>
               <p className="text-xs text-gray-600 leading-relaxed">
                 Are you sure you want to permanently delete the record for{' '}
                 <strong className="text-dark">{pendingDeleteTarget?.routineName || 'this workout'}</strong> (
@@ -763,10 +792,17 @@ export default function AnalyticsView({
           className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/60 backdrop-blur-sm animate-fadeIn"
           role="dialog"
           aria-modal="true"
+          aria-labelledby="clear-modal-title"
+          onKeyDown={(e) => {
+            if (e.key === 'Escape') setIsClearAllOpen(false);
+          }}
+          onClick={(e) => {
+            if (e.target === e.currentTarget) setIsClearAllOpen(false);
+          }}
         >
           <div className="bg-white rounded-3xl max-w-md w-full p-6 sm:p-8 shadow-2xl border border-gray-200 space-y-6 animate-slide-up">
             <div className="w-14 h-14 rounded-full bg-red-100 border-2 border-red-400 text-red-600 flex items-center justify-center mx-auto">
-              <svg className="w-7 h-7" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <svg aria-hidden="true" className="w-7 h-7" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                 <path
                   strokeLinecap="round"
                   strokeLinejoin="round"
@@ -776,7 +812,7 @@ export default function AnalyticsView({
               </svg>
             </div>
             <div className="text-center space-y-2">
-              <h3 className="text-xl font-black text-dark">Clear All Workout History?</h3>
+              <h3 id="clear-modal-title" className="text-xl font-black text-dark">Clear All Workout History?</h3>
               <p className="text-xs text-gray-600 leading-relaxed">
                 This will permanently delete all saved workout records and reset consistency streaks and weekly volume
                 calculations.

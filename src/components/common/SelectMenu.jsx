@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useId, useRef, useState } from 'react';
 
 export default function SelectMenu({
   id,
@@ -15,6 +15,9 @@ export default function SelectMenu({
   const [highlightedIndex, setHighlightedIndex] = useState(0);
   const containerRef = useRef(null);
   const buttonRef = useRef(null);
+  const reactId = useId();
+  const baseId = id || `select-${reactId}`;
+  const listboxId = `${baseId}-listbox`;
 
   const normalizedOptions = options.map((opt) =>
     typeof opt === 'object' && opt !== null
@@ -91,6 +94,7 @@ export default function SelectMenu({
   };
 
   const itemSizeClass = size === 'sm' ? 'px-3 py-2 text-xs' : 'px-3.5 py-2.5 text-sm';
+  const activeOptionId = isOpen && normalizedOptions[highlightedIndex] ? `${baseId}-opt-${highlightedIndex}` : undefined;
 
   return (
     <div ref={containerRef} className="relative">
@@ -100,6 +104,8 @@ export default function SelectMenu({
         type="button"
         aria-haspopup="listbox"
         aria-expanded={isOpen}
+        aria-controls={listboxId}
+        aria-activedescendant={activeOptionId}
         aria-label={ariaLabel}
         onClick={() => (isOpen ? setIsOpen(false) : openMenu())}
         onKeyDown={handleTriggerKeyDown}
@@ -107,7 +113,8 @@ export default function SelectMenu({
       >
         <span className="truncate">{selectedOption ? selectedOption.label : ''}</span>
         <svg
-          className={`w-4 h-4 shrink-0 text-gray-500 transition-transform duration-200 ${
+          aria-hidden="true"
+          className={`w-4 h-4 shrink-0 text-gray-600 transition-transform duration-200 ${
             isOpen ? 'rotate-180 text-black' : ''
           }`}
           fill="none"
@@ -120,7 +127,9 @@ export default function SelectMenu({
 
       {isOpen && (
         <ul
+          id={listboxId}
           role="listbox"
+          aria-label={ariaLabel}
           className={`absolute top-full mt-1.5 z-50 min-w-full w-max max-w-[calc(100vw-2rem)] bg-white border border-gray-200 rounded-2xl shadow-xl p-1.5 space-y-0.5 max-h-60 overflow-y-auto animate-fadeIn ${
             menuAlign === 'right' ? 'right-0' : 'left-0'
           } ${menuClassName}`}
@@ -131,6 +140,7 @@ export default function SelectMenu({
             return (
               <li
                 key={String(opt.value)}
+                id={`${baseId}-opt-${idx}`}
                 role="option"
                 aria-selected={isSelected}
                 onMouseEnter={() => setHighlightedIndex(idx)}
@@ -144,7 +154,11 @@ export default function SelectMenu({
                 }`}
               >
                 <span className="truncate">{opt.label}</span>
-                {isSelected && <span className="text-xs font-black shrink-0">✓</span>}
+                {isSelected && (
+                  <span aria-hidden="true" className="text-xs font-black shrink-0">
+                    ✓
+                  </span>
+                )}
               </li>
             );
           })}

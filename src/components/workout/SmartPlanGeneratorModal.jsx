@@ -83,6 +83,9 @@ export default function SmartPlanGeneratorModal({ onApply, onClose }) {
 
   return (
     <div
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="generator-modal-title"
       className="fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-6 bg-black/60 backdrop-blur-sm animate-fadeIn"
       onClick={(e) => {
         if (e.target === e.currentTarget) onClose();
@@ -91,16 +94,16 @@ export default function SmartPlanGeneratorModal({ onApply, onClose }) {
       <div className="bg-white rounded-3xl max-w-4xl w-full max-h-[92vh] flex flex-col shadow-2xl border border-gray-200 overflow-hidden">
         {/* Modal Top Header */}
         <div className="p-6 border-b border-gray-200 flex items-center justify-between bg-cream">
-          <h2 className="text-2xl sm:text-3xl font-black text-dark tracking-tight">
+          <h2 id="generator-modal-title" className="text-2xl sm:text-3xl font-black text-dark tracking-tight">
             Smart Workout Plan Generator
           </h2>
           <button
             type="button"
             onClick={onClose}
             aria-label="Close plan generator"
-            className="w-9 h-9 rounded-full bg-white border border-gray-300 flex items-center justify-center font-bold text-gray-600 hover:text-black hover:bg-gray-100 transition cursor-pointer"
+            className="w-9 h-9 rounded-full bg-white border border-gray-300 flex items-center justify-center font-bold text-gray-700 hover:text-black hover:bg-gray-100 transition cursor-pointer"
           >
-            ✕
+            <span aria-hidden="true">✕</span>
           </button>
         </div>
 
