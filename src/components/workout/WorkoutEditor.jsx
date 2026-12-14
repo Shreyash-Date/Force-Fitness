@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react';
+import SelectMenu from '../common/SelectMenu';
 import { EQUIPMENT_TYPES, EXERCISES, MUSCLE_GROUPS } from '../../data/exercises';
 import { createDayExerciseFromCatalog } from '../../utils/workoutStorage';
 
@@ -74,17 +75,15 @@ function ExercisePickerModal({ dayName, draftExercises, onAddExercise, onClose }
               />
             </div>
 
-            <select
+            <SelectMenu
               value={equipment}
-              onChange={(e) => setEquipment(e.target.value)}
-              className="bg-cream border border-gray-300 rounded-xl px-3 py-2 text-xs font-semibold focus:outline-none focus:ring-2 focus:ring-black"
-            >
-              {EQUIPMENT_TYPES.map((eq) => (
-                <option key={eq} value={eq}>
-                  {eq}
-                </option>
-              ))}
-            </select>
+              options={EQUIPMENT_TYPES}
+              onChange={setEquipment}
+              size="sm"
+              menuAlign="right"
+              ariaLabel="Filter by equipment"
+              buttonClassName="bg-cream border border-gray-300 rounded-xl px-3 py-2 text-xs font-semibold focus:outline-none focus:ring-2 focus:ring-black hover:border-gray-400 transition"
+            />
           </div>
 
           {/* Muscle Pills */}
@@ -526,19 +525,23 @@ export default function WorkoutEditor({ day, onSave, onCancel }) {
                         <label className="block text-[11px] font-bold text-gray-500 uppercase tracking-wider mb-1">
                           Rest Interval
                         </label>
-                        <select
+                        <SelectMenu
                           value={ex.rest || '90s'}
-                          onChange={(e) => handleFieldChange(idx, 'rest', e.target.value)}
-                          className="w-full bg-cream border border-gray-300 rounded-xl px-2.5 py-1.5 text-xs font-bold text-dark focus:bg-white focus:outline-none focus:ring-2 focus:ring-black"
-                        >
-                          <option value="30s">30 sec (Density)</option>
-                          <option value="45s">45 sec (Fat Loss)</option>
-                          <option value="60s">60 sec (Standard)</option>
-                          <option value="75s">75 sec</option>
-                          <option value="90s">90 sec (Hypertrophy)</option>
-                          <option value="120s">120 sec (Strength)</option>
-                          <option value="180s">180 sec (Max Power)</option>
-                        </select>
+                          options={[
+                            { value: '30s', label: '30 sec (Density)' },
+                            { value: '45s', label: '45 sec (Fat Loss)' },
+                            { value: '60s', label: '60 sec (Standard)' },
+                            { value: '75s', label: '75 sec' },
+                            { value: '90s', label: '90 sec (Hypertrophy)' },
+                            { value: '120s', label: '120 sec (Strength)' },
+                            { value: '180s', label: '180 sec (Max Power)' },
+                          ]}
+                          onChange={(val) => handleFieldChange(idx, 'rest', val)}
+                          size="sm"
+                          menuAlign="right"
+                          ariaLabel="Rest Interval"
+                          buttonClassName="w-full bg-cream border border-gray-300 rounded-xl px-2.5 py-1.5 text-xs font-bold text-dark focus:bg-white focus:outline-none focus:ring-2 focus:ring-black hover:border-gray-400 transition"
+                        />
                       </div>
                     </div>
                   </div>

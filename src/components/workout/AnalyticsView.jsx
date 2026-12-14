@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
+import SelectMenu from '../common/SelectMenu';
 import {
   computeActivityChartData,
   computeDurationStats,
@@ -134,22 +135,20 @@ export default function AnalyticsView({
 
           <div className="flex flex-wrap items-center gap-3">
             {/* Weekly Target Dropdown */}
-            <div className="flex items-center gap-2 bg-cream px-3 py-1.5 rounded-full border border-gray-300 text-xs font-bold text-dark">
+            <div className="flex items-center gap-2 bg-cream px-3 py-1 rounded-full border border-gray-300 text-xs font-bold text-dark">
               <label htmlFor="weekly-goal-select" className="text-gray-600">
                 Goal:
               </label>
-              <select
+              <SelectMenu
                 id="weekly-goal-select"
                 value={preferences.weeklyGoal}
-                onChange={(e) => onUpdatePreferences({ weeklyGoal: parseInt(e.target.value, 10) })}
-                className="bg-transparent font-black text-dark focus:outline-none cursor-pointer"
-              >
-                {[2, 3, 4, 5, 6, 7].map((g) => (
-                  <option key={g} value={g}>
-                    {g} days/wk
-                  </option>
-                ))}
-              </select>
+                options={[2, 3, 4, 5, 6, 7].map((g) => ({ value: g, label: `${g} days/wk` }))}
+                onChange={(g) => onUpdatePreferences({ weeklyGoal: g })}
+                size="sm"
+                menuAlign="right"
+                ariaLabel="Weekly Goal"
+                buttonClassName="bg-transparent font-black text-dark focus:outline-none py-0.5"
+              />
             </div>
 
             {/* Backup & Restore */}
@@ -380,18 +379,19 @@ export default function AnalyticsView({
               <label htmlFor="weight-exercise-select" className="text-xs font-bold text-gray-600">
                 Exercise:
               </label>
-              <select
+              <SelectMenu
                 id="weight-exercise-select"
                 value={activeWeightExercise}
-                onChange={(e) => setSelectedWeightExercise(e.target.value)}
-                className="bg-cream border border-gray-300 rounded-full px-4 py-2 text-xs font-black text-dark focus:outline-none focus:ring-2 focus:ring-black cursor-pointer"
-              >
-                {weightData.exerciseNames.map((name) => (
-                  <option key={name} value={name}>
-                    {name} ({weightData.statsByExercise[name].records.length} sets)
-                  </option>
-                ))}
-              </select>
+                options={weightData.exerciseNames.map((name) => ({
+                  value: name,
+                  label: `${name} (${weightData.statsByExercise[name].records.length} sets)`,
+                }))}
+                onChange={setSelectedWeightExercise}
+                size="sm"
+                menuAlign="right"
+                ariaLabel="Exercise weight history"
+                buttonClassName="bg-cream border border-gray-300 rounded-full px-4 py-2 text-xs font-black text-dark focus:outline-none focus:ring-2 focus:ring-black hover:border-black transition"
+              />
             </div>
           )}
         </div>

@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
 import BrandLogo from '../components/common/BrandLogo';
+import SelectMenu from '../components/common/SelectMenu';
 
 const CIRCUMFERENCE = 2 * Math.PI * 90; // ≈ 565.49, matches SVG circle r=90
 
@@ -192,15 +193,17 @@ export default function BmiPage() {
               <label htmlFor="gender" className="font-semibold">
                 Gender
               </label>
-              <select
+              <SelectMenu
                 id="gender"
                 value={gender}
-                onChange={(e) => setGender(e.target.value)}
-                className="w-full border rounded-xl p-3"
-              >
-                <option value="Male">Male</option>
-                <option value="Female">Female</option>
-              </select>
+                options={[
+                  { value: 'Male', label: 'Male' },
+                  { value: 'Female', label: 'Female' },
+                ]}
+                onChange={setGender}
+                ariaLabel="Gender"
+                buttonClassName="w-full border border-gray-300 rounded-xl p-3 bg-white text-dark font-medium focus:outline-none focus:ring-2 focus:ring-black hover:border-gray-400 transition"
+              />
             </div>
           </div>
 

@@ -1,3 +1,4 @@
+import { useState } from 'react';
 import Header from '../components/home/Header';
 import HeroSection from '../components/home/HeroSection';
 import FeaturesSection from '../components/home/FeaturesSection';
@@ -7,6 +8,8 @@ import ContactSection from '../components/home/ContactSection';
 import HomeFooter from '../components/home/HomeFooter';
 
 export default function HomePage() {
+  const [selectedPlan, setSelectedPlan] = useState('');
+
   return (
     <>
       <Header />
@@ -14,8 +17,8 @@ export default function HomePage() {
         <HeroSection />
         <FeaturesSection />
         <TrainersSection />
-        <PricingSection />
-        <ContactSection />
+        <PricingSection selectedPlan={selectedPlan} onSelectPlan={setSelectedPlan} />
+        <ContactSection selectedPlan={selectedPlan} onSelectPlan={setSelectedPlan} />
       </main>
       <HomeFooter />
     </>

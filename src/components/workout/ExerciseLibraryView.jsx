@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
+import SelectMenu from '../common/SelectMenu';
 import { DIFFICULTY_LEVELS, EQUIPMENT_TYPES, EXERCISES, MUSCLE_GROUPS } from '../../data/exercises';
 
 export default function ExerciseLibraryView({ selectedDayName, onAddExerciseToSelectedDay }) {
@@ -98,34 +99,29 @@ export default function ExerciseLibraryView({ selectedDayName, onAddExerciseToSe
             <div className="flex flex-wrap gap-2.5 items-center">
               <div className="flex items-center gap-1.5 text-xs font-semibold text-gray-700">
                 <label htmlFor="equipment-filter-select">Equipment:</label>
-                <select
+                <SelectMenu
                   id="equipment-filter-select"
                   value={equipment}
-                  onChange={(e) => setEquipment(e.target.value)}
-                  className="bg-white border border-gray-300 rounded-xl px-3 py-2 text-xs font-semibold focus:outline-none focus:ring-2 focus:ring-black"
-                >
-                  {EQUIPMENT_TYPES.map((eq) => (
-                    <option key={eq} value={eq}>
-                      {eq}
-                    </option>
-                  ))}
-                </select>
+                  options={EQUIPMENT_TYPES}
+                  onChange={setEquipment}
+                  size="sm"
+                  ariaLabel="Equipment filter"
+                  buttonClassName="bg-white border border-gray-300 rounded-xl px-3 py-2 text-xs font-semibold focus:outline-none focus:ring-2 focus:ring-black hover:border-gray-400 transition"
+                />
               </div>
 
               <div className="flex items-center gap-1.5 text-xs font-semibold text-gray-700">
                 <label htmlFor="difficulty-filter-select">Difficulty:</label>
-                <select
+                <SelectMenu
                   id="difficulty-filter-select"
                   value={difficulty}
-                  onChange={(e) => setDifficulty(e.target.value)}
-                  className="bg-white border border-gray-300 rounded-xl px-3 py-2 text-xs font-semibold focus:outline-none focus:ring-2 focus:ring-black"
-                >
-                  {DIFFICULTY_LEVELS.map((diff) => (
-                    <option key={diff} value={diff}>
-                      {diff}
-                    </option>
-                  ))}
-                </select>
+                  options={DIFFICULTY_LEVELS}
+                  onChange={setDifficulty}
+                  size="sm"
+                  menuAlign="right"
+                  ariaLabel="Difficulty filter"
+                  buttonClassName="bg-white border border-gray-300 rounded-xl px-3 py-2 text-xs font-semibold focus:outline-none focus:ring-2 focus:ring-black hover:border-gray-400 transition"
+                />
               </div>
             </div>
           </div>

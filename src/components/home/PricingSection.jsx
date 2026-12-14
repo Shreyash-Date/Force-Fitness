@@ -1,4 +1,4 @@
-const PLANS = [
+export const PLANS = [
   {
     name: 'Basic Plan',
     price: '₹999',
@@ -35,7 +35,7 @@ const PLANS = [
   },
 ];
 
-export default function PricingSection() {
+export default function PricingSection({ selectedPlan = '', onSelectPlan }) {
   return (
     <section className="bg-dark py-20 px-6" id="pricing">
       {/* Heading */}
@@ -48,44 +48,48 @@ export default function PricingSection() {
 
       {/* Pricing Cards */}
       <div className="max-w-7xl mx-auto grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 items-stretch">
-        {PLANS.map((plan) => (
-          <div
-            key={plan.name}
-            className={
-              plan.popular
-                ? 'relative bg-white border-4 border-black rounded-3xl p-8 shadow-2xl md:scale-105 flex flex-col hover:-translate-y-2 transition-all duration-300'
-                : 'bg-cream rounded-3xl p-8 shadow-lg hover:-translate-y-2 hover:shadow-2xl transition-all duration-300 flex flex-col'
-            }
-          >
-            {plan.popular && (
-              <span className="absolute -top-4 left-1/2 -translate-x-1/2 bg-black text-white px-5 py-2 rounded-full text-sm font-bold">
-                Most Popular
-              </span>
-            )}
-
-            <h3 className={`text-3xl font-black ${plan.popular ? 'mt-4' : ''}`}>{plan.name}</h3>
-
-            <div className="mt-6 flex items-end gap-2">
-              <span className="text-5xl font-black">{plan.price}</span>
-              <span className="text-gray-600 mb-2">/month</span>
-            </div>
-
-            <p className="mt-6 text-gray-600 leading-relaxed">{plan.description}</p>
-
-            <ul className="mt-8 space-y-3 text-gray-700 grow">
-              {plan.features.map((item) => (
-                <li key={item}>✔ {item}</li>
-              ))}
-            </ul>
-
-            <a
-              href="#contact"
-              className="mt-8 w-full bg-black text-white py-3 rounded-xl font-semibold hover:bg-gray-800 active:scale-[0.98] transition-all duration-200 text-center block"
+        {PLANS.map((plan) => {
+          const isChosen = selectedPlan === plan.name;
+          return (
+            <div
+              key={plan.name}
+              className={
+                plan.popular
+                  ? 'relative bg-white border-4 border-black rounded-3xl p-8 shadow-2xl md:scale-105 flex flex-col hover:-translate-y-2 transition-all duration-300'
+                  : 'bg-cream rounded-3xl p-8 shadow-lg hover:-translate-y-2 hover:shadow-2xl transition-all duration-300 flex flex-col'
+              }
             >
-              Join Now
-            </a>
-          </div>
-        ))}
+              {plan.popular && (
+                <span className="absolute -top-4 left-1/2 -translate-x-1/2 bg-black text-white px-5 py-2 rounded-full text-sm font-bold">
+                  Most Popular
+                </span>
+              )}
+
+              <h3 className={`text-3xl font-black ${plan.popular ? 'mt-4' : ''}`}>{plan.name}</h3>
+
+              <div className="mt-6 flex items-end gap-2">
+                <span className="text-5xl font-black">{plan.price}</span>
+                <span className="text-gray-600 mb-2">/month</span>
+              </div>
+
+              <p className="mt-6 text-gray-600 leading-relaxed">{plan.description}</p>
+
+              <ul className="mt-8 space-y-3 text-gray-700 grow">
+                {plan.features.map((item) => (
+                  <li key={item}>✔ {item}</li>
+                ))}
+              </ul>
+
+              <a
+                href="#contact"
+                onClick={() => onSelectPlan?.(plan.name)}
+                className="mt-8 w-full bg-black text-white py-3 rounded-xl font-semibold hover:bg-gray-800 active:scale-[0.98] transition-all duration-200 text-center block"
+              >
+                {isChosen ? 'Selected — Go to Contact' : 'Join Now'}
+              </a>
+            </div>
+          );
+        })}
       </div>
     </section>
   );
