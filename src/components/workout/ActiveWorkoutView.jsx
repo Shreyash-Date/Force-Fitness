@@ -151,16 +151,24 @@ function playRestEndSound(soundEnabled) {
 export default function ActiveWorkoutView({
   schedule,
   preferences,
+  selectedDayId,
   onCompleteSession,
   onViewAnalytics,
+  onJumpToSchedule,
+  onSessionChange,
 }) {
   const [session, setSession] = useState(() => restoreSavedSession());
   const [completedRecord, setCompletedRecord] = useState(null);
   const [now, setNow] = useState(() => Date.now());
   const [repsInput, setRepsInput] = useState('');
   const [weightInput, setWeightInput] = useState('');
+  const [, setBannerTick] = useState(0);
   const sessionRef = useRef(session);
   sessionRef.current = session;
+
+  useEffect(() => {
+    onSessionChange?.(session);
+  }, [session, onSessionChange]);
 
   const unit = 'kg';
   const soundEnabled = preferences?.soundEnabled !== false;
@@ -255,6 +263,16 @@ export default function ActiveWorkoutView({
     }
   };
 
+  const handleDiscardSavedFromBanner = () => {
+    const ok = window.confirm(
+      'Discard your unfinished workout session from this browser? Sets completed in it will not be saved to history.'
+    );
+    if (!ok) return;
+    clearActiveSession();
+    setBannerTick((t) => t + 1);
+    onSessionChange?.(null);
+  };
+
   const handlePause = () => {
     if (!session || session.isPaused) return;
     const ts = Date.now();
@@ -277,7 +295,9 @@ export default function ActiveWorkoutView({
   };
 
   const handleAbandon = () => {
-    const ok = window.confirm('Are you sure you want to abandon this workout?\nAll progress will be lost.');
+    const ok = window.confirm(
+      'Discard this workout session without saving it to Workout History?\n(Use Save & Finish if you want to keep completed sets.)'
+    );
     if (!ok) return;
     clearActiveSession();
     setSession(null);
@@ -420,10 +440,13 @@ export default function ActiveWorkoutView({
 
             <div>
               <h2 className="text-3xl sm:text-4xl font-black text-dark">
-                {completedRecord.status === 'completed' ? 'Workout Complete!' : 'Session Saved ✓'}
+                {completedRecord.status === 'completed' ? 'Workout Complete!' : 'Workout Saved'}
               </h2>
               <p className="text-gray-500 mt-2 text-sm">
                 {completedRecord.routineName} &bull; {completedRecord.dayName}
+              </p>
+              <p className="text-xs text-gray-400 mt-1">
+                Saved to Workout History in this browser.
               </p>
             </div>
 
@@ -464,7 +487,7 @@ export default function ActiveWorkoutView({
               </button>
             </div>
 
-            <p className="text-xs text-gray-400">Completion record saved &bull; ID: {completedRecord.id}</p>
+            <p className="text-xs text-gray-400">Saved locally in this browser &bull; Record ID: {completedRecord.id}</p>
           </div>
         </div>
       </div>
@@ -505,40 +528,66 @@ export default function ActiveWorkoutView({
                   {savedInfo.saved.dayName} &bull; {savedInfo.completedSets}/{savedInfo.totalSets} sets &bull;{' '}
                   {formatTimerClock(savedInfo.elapsed)} elapsed
                 </p>
+                <p className="text-xs text-emerald-800 mt-1">
+                  Auto-saved locally in this browser. Resume to continue or discard to clear.
+                </p>
               </div>
-              <button
-                type="button"
-                onClick={handleResumeSavedFromBanner}
-                className="px-6 py-3 bg-emerald-600 text-white rounded-full font-bold text-sm hover:bg-emerald-700 hover:scale-105 active:scale-95 transition shadow-md cursor-pointer whitespace-nowrap"
-              >
-                Resume Session →
-              </button>
+              <div className="flex flex-wrap items-center gap-2 shrink-0">
+                <button
+                  type="button"
+                  onClick={handleDiscardSavedFromBanner}
+                  className="px-4 py-2.5 bg-white text-red-600 border border-red-200 rounded-full font-bold text-xs hover:bg-red-50 transition cursor-pointer whitespace-nowrap"
+                >
+                  Discard Saved
+                </button>
+                <button
+                  type="button"
+                  onClick={handleResumeSavedFromBanner}
+                  className="px-6 py-3 bg-emerald-600 text-white rounded-full font-bold text-sm hover:bg-emerald-700 hover:scale-105 active:scale-95 transition shadow-md cursor-pointer whitespace-nowrap"
+                >
+                  Resume Session →
+                </button>
+              </div>
             </div>
           </div>
         )}
 
         <div className="bg-white rounded-3xl p-6 sm:p-8 border border-gray-200 shadow-sm">
-          <div className="flex items-center gap-3 mb-6">
-            <div className="w-11 h-11 rounded-full bg-cream border-2 border-black flex items-center justify-center shrink-0">
-              <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                <path
-                  strokeLinecap="round"
-                  strokeLinejoin="round"
-                  strokeWidth="2.5"
-                  d="M14.752 11.168l-3.197-2.132A1 1 0 0010 9.87v4.263a1 1 0 001.555.832l3.197-2.132a1 1 0 000-1.664z"
-                />
-                <path
-                  strokeLinecap="round"
-                  strokeLinejoin="round"
-                  strokeWidth="2"
-                  d="M21 12a9 9 0 11-18 0 9 9 0 0118 0z"
-                />
-              </svg>
+          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-6">
+            <div className="flex items-center gap-3">
+              <div className="w-11 h-11 rounded-full bg-cream border-2 border-black flex items-center justify-center shrink-0">
+                <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path
+                    strokeLinecap="round"
+                    strokeLinejoin="round"
+                    strokeWidth="2.5"
+                    d="M14.752 11.168l-3.197-2.132A1 1 0 0010 9.87v4.263a1 1 0 001.555.832l3.197-2.132a1 1 0 000-1.664z"
+                  />
+                  <path
+                    strokeLinecap="round"
+                    strokeLinejoin="round"
+                    strokeWidth="2"
+                    d="M21 12a9 9 0 11-18 0 9 9 0 0118 0z"
+                  />
+                </svg>
+              </div>
+              <div>
+                <h2 className="text-xl font-black text-dark">Ready to Train?</h2>
+                <p className="text-sm text-gray-500">
+                  Choose a scheduled training day below. Progress auto-saves in this browser while you train.
+                </p>
+              </div>
             </div>
-            <div>
-              <h2 className="text-xl font-black text-dark">Ready to Train?</h2>
-              <p className="text-sm text-gray-500">Select a training day to begin your session.</p>
-            </div>
+
+            {onJumpToSchedule && (
+              <button
+                type="button"
+                onClick={onJumpToSchedule}
+                className="px-4 py-2 rounded-full border border-gray-300 text-xs font-bold text-dark hover:bg-cream hover:border-black transition cursor-pointer self-start sm:self-center shrink-0"
+              >
+                Edit Weekly Schedule →
+              </button>
+            )}
           </div>
 
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
@@ -550,24 +599,46 @@ export default function ActiveWorkoutView({
                       <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M12 6v6m0 0v6m0-6h6m-6 0H6" />
                     </svg>
                   </div>
-                  <h3 className="text-lg font-black text-dark">No Training Days</h3>
+                  <h3 className="text-lg font-black text-dark">No Training Days Scheduled</h3>
                   <p className="text-sm text-gray-500 leading-relaxed">
-                    Add exercises to your weekly schedule first, then come back here to start a workout session.
+                    All 7 days are currently Rest Days or have no exercises. Add exercises in Weekly Schedule first, then come back here to train.
                   </p>
+                  {onJumpToSchedule && (
+                    <div className="pt-2">
+                      <button
+                        type="button"
+                        onClick={onJumpToSchedule}
+                        className="px-6 py-2.5 bg-black text-white rounded-full font-bold text-xs hover:bg-gray-800 transition cursor-pointer"
+                      >
+                        Go to Weekly Schedule →
+                      </button>
+                    </div>
+                  )}
                 </div>
               </div>
             ) : (
               trainingDays.map((day) => {
                 const totalSets = day.exercises.reduce((s, e) => s + (e.sets || 3), 0);
+                const isSelectedDay = selectedDayId === day.dayId;
                 return (
                   <div
                     key={day.dayId}
-                    className="bg-white rounded-2xl border border-gray-200 shadow-sm hover:shadow-lg hover:-translate-y-1 transition-all duration-300 overflow-hidden group"
+                    className={`bg-white rounded-2xl transition-all duration-300 overflow-hidden group ${
+                      isSelectedDay
+                        ? 'border-2 border-black ring-2 ring-black/10 shadow-md'
+                        : 'border border-gray-200 shadow-sm hover:shadow-lg hover:-translate-y-1'
+                    }`}
                   >
                     <div className="p-5 space-y-3">
-                      <div className="flex items-center justify-between">
+                      <div className="flex items-center justify-between gap-2">
                         <span className="text-xs font-bold text-gray-400 uppercase tracking-wider">{day.dayName}</span>
-                        <span className="w-2 h-2 rounded-full bg-emerald-400" />
+                        {isSelectedDay ? (
+                          <span className="text-[10px] font-black px-2 py-0.5 rounded-full bg-black text-white uppercase tracking-wider">
+                            Selected
+                          </span>
+                        ) : (
+                          <span className="w-2 h-2 rounded-full bg-emerald-400" />
+                        )}
                       </div>
                       <h3 className="text-base font-black text-dark leading-tight">{day.routineName}</h3>
                       <div className="flex flex-wrap gap-2">
@@ -627,6 +698,31 @@ export default function ActiveWorkoutView({
     <div className="space-y-5 animate-fadeIn">
       {/* Top Control Bar */}
       <div className="bg-white rounded-3xl p-4 sm:p-5 border border-gray-200 shadow-sm">
+        <div className="flex flex-wrap items-center justify-between gap-2 pb-3 mb-4 border-b border-gray-100">
+          <div className="flex flex-wrap items-center gap-2">
+            <span className="text-xs font-black px-2.5 py-1 rounded-full bg-black text-white">
+              {session.dayName}
+            </span>
+            <span className="text-sm font-black text-dark">{session.routineName}</span>
+          </div>
+          <div className="flex items-center gap-2">
+            <span
+              className={`text-xs font-bold px-3 py-1 rounded-full border ${
+                session.isPaused
+                  ? 'bg-amber-100 text-amber-900 border-amber-300'
+                  : session.isResting
+                    ? 'bg-cream text-dark border-gray-300'
+                    : 'bg-emerald-100 text-emerald-900 border-emerald-300'
+              }`}
+            >
+              {session.isPaused ? 'Paused' : session.isResting ? 'Resting Timer' : 'In Progress'}
+            </span>
+            <span className="text-[11px] font-medium text-gray-500 hidden sm:inline">
+              Auto-saved in browser
+            </span>
+          </div>
+        </div>
+
         <div className="flex flex-col sm:flex-row items-center justify-between gap-4">
           <div className="flex items-center gap-3">
             <div className="w-10 h-10 rounded-full bg-cream flex items-center justify-center border border-gray-200 shrink-0">
@@ -680,7 +776,7 @@ export default function ActiveWorkoutView({
               onClick={handleAbandon}
               className="px-4 py-2 rounded-full font-bold text-xs text-red-500 border-2 border-red-200 hover:bg-red-50 transition cursor-pointer"
             >
-              ✕ Abandon
+              ✕ Discard Session
             </button>
           </div>
         </div>
@@ -872,7 +968,7 @@ export default function ActiveWorkoutView({
                         <svg className="w-4 h-4" fill="none" stroke="currentColor" strokeWidth="3" viewBox="0 0 24 24">
                           <path strokeLinecap="round" strokeLinejoin="round" d="M5 13l4 4L19 7" />
                         </svg>
-                        Complete
+                        Complete Set
                       </button>
                     </div>
                   </div>
@@ -900,13 +996,15 @@ export default function ActiveWorkoutView({
       {/* Navigation Bar */}
       {allDone ? (
         <div className="bg-gradient-to-r from-emerald-50 to-teal-50 rounded-3xl p-6 border-2 border-emerald-200 text-center shadow-sm">
-          <p className="text-emerald-700 font-bold text-sm mb-3">All sets completed!</p>
+          <p className="text-emerald-700 font-bold text-sm mb-3">
+            All sets completed! Save this workout to record it in Progress &amp; Analytics.
+          </p>
           <button
             type="button"
             onClick={handleFinishSession}
             className="px-8 py-3 bg-emerald-600 text-white rounded-full font-black text-base hover:bg-emerald-700 hover:scale-105 active:scale-95 transition cursor-pointer shadow-lg"
           >
-            Complete Workout
+            Save &amp; Complete Workout
           </button>
         </div>
       ) : (
@@ -917,7 +1015,7 @@ export default function ActiveWorkoutView({
               onClick={() => handleGoExercise(exIdx - 1)}
               className="px-5 py-2.5 bg-white text-gray-700 border-2 border-gray-200 rounded-full font-bold text-sm hover:bg-gray-100 active:scale-95 transition cursor-pointer"
             >
-              ← Previous
+              ← Previous Exercise
             </button>
           ) : (
             <div />
@@ -927,9 +1025,10 @@ export default function ActiveWorkoutView({
             <button
               type="button"
               onClick={handleFinishSession}
-              className="px-5 py-2.5 bg-gray-100 text-gray-600 border-2 border-gray-200 rounded-full font-bold text-xs hover:bg-gray-200 active:scale-95 transition cursor-pointer"
+              title="Finish now and save completed sets to Workout History"
+              className="px-5 py-2.5 bg-gray-100 text-gray-700 border-2 border-gray-200 rounded-full font-bold text-xs hover:bg-gray-200 active:scale-95 transition cursor-pointer"
             >
-              Finish Early
+              Save &amp; Finish Early
             </button>
             {hasNextExercise && (
               <button

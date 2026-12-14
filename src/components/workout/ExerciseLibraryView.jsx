@@ -2,7 +2,12 @@ import { useEffect, useRef, useState } from 'react';
 import SelectMenu from '../common/SelectMenu';
 import { DIFFICULTY_LEVELS, EQUIPMENT_TYPES, EXERCISES, MUSCLE_GROUPS } from '../../data/exercises';
 
-export default function ExerciseLibraryView({ selectedDayName, onAddExerciseToSelectedDay }) {
+export default function ExerciseLibraryView({
+  selectedDay,
+  selectedDayName,
+  onAddExerciseToSelectedDay,
+  onJumpToSchedule,
+}) {
   const [search, setSearch] = useState('');
   const [muscle, setMuscle] = useState('All');
   const [equipment, setEquipment] = useState('All');
@@ -54,11 +59,50 @@ export default function ExerciseLibraryView({ selectedDayName, onAddExerciseToSe
     onAddExerciseToSelectedDay(exercise);
   };
 
-  const dayLabel = selectedDayName || 'Today';
+  const dayLabel = selectedDay?.dayName || selectedDayName || 'Today';
   const countText = `Showing ${filtered.length} of ${EXERCISES.length} exercises`;
+  const hasActiveFilters = Boolean(query) || muscle !== 'All' || equipment !== 'All' || difficulty !== 'All';
 
   return (
     <div className="space-y-6">
+      {/* Target Day & Save Behavior Banner */}
+      <div className="bg-white rounded-3xl p-5 sm:p-6 border border-gray-200 shadow-sm flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+        <div className="space-y-1">
+          <div className="flex flex-wrap items-center gap-2">
+            <span className="text-xs font-black uppercase tracking-wider px-2.5 py-0.5 rounded-full bg-black text-white">
+              Target Day
+            </span>
+            <span className="text-sm font-black text-dark">
+              {selectedDay ? `Day ${selectedDay.dayNumber} — ${selectedDay.dayName}` : dayLabel}
+            </span>
+            {selectedDay && (
+              <span
+                className={`text-xs font-bold px-2.5 py-0.5 rounded-full ${
+                  selectedDay.isRest ? 'bg-amber-100 text-amber-900' : 'bg-emerald-100 text-emerald-800'
+                }`}
+              >
+                {selectedDay.isRest ? 'Currently Rest Day' : selectedDay.routineName}
+              </span>
+            )}
+          </div>
+          <p className="text-xs text-gray-600">
+            {selectedDay?.isRest
+              ? 'Adding an exercise here will switch this day from Rest to a Training Day and save it immediately in this browser.'
+              : 'Clicking + Add adds the exercise to this day and saves your schedule immediately in this browser.'}
+          </p>
+        </div>
+
+        {onJumpToSchedule && (
+          <button
+            type="button"
+            onClick={onJumpToSchedule}
+            className="px-4 py-2 rounded-full border border-gray-300 text-xs font-bold text-dark hover:bg-cream hover:border-black transition cursor-pointer shrink-0 self-start sm:self-center"
+          >
+            Change Day in Schedule →
+          </button>
+        )}
+      </div>
+
       {/* Filter Controls */}
       <div id="library-filters-container" className="bg-white rounded-3xl p-6 border border-gray-200 shadow-sm">
         <div className="flex flex-col gap-4">
@@ -157,24 +201,37 @@ export default function ExerciseLibraryView({ selectedDayName, onAddExerciseToSe
               <div className="w-12 h-12 rounded-full bg-cream border border-gray-300 flex items-center justify-center mx-auto mb-3 text-dark font-black text-sm">
                 0
               </div>
-              <h3 className="text-xl font-bold text-dark">No exercises found</h3>
-              <p className="text-gray-500 text-sm mt-1">Try clearing your filters or search keywords.</p>
+              <h3 className="text-xl font-bold text-dark">No exercises match your filters</h3>
+              <p className="text-gray-500 text-sm mt-1">
+                Try broadening your search keyword or resetting the active muscle, equipment, or difficulty filters.
+              </p>
               <button
                 type="button"
                 onClick={handleResetFilters}
                 className="mt-4 px-5 py-2 bg-black text-white text-xs font-bold rounded-full hover:bg-gray-800 transition cursor-pointer"
               >
-                Reset Filters
+                Reset All Filters
               </button>
             </div>
           </div>
         ) : (
           <div className="space-y-4">
-            <div className="flex items-center justify-between text-xs text-gray-500 font-semibold px-1">
+            <div className="flex flex-wrap items-center justify-between gap-2 text-xs text-gray-500 font-semibold px-1">
               <span>{countText}</span>
-              <span>
-                Active Target: <strong className="text-dark">{dayLabel}</strong>
-              </span>
+              <div className="flex items-center gap-3">
+                {hasActiveFilters && (
+                  <button
+                    type="button"
+                    onClick={handleResetFilters}
+                    className="text-xs font-bold text-dark underline hover:text-gray-600 cursor-pointer"
+                  >
+                    Clear Filters
+                  </button>
+                )}
+                <span>
+                  Adding to: <strong className="text-dark">{dayLabel}</strong>
+                </span>
+              </div>
             </div>
 
             <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">

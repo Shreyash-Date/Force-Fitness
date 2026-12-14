@@ -137,6 +137,9 @@ export default function WeeklyScheduleView({
                   </span>
                 </div>
                 <h2 className="text-2xl sm:text-3xl font-black text-dark">{selectedDay.dayName} Routine</h2>
+                <p className="text-xs text-gray-500 mt-1">
+                  Changes made here save automatically in this browser.
+                </p>
               </div>
 
               <div className="flex items-center flex-wrap gap-2.5">
@@ -146,7 +149,7 @@ export default function WeeklyScheduleView({
                     onClick={() => onStartEditing(selectedDay.dayId)}
                     className="px-5 py-2.5 rounded-full bg-black text-white font-bold text-xs sm:text-sm hover:bg-gray-800 hover:scale-105 active:scale-95 transition cursor-pointer flex items-center gap-2 shadow-sm"
                   >
-                    <span>Edit Workout</span>
+                    <span>Edit Routine &amp; Sets</span>
                   </button>
                 )}
 
@@ -172,7 +175,7 @@ export default function WeeklyScheduleView({
                     htmlFor="routine-name-input"
                     className="block text-xs font-bold text-gray-500 uppercase tracking-wider mb-1"
                   >
-                    Routine Name:
+                    Routine Name <span className="normal-case font-medium text-gray-400">(auto-saves on Enter or blur)</span>:
                   </label>
                   <input
                     id="routine-name-input"
@@ -198,13 +201,13 @@ export default function WeeklyScheduleView({
                 </div>
               </div>
             ) : (
-              <div className="p-6 bg-cream rounded-2xl border border-gray-200 text-center">
-                <span className="inline-block px-3 py-1 rounded-full bg-amber-100 text-amber-900 text-xs font-bold mb-2">
+              <div className="p-6 bg-cream rounded-2xl border border-gray-200 text-center space-y-2">
+                <span className="inline-block px-3 py-1 rounded-full bg-amber-100 text-amber-900 text-xs font-bold">
                   Rest &amp; Recovery Mode
                 </span>
                 <h3 className="text-lg font-bold text-dark">Scheduled Recovery Day</h3>
-                <p className="text-gray-600 text-sm mt-1 max-w-md mx-auto">
-                  Rest days are essential for muscle repair, glycogen replenishment, and nervous system recovery.
+                <p className="text-gray-600 text-sm max-w-md mx-auto">
+                  Rest days are paused from Active Workout. Click <strong>Switch to Training Day</strong> above or add an exercise from the library to plan a workout here.
                 </p>
               </div>
             )}
@@ -220,7 +223,7 @@ export default function WeeklyScheduleView({
                       onClick={() => onStartEditing(selectedDay.dayId)}
                       className="px-3.5 py-1.5 bg-cream border border-gray-300 text-dark rounded-full text-xs font-bold hover:bg-gray-200 transition flex items-center gap-1 cursor-pointer"
                     >
-                      <span>Full Editor</span>
+                      <span>Reorder &amp; Edit Sets</span>
                     </button>
                     <button
                       type="button"
@@ -237,10 +240,9 @@ export default function WeeklyScheduleView({
                     <div className="w-10 h-10 rounded-full bg-gray-200 text-dark font-black text-sm flex items-center justify-center mx-auto">
                       0
                     </div>
-                    <h4 className="text-base font-bold text-dark">No exercises assigned yet</h4>
+                    <h4 className="text-base font-bold text-dark">No exercises planned for {selectedDay.dayName}</h4>
                     <p className="text-xs text-gray-500 max-w-sm mx-auto">
-                      Add movements from the Exercise Library or open the Workout Editor to design your routine for{' '}
-                      {selectedDay.dayName}.
+                      Pick movements from the Exercise Library (saved immediately) or open the Routine Editor to configure custom sets and reps.
                     </p>
                     <div className="flex flex-wrap justify-center gap-2">
                       <button
@@ -248,7 +250,7 @@ export default function WeeklyScheduleView({
                         onClick={() => onStartEditing(selectedDay.dayId)}
                         className="px-5 py-2 bg-black text-white rounded-full text-xs font-bold hover:bg-gray-800 transition cursor-pointer"
                       >
-                        Open Workout Editor
+                        Open Routine Editor
                       </button>
                       <button
                         type="button"

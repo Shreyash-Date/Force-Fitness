@@ -126,17 +126,17 @@ export default function AnalyticsView({
     <div className="space-y-8 animate-fadeIn">
       {/* Top Header & Controls Toolbar */}
       <div className="bg-white rounded-3xl p-6 sm:p-8 border border-gray-200 shadow-sm">
-        <div className="flex flex-col md:flex-row md:items-center justify-between gap-6 pb-6 border-b border-gray-100">
+        <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-4 pb-6 border-b border-gray-100">
           <div>
             <h2 className="text-2xl sm:text-3xl font-black text-dark tracking-tight">
               Progress &amp; Training Analytics
             </h2>
           </div>
 
-          <div className="flex flex-wrap items-center gap-3">
+          <div className="flex flex-wrap sm:flex-nowrap items-center gap-2.5 shrink-0">
             {/* Weekly Target Dropdown */}
-            <div className="flex items-center gap-2 bg-cream px-3 py-1 rounded-full border border-gray-300 text-xs font-bold text-dark">
-              <label htmlFor="weekly-goal-select" className="text-gray-600">
+            <div className="flex items-center gap-2 bg-cream px-3.5 py-1.5 rounded-full border border-gray-300 text-xs font-bold text-dark shrink-0">
+              <label htmlFor="weekly-goal-select" className="text-gray-600 whitespace-nowrap">
                 Goal:
               </label>
               <SelectMenu
@@ -147,17 +147,17 @@ export default function AnalyticsView({
                 size="sm"
                 menuAlign="right"
                 ariaLabel="Weekly Goal"
-                buttonClassName="bg-transparent font-black text-dark focus:outline-none py-0.5"
+                buttonClassName="bg-transparent font-black text-dark focus:outline-none py-0.5 whitespace-nowrap"
               />
             </div>
 
             {/* Backup & Restore */}
-            <div className="flex items-center gap-2">
+            <div className="flex items-center gap-2 shrink-0">
               <button
                 type="button"
                 onClick={handleExport}
-                title="Export Backup"
-                className="px-3.5 py-2 bg-white text-gray-700 border border-gray-300 rounded-full font-bold text-xs hover:bg-black hover:text-white hover:border-black transition cursor-pointer flex items-center gap-1.5 shadow-sm"
+                title="Export JSON backup from this browser"
+                className="px-4 py-2 bg-white text-gray-700 border border-gray-300 rounded-full font-bold text-xs hover:bg-black hover:text-white hover:border-black transition cursor-pointer flex items-center gap-1.5 shadow-sm whitespace-nowrap"
               >
                 <svg className="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                   <path
@@ -173,8 +173,8 @@ export default function AnalyticsView({
               <button
                 type="button"
                 onClick={() => fileInputRef.current?.click()}
-                title="Restore Data"
-                className="px-3.5 py-2 bg-white text-gray-700 border border-gray-300 rounded-full font-bold text-xs hover:bg-black hover:text-white hover:border-black transition cursor-pointer flex items-center gap-1.5 shadow-sm"
+                title="Restore JSON backup into this browser"
+                className="px-4 py-2 bg-white text-gray-700 border border-gray-300 rounded-full font-bold text-xs hover:bg-black hover:text-white hover:border-black transition cursor-pointer flex items-center gap-1.5 shadow-sm whitespace-nowrap"
               >
                 <svg className="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                   <path
@@ -567,7 +567,7 @@ export default function AnalyticsView({
                   onClick={onJumpToTracker}
                   className="px-6 py-2.5 bg-black text-white rounded-full font-bold text-xs hover:bg-gray-800 hover:scale-105 active:scale-95 transition shadow cursor-pointer"
                 >
-                  Start an Active Workout →
+                  Go to Active Workout →
                 </button>
               </div>
             </div>

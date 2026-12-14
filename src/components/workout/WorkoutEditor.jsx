@@ -291,10 +291,13 @@ export default function WorkoutEditor({ day, onSave, onCancel }) {
               </span>
               <span className="text-xs font-bold px-3 py-1 rounded-full bg-amber-100 text-amber-900 border border-amber-300 flex items-center gap-1.5">
                 <span className="w-2 h-2 rounded-full bg-amber-500 animate-pulse" />
-                Workout Editor Mode
+                Unsaved Draft
               </span>
             </div>
             <h2 className="text-2xl sm:text-3xl font-black text-dark">{draft.dayName} Routine</h2>
+            <p className="text-xs text-gray-500 mt-1">
+              Changes stay in draft until you click <strong>Save Changes</strong>.
+            </p>
           </div>
 
           <div className="flex items-center gap-3">
@@ -303,7 +306,7 @@ export default function WorkoutEditor({ day, onSave, onCancel }) {
               onClick={onCancel}
               className="px-5 py-2.5 rounded-full border border-gray-300 font-bold text-xs sm:text-sm text-gray-700 hover:bg-gray-100 transition cursor-pointer"
             >
-              ✕ Cancel
+              ✕ Discard Changes
             </button>
             <button
               type="button"
@@ -554,7 +557,7 @@ export default function WorkoutEditor({ day, onSave, onCancel }) {
         {/* Bottom Save / Cancel Action Bar */}
         <div className="pt-6 border-t border-gray-200 flex flex-col sm:flex-row items-center justify-between gap-4">
           <span className="text-xs text-gray-500 font-medium">
-            Unsaved edits stay in draft until you click <strong>Save Changes</strong>.
+            Draft changes are saved to this browser only when you click <strong>Save Changes</strong>.
           </span>
           <div className="flex items-center gap-3 w-full sm:w-auto justify-end">
             <button
@@ -562,7 +565,7 @@ export default function WorkoutEditor({ day, onSave, onCancel }) {
               onClick={onCancel}
               className="px-5 py-2.5 rounded-full border border-gray-300 font-bold text-xs text-gray-700 hover:bg-gray-100 transition cursor-pointer"
             >
-              ✕ Discard Edits
+              ✕ Discard Changes
             </button>
             <button
               type="button"

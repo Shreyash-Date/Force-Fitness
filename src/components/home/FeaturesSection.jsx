@@ -39,21 +39,42 @@ export default function FeaturesSection() {
         </div>
 
         {/* Cards */}
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8">
-          {FEATURES.map((feature) => (
-            <div
-              key={feature.title}
-              className="bg-cream rounded-2xl p-8 shadow-md hover:shadow-2xl hover:-translate-y-2 transition-all duration-300 flex flex-col justify-between min-h-70"
-            >
-              <div>
-                <h3 className="text-2xl font-black border-b-2 border-gray-300 pb-3">{feature.title}</h3>
-                <p className="mt-5 text-gray-600 leading-relaxed">{feature.description}</p>
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-6 gap-6 lg:gap-8">
+          {FEATURES.map((feature, idx) => {
+            const colSpanClass =
+              idx < 3
+                ? 'lg:col-span-2'
+                : idx === 3
+                  ? 'lg:col-span-3'
+                  : 'sm:col-span-2 lg:col-span-3';
+            return (
+              <div
+                key={feature.title}
+                className={`bg-cream rounded-2xl p-7 sm:p-8 shadow-md hover:shadow-2xl hover:-translate-y-1.5 transition-all duration-300 flex flex-col justify-between min-h-64 ${colSpanClass}`}
+              >
+                <div>
+                  <div className="flex items-center justify-between gap-2 border-b-2 border-gray-300 pb-3">
+                    <h3 className="text-2xl font-black text-dark">{feature.title}</h3>
+                    <span className="text-xs font-black text-gray-400 tabular-nums">
+                      0{idx + 1}
+                    </span>
+                  </div>
+                  <p className="mt-4 text-gray-600 leading-relaxed">{feature.description}</p>
+                </div>
+                <div className="mt-6 pt-4 border-t border-gray-300/70 flex items-center justify-between">
+                  <span className="inline-flex w-fit px-4 py-1.5 bg-black text-white rounded-full font-semibold text-xs sm:text-sm">
+                    {feature.badge}
+                  </span>
+                  <a
+                    href="#contact"
+                    className="text-xs font-bold text-gray-600 hover:text-black transition"
+                  >
+                    Inquire →
+                  </a>
+                </div>
               </div>
-              <span className="mt-8 inline-flex w-fit px-4 py-2 bg-black text-white rounded-full font-semibold text-sm">
-                {feature.badge}
-              </span>
-            </div>
-          ))}
+            );
+          })}
         </div>
       </div>
     </section>

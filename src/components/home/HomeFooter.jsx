@@ -66,37 +66,26 @@ export default function HomeFooter() {
               <br />
               Mumbai 400058
             </li>
-            <li>+91 98765 43210</li>
-            <li>hello@forcefitness.com</li>
+            <li>
+              <a href="tel:+919876543210" className="hover:text-white transition">
+                +91 98765 43210
+              </a>
+            </li>
+            <li>
+              <a href="mailto:hello@forcefitness.com" className="hover:text-white transition">
+                hello@forcefitness.com
+              </a>
+            </li>
           </ul>
         </div>
 
-        {/* Social */}
+        {/* Working Hours */}
         <div>
-          <h3 className="text-xl font-bold mb-5">Follow Us</h3>
-          <div className="flex gap-4">
-            <a
-              href="#"
-              aria-label="Follow us on Instagram"
-              className="w-12 h-12 rounded-full border border-gray-600 flex items-center justify-center hover:bg-white hover:text-black transition duration-300"
-            >
-              IG
-            </a>
-            <a
-              href="#"
-              aria-label="Follow us on Facebook"
-              className="w-12 h-12 rounded-full border border-gray-600 flex items-center justify-center hover:bg-white hover:text-black transition duration-300"
-            >
-              FB
-            </a>
-            <a
-              href="#"
-              aria-label="Follow us on YouTube"
-              className="w-12 h-12 rounded-full border border-gray-600 flex items-center justify-center hover:bg-white hover:text-black transition duration-300"
-            >
-              YT
-            </a>
-          </div>
+          <h3 className="text-xl font-bold mb-5">Working Hours</h3>
+          <ul className="space-y-2 text-gray-400">
+            <li>Monday – Saturday</li>
+            <li className="text-white font-semibold">6:00 AM – 10:00 PM</li>
+          </ul>
         </div>
       </div>
 

@@ -173,12 +173,26 @@ export default function ContactSection({ selectedPlan = '', onSelectPlan }) {
 
                 <div>
                   <p className="text-xs uppercase tracking-widest text-gray-400 font-semibold">Phone</p>
-                  <p className="mt-1.5 text-base sm:text-lg text-gray-100">+91 98765 43210</p>
+                  <p className="mt-1.5 text-base sm:text-lg text-gray-100">
+                    <a
+                      href="tel:+919876543210"
+                      className="hover:text-white underline decoration-gray-600 hover:decoration-white underline-offset-4 transition"
+                    >
+                      +91 98765 43210
+                    </a>
+                  </p>
                 </div>
 
                 <div>
                   <p className="text-xs uppercase tracking-widest text-gray-400 font-semibold">Email</p>
-                  <p className="mt-1.5 text-base sm:text-lg text-gray-100">hello@forcefitness.com</p>
+                  <p className="mt-1.5 text-base sm:text-lg text-gray-100">
+                    <a
+                      href="mailto:hello@forcefitness.com"
+                      className="hover:text-white underline decoration-gray-600 hover:decoration-white underline-offset-4 transition"
+                    >
+                      hello@forcefitness.com
+                    </a>
+                  </p>
                 </div>
 
                 <div>
@@ -350,8 +364,14 @@ export default function ContactSection({ selectedPlan = '', onSelectPlan }) {
             {!CONTACT_ENDPOINT && status === 'idle' && (
               <p className="text-xs text-gray-500">
                 Note: Online form delivery is not connected yet. For immediate inquiries, call{' '}
-                <strong className="text-dark">+91 98765 43210</strong> or email{' '}
-                <strong className="text-dark">hello@forcefitness.com</strong>.
+                <a href="tel:+919876543210" className="font-bold text-dark underline">
+                  +91 98765 43210
+                </a>{' '}
+                or email{' '}
+                <a href="mailto:hello@forcefitness.com" className="font-bold text-dark underline">
+                  hello@forcefitness.com
+                </a>
+                .
               </p>
             )}
 

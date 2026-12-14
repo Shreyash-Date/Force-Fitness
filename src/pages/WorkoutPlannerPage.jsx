@@ -9,6 +9,7 @@ import WeeklyScheduleView from '../components/workout/WeeklyScheduleView';
 import { EXERCISES } from '../data/exercises';
 import {
   createDayExerciseFromCatalog,
+  getActiveSession,
   getCompletedSessions,
   getPreferences,
   getSchedule,
@@ -34,6 +35,7 @@ export default function WorkoutPlannerPage() {
   const [preferences, setPreferences] = useState(() => getPreferences());
   const [activeTab, setActiveTab] = useState('schedule');
   const [editingDayId, setEditingDayId] = useState(null);
+  const [activeSession, setActiveSession] = useState(() => getActiveSession());
   const [isGeneratorOpen, setIsGeneratorOpen] = useState(false);
   const [toastMessage, setToastMessage] = useState('');
 
@@ -231,39 +233,61 @@ export default function WorkoutPlannerPage() {
     0
   );
   const selectedDay = schedule.find((d) => d.dayId === selectedDayId) || schedule[0];
+  const currentTabMeta = PLANNER_TABS.find((t) => t.key === activeTab) || PLANNER_TABS[0];
+  const editingDay = editingDayId ? schedule.find((d) => d.dayId === editingDayId) : null;
+
+  const activeSessionLabel = activeSession
+    ? activeSession.isPaused
+      ? `Paused: ${activeSession.dayName}`
+      : activeSession.isResting
+        ? `Resting: ${activeSession.dayName}`
+        : `In Progress: ${activeSession.dayName}`
+    : null;
 
   const overviewCards = [
     {
+      tabKey: 'schedule',
       heading: '7-Day Schedule',
       titleId: 'metric-split-title',
       title: `${trainingDaysCount}-Day Split`,
       subId: 'metric-split-sub',
-      sub: `${trainingDaysCount} Training / ${restDaysCount} Rest Days`,
-      badge: '7-Day Planner',
+      sub: `Selected: ${selectedDay?.dayName || 'Monday'} (${selectedDay?.isRest ? 'Rest Day' : `${selectedDay?.exercises?.length || 0} exercises`})`,
+      badge: activeTab === 'schedule' ? 'Current Section' : 'Open Schedule →',
     },
     {
+      tabKey: 'library',
       heading: 'Exercise Library',
       titleId: 'metric-catalog-title',
       title: `${EXERCISES.length} Exercises`,
       subId: 'metric-catalog-sub',
-      sub: 'Catalog Active • Filterable',
-      badge: `${EXERCISES.length} Exercises Active`,
+      sub: `Adds to ${selectedDay?.dayName || 'Monday'}${selectedDay?.isRest ? ' (switches from Rest)' : ''}`,
+      badge: activeTab === 'library' ? 'Current Section' : 'Browse Library →',
     },
     {
+      tabKey: 'tracker',
       heading: 'Active Workout',
       titleId: 'metric-tracker-title',
-      title: 'Live Tracking',
+      title: activeSession
+        ? activeSession.isPaused
+          ? 'Session Paused'
+          : activeSession.isResting
+            ? 'Resting Timer'
+            : 'Workout Active'
+        : 'Ready to Train',
       subId: 'metric-tracker-sub',
-      sub: 'Sets, Reps, Weight & Rest Timer',
-      badge: 'Live Session',
+      sub: activeSession
+        ? `${activeSession.dayName} — ${activeSession.routineName}`
+        : 'Start a scheduled workout with live timer',
+      badge: activeSession ? (activeSession.isPaused ? 'Paused Session' : 'Live Session') : activeTab === 'tracker' ? 'Current Section' : 'Start Workout →',
     },
     {
+      tabKey: 'analytics',
       heading: 'Progress & Stats',
       titleId: 'metric-volume-title',
-      title: `${totalWeeklySets} Sets / Wk`,
+      title: `${completedSessions.length} Logged`,
       subId: 'metric-volume-sub',
-      sub: `${totalWeeklySets} Total Weekly Sets`,
-      badge: 'Analytics Ready',
+      sub: `${totalWeeklySets} Planned Sets / Wk • Local Backup`,
+      badge: activeTab === 'analytics' ? 'Current Section' : 'View Progress →',
     },
   ];
 
@@ -309,25 +333,38 @@ export default function WorkoutPlannerPage() {
           </div>
 
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5 pt-8">
-            {overviewCards.map((card) => (
-              <div
-                key={card.heading}
-                className="bg-cream rounded-2xl p-6 shadow-sm hover:shadow-md hover:-translate-y-1 transition-all duration-300 flex flex-col justify-between"
-              >
-                <div>
-                  <h2 className="text-xl font-black border-b border-gray-300 pb-2 text-dark">{card.heading}</h2>
-                  <p id={card.titleId} className="mt-3 text-lg font-black text-dark">
-                    {card.title}
-                  </p>
-                  <p id={card.subId} className="text-gray-600 text-xs mt-1">
-                    {card.sub}
-                  </p>
-                </div>
-                <span className="mt-4 inline-flex w-fit px-3 py-1 bg-black text-white rounded-full font-semibold text-xs">
-                  {card.badge}
-                </span>
-              </div>
-            ))}
+            {overviewCards.map((card) => {
+              const isCurrentSection = activeTab === card.tabKey;
+              return (
+                <button
+                  key={card.heading}
+                  type="button"
+                  onClick={() => setActiveTab(card.tabKey)}
+                  className={`text-left bg-cream rounded-2xl p-6 transition-all duration-300 flex flex-col justify-between cursor-pointer ${
+                    isCurrentSection
+                      ? 'ring-2 ring-black shadow-md'
+                      : 'border border-transparent hover:border-gray-300 shadow-sm hover:shadow-md hover:-translate-y-1'
+                  }`}
+                >
+                  <div>
+                    <h2 className="text-xl font-black border-b border-gray-300 pb-2 text-dark">{card.heading}</h2>
+                    <p id={card.titleId} className="mt-3 text-lg font-black text-dark">
+                      {card.title}
+                    </p>
+                    <p id={card.subId} className="text-gray-600 text-xs mt-1">
+                      {card.sub}
+                    </p>
+                  </div>
+                  <span
+                    className={`mt-4 inline-flex w-fit px-3 py-1 rounded-full font-semibold text-xs ${
+                      isCurrentSection ? 'bg-black text-white' : 'bg-white text-dark border border-gray-300'
+                    }`}
+                  >
+                    {card.badge}
+                  </span>
+                </button>
+              );
+            })}
           </div>
         </div>
 
@@ -368,6 +405,62 @@ export default function WorkoutPlannerPage() {
             </div>
           </div>
 
+          {/* Live Section, Selected Day & Local Save Status Bar */}
+          <div className="bg-white rounded-2xl border border-gray-200 px-4 py-3 shadow-sm flex flex-wrap items-center justify-between gap-3 text-xs">
+            <div className="flex flex-wrap items-center gap-2 sm:gap-3">
+              <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-black text-white font-bold">
+                <span>Section:</span>
+                <span>{currentTabMeta.label}</span>
+              </span>
+
+              {selectedDay && (
+                <button
+                  type="button"
+                  onClick={() => setActiveTab('schedule')}
+                  title="Go to Weekly Schedule for this day"
+                  className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-cream border border-gray-300 text-dark font-bold hover:border-black transition cursor-pointer"
+                >
+                  <span
+                    className={`w-2 h-2 rounded-full ${selectedDay.isRest ? 'bg-amber-400' : 'bg-emerald-500'}`}
+                  />
+                  <span>
+                    Selected: Day {selectedDay.dayNumber} ({selectedDay.dayName}) &mdash;{' '}
+                    {selectedDay.isRest ? 'Rest Day' : selectedDay.routineName}
+                  </span>
+                </button>
+              )}
+
+              {editingDay && (
+                <button
+                  type="button"
+                  onClick={() => {
+                    handleSelectDay(editingDay.dayId);
+                    setActiveTab('schedule');
+                  }}
+                  className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-amber-100 text-amber-900 border border-amber-300 font-bold hover:bg-amber-200 transition cursor-pointer"
+                >
+                  <span className="w-2 h-2 rounded-full bg-amber-500 animate-pulse" />
+                  <span>Unsaved Draft: {editingDay.dayName}</span>
+                </button>
+              )}
+
+              {activeSessionLabel && (
+                <button
+                  type="button"
+                  onClick={() => setActiveTab('tracker')}
+                  className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-emerald-100 text-emerald-900 border border-emerald-300 font-bold hover:bg-emerald-200 transition cursor-pointer"
+                >
+                  <span className="w-2 h-2 rounded-full bg-emerald-600 animate-pulse" />
+                  <span>{activeSessionLabel}</span>
+                </button>
+              )}
+            </div>
+
+            <span className="text-gray-500 font-medium">
+              Saved locally in this browser (no account required)
+            </span>
+          </div>
+
           {/* Tab Panels */}
           <div>
             <div
@@ -401,8 +494,10 @@ export default function WorkoutPlannerPage() {
               aria-hidden={activeTab !== 'library'}
             >
               <ExerciseLibraryView
+                selectedDay={selectedDay}
                 selectedDayName={selectedDay?.dayName}
                 onAddExerciseToSelectedDay={handleAddExerciseToSelectedDay}
+                onJumpToSchedule={() => setActiveTab('schedule')}
               />
             </div>
 
@@ -416,8 +511,11 @@ export default function WorkoutPlannerPage() {
               <ActiveWorkoutView
                 schedule={schedule}
                 preferences={preferences}
+                selectedDayId={selectedDayId}
                 onCompleteSession={handleCompleteSession}
                 onViewAnalytics={() => setActiveTab('analytics')}
+                onJumpToSchedule={() => setActiveTab('schedule')}
+                onSessionChange={setActiveSession}
               />
             </div>
 
